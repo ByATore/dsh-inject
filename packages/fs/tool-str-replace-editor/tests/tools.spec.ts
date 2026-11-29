@@ -579,7 +579,7 @@ describe('tool-str-replace-editor', () => {
       file_text: 'blocked',
     })
     expect(result.error).toMatchObject({ info: { code: 'FS_SANDBOX_DENIED' } })
-    expect(text(result)).toContain('[sandbox: file access denied under read-only mode]')
+    expect(text(result)).toContain('[sandbox: file access limited under read-only mode]')
 
     const ownerless = await call(ctx, undefined, {
       command: 'create',
