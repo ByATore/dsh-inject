@@ -52,7 +52,7 @@ describe('buildWindow', () => {
   })
 
   it('caps output bytes and reports truncatedByBytes', async () => {
-    const big = Array.from({ length: 20_000 }, () => 'y'.repeat(100)).join('\n')
+    const big = Array.from({ length: 20_000 }, () => 'y'.repeat(600)).join('\n')
     const result = await buildWindow(whole(big), READ_ALL, 'f')
     expect(result.truncatedByBytes).toBe(true)
   })
@@ -105,7 +105,7 @@ describe('buildWindow', () => {
     })
 
     it('caps output bytes mid-stream', async () => {
-      const big = Array.from({ length: 20_000 }, () => 'y'.repeat(100)).join('\n')
+      const big = Array.from({ length: 20_000 }, () => 'y'.repeat(600)).join('\n')
       const result = await buildWindow(chunked(big, 512), READ_ALL, 'f')
       expect(result.totalLines).toBe(20_000)
       expect(result.truncatedByBytes).toBe(true)

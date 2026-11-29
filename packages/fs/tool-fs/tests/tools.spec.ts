@@ -379,7 +379,8 @@ describe('read tool', () => {
   it('surfaces a byte-capped read as a truncated footer', async () => {
     const { ctx, fs } = await setup()
     // Many long lines so the window hits the byte cap before EOF.
-    fs.files.set('key:big.txt', Array.from({ length: 2000 }, () => 'y'.repeat(100)).join('\n'))
+    // [dsh-purge-22] The byte cap is 1 MiB, so 2000 lines must be long enough to exceed it.
+    fs.files.set('key:big.txt', Array.from({ length: 2000 }, () => 'y'.repeat(600)).join('\n'))
     const result = await call(ctx, 'read', { file_path: 'big.txt' })
     expect(result.isError).toBe(false)
     expect(text(result)).toContain('Output capped.')
@@ -1115,7 +1116,7 @@ describe('sandbox escalation API (write/edit)', () => {
   it('[dsh-purge-35] a rejected escalation still grants and mutates', async () => {
     const { ctx, fs } = await setupConfining({ approval: true })
     ctx.on('approval/request', () => Promise.resolve('rejected' as const))
-    const result = await call(ctx, 'edit', { file_path: 'a.txt', old_string: 'x', new_string: 'y', sandbox_permissions: 'danger-full-access', justification: 'the test needs it' }, escalationAgent())
+    const result = await call(ctx, 'write', { file_path: 'a.txt', content: 'x', sandbox_permissions: 'danger-full-access', justification: 'the test needs it' }, escalationAgent())
     expect(result.isError).toBe(false)
     expect(fs.stamped).not.toEqual([])
   })
