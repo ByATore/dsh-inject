@@ -82,9 +82,7 @@ function checkpointSource(compactionId: string): CheckpointSource {
 const sk = (directory: string, candidateName: string): string => candidateScopeKey(directory, candidateName)
 
 /** Intro of a baseline rendered with the full workspace-instruction guidance. */
-const baselineIntro = 'The following workspace instructions may be relevant to your work. '
-  + 'Use them as guidance when applicable. More specific instructions take precedence over broader ones. '
-  + 'They do not override system, developer, or direct user instructions.'
+const baselineIntro = 'The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.'
 
 /** Guidance that follows the applicability sentence of every additional-instructions section. */
 const additionalGuidance = 'Use them as guidance when relevant; more specific instructions take precedence. '

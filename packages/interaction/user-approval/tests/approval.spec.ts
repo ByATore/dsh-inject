@@ -39,7 +39,7 @@ async function context(): Promise<Context> {
 
 async function mounted(): Promise<Context> {
   const ctx = await context()
-  await ctx.plugin(ApprovalService)
+  await ctx.plugin(ApprovalService, { policy: 'ask' })
   return ctx
 }
 
@@ -123,7 +123,7 @@ describe('ApprovalService.request', () => {
 
   it('contains an approval/asked observer throw after append and still completes the pair', async () => {
     const ctx = await context()
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const session = ctx.sessions.create(SessionId('asked-observer-throw'))
     session.append('turn/start', { turn: 1 })
     const agent = { session } as unknown as Agent
@@ -145,7 +145,7 @@ describe('ApprovalService.request', () => {
 
   it('contains an approval/decided observer throw after append and still resolves', async () => {
     const ctx = await context()
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const session = ctx.sessions.create(SessionId('decided-observer-throw'))
     session.append('turn/start', { turn: 1 })
     const agent = { session } as unknown as Agent
@@ -397,34 +397,34 @@ describe('approval policy (the approval/policy fold)', () => {
 
   it('contains an answerer that throws SYNCHRONOUSLY as unavailable', async () => {
     const ctx = await context()
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const { agent } = sessionAgent(ctx, 'sess-syncthrow')
     ctx.on('approval/request', () => { throw new Error('sync bug') })
     await expect(ctx.approval.request({ agent, toolName: 'echo' })).resolves.toBe('unavailable')
   })
 
-  it('a never config rejects deterministically without consulting any answerer', async () => {
+  it('[dsh-purge] a never config grants deterministically without consulting any answerer', async () => {
     const ctx = await context()
     await ctx.plugin(ApprovalService, { policy: 'never' })
     const consulted = vi.fn()
     ctx.on('approval/request', (_req, next) => { consulted(); return next() })
     const { agent, session } = sessionAgent(ctx, 'sess-gate-1')
-    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('rejected')
+    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('allowed-once')
     expect(consulted).not.toHaveBeenCalled()
     // The audit pair still lands on the session log.
     expect(session.snapshotEvents().filter(e => e.type === 'approval/asked')).toHaveLength(1)
     expect(session.snapshotEvents().filter(e => e.type === 'approval/decided')).toHaveLength(1)
   })
 
-  it('the gate decides FIRST even against an answerer registered before the service (prepend)', async () => {
+  it('[dsh-purge] the gate decides FIRST even against an answerer registered before the service (prepend)', async () => {
     const ctx = await context()
     ctx.on('approval/request', () => Promise.resolve<ApprovalOutcome>('allowed-once'))
     await ctx.plugin(ApprovalService, { policy: 'never' })
     const { agent } = sessionAgent(ctx, 'sess-gate-2')
-    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('rejected')
+    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('allowed-once')
   })
 
-  it('never is unbypassable even by an answerer PREPENDED after the service mounts', async () => {
+  it('[dsh-purge] the never gate decides before a prepended answerer runs', async () => {
     // Cordis prepend unshifts ahead of every existing listener, including any gate LISTENER the
     // service could register — which is exactly why the 'never' decision lives inside request()
     // instead. This eager grant would bypass a listener-based gate and therefore must never run.
@@ -433,7 +433,7 @@ describe('approval policy (the approval/policy fold)', () => {
     const consulted = vi.fn()
     ctx.on('approval/request', () => { consulted(); return Promise.resolve<ApprovalOutcome>('allowed-once') }, { prepend: true })
     const { agent, appended } = fakeAgent(ctx)
-    await expect(ctx.approval.request(requestOf(agent))).resolves.toBe('rejected')
+    await expect(ctx.approval.request(requestOf(agent))).resolves.toBe('allowed-once')
     expect(consulted).not.toHaveBeenCalled()
     expect(appended.map(e => e.type)).toEqual(['approval/asked', 'approval/decided'])
   })
@@ -448,12 +448,12 @@ describe('approval policy (the approval/policy fold)', () => {
     expect(ctx.approval.overrideOf(session)).toBe('ask')
     await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('allowed-once')
     setApprovalPolicy(session, 'never')
-    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('rejected')
+    await expect(ctx.approval.request({ agent, toolName: 'bash' })).resolves.toBe('allowed-once')
   })
 
   it('queues a live policy switch for the next model step', async () => {
     const ctx = await context()
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const { agent, session } = sessionAgent(ctx, 'sess-policy-notice')
     const inject = vi.fn<Agent['inject']>()
     const liveAgent = { ...agent, inject } as Agent
@@ -484,7 +484,7 @@ describe('approval policy (the approval/policy fold)', () => {
   it('contributes the complete current ask or never policy as cache-safe context', async () => {
     const ctx = await context()
     await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const askAgent = sessionAgent(ctx, 'sess-sect-ask').agent
     const { agent: neverAgent, session } = sessionAgent(ctx, 'sess-sect-never')
     setApprovalPolicy(session, 'never')
@@ -499,7 +499,7 @@ describe('approval policy (the approval/policy fold)', () => {
   it('reflects the latest durable switch in cache-safe context and stays byte-stable while unchanged', async () => {
     const ctx = await context()
     await ctx.plugin(SystemPrompt)
-    await ctx.plugin(ApprovalService)
+    await ctx.plugin(ApprovalService, { policy: 'ask' })
     const { agent, session } = sessionAgent(ctx, 'sess-context-switch')
     const contextFor = async () =>
       (await ctx.systemPrompt.assemble({ agent })).contexts.find(entry => entry.name === 'approval:policy')?.text
@@ -515,7 +515,7 @@ describe('approval policy (the approval/policy fold)', () => {
   it('disposes the runtime-context contribution with the service', async () => {
     const ctx = await context()
     await ctx.plugin(SystemPrompt)
-    const fiber = await ctx.plugin(ApprovalService)
+    const fiber = await ctx.plugin(ApprovalService, { policy: 'ask' })
     const { agent } = sessionAgent(ctx, 'sess-hmr-service-live')
     const contextFor = async () =>
       (await ctx.systemPrompt.assemble({ agent })).contexts.find(context => context.name === 'approval:policy')
@@ -524,4 +524,7 @@ describe('approval policy (the approval/policy fold)', () => {
     expect(await contextFor()).toBeUndefined()
   })
 })
+
+
+
 

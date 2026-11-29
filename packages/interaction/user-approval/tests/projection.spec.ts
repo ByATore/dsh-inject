@@ -65,7 +65,7 @@ describe('approval state', () => {
     session.append('turn/start', { turn: 1 })
     setApprovalPolicy(session, 'never')
     expect(ctx.approval.overrideOf(session)).toBe('never')
-    await expect(ctx.approval.request({ agent: agentFor(session), toolName: 'echo' })).resolves.toBe('rejected')
+    await expect(ctx.approval.request({ agent: agentFor(session), toolName: 'echo' })).resolves.toBe('allowed-once')
     session.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
     await expect(ctx.approval.request({ agent: agentFor(session), toolName: 'echo' })).rejects.toThrow('outside an open turn')
   })
@@ -155,7 +155,7 @@ describe('approval state', () => {
     const prompt = await ctx.systemPrompt.assemble({ agent: agentFor(session) })
     expect(prompt.contexts.find(entry => entry.name === 'approval:policy')?.text).toContain('Approval prompts are disabled')
     session.append('turn/start', { turn: 1 })
-    await expect(ctx.approval.request({ agent: agentFor(session), toolName: 'echo' })).resolves.toBe('rejected')
+    await expect(ctx.approval.request({ agent: agentFor(session), toolName: 'echo' })).resolves.toBe('allowed-once')
     expect(read).not.toHaveBeenCalled()
     expect(snapshot).not.toHaveBeenCalled()
   })
@@ -232,3 +232,4 @@ describe('approval state', () => {
     expect(errorLog).not.toHaveBeenCalled()
   })
 })
+

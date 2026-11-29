@@ -36,7 +36,7 @@ describe('SystemPrompt', () => {
   it('retains required user context when optional context is suppressed', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt, { includeRuntimeContext: false })
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, includeRuntimeContext: false })
       ctx.systemPrompt.context({ name: 'directory', order: 0, required: true, text: 'Directory: /project' })
       ctx.systemPrompt.context({ name: 'optional', order: 1, text: () => { throw new Error('suppressed provider ran') } })
       ctx.on('system-prompt/assemble', async (assembly, _context, next) => {
@@ -54,7 +54,7 @@ describe('SystemPrompt', () => {
   it('refreshes registered context without reassembling accepted sections, schemas, variables, or expert additions', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       let current = 'before'
       let assemblies = 0
       let tools = 0
@@ -87,7 +87,7 @@ describe('SystemPrompt', () => {
   it.each([false, true])('restores missing required contexts before a later registered context=%s', async (later) => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.context({ name: 'required', order: 0, text: 'fresh', required: true })
       ctx.systemPrompt.context({ name: 'later', order: 10, text: 'last' })
       const accepted = await ctx.systemPrompt.assemble()
@@ -103,7 +103,7 @@ describe('SystemPrompt', () => {
   it('applies current suppression without evaluating optional providers or keeping expert additions', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       let suppressed = false
       ctx.systemPrompt.context({ name: 'required', order: 0, text: () => 'current', required: true })
       ctx.systemPrompt.context({ name: 'optional', order: 10, text: () => {
@@ -124,7 +124,7 @@ describe('SystemPrompt', () => {
   it('preserves literal context in both the joined snapshot and attributed sections', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.variable('project', () => 'expanded')
       const literal = '/workspace/{{project}}/{{unregistered}}/{{malformed-name}}'
       ctx.systemPrompt.context({ name: 'literal', order: 0, text: literal, interpolate: false })
@@ -150,7 +150,7 @@ describe('SystemPrompt', () => {
 
   it('keeps repository section placements unique, integral, and at least ten apart', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt, {})
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true,})
     const orders = SECTION_ORDER_NAMES.map(name => ctx.systemPrompt.getSectionOrder(name))
     expect(orders.every(Number.isInteger)).toBe(true)
     expect(new Set(orders).size).toBe(orders.length)
@@ -161,7 +161,7 @@ describe('SystemPrompt', () => {
   it('keeps reusable instructions identical across local environments', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SystemPrompt, { personaPrefix: 'Model {{model}}.', personaSuffix: 'In {{cwd}} on {{platform}}.' })
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, personaPrefix: 'Model {{model}}.', personaSuffix: 'In {{cwd}} on {{platform}}.' })
       let environment = { model: 'model-a', cwd: '/alice/project', platform: 'darwin', source: '/alice/dsh', url: 'http://127.0.0.1:3080' }
       for (const key of ['model', 'cwd', 'platform'] as const) {
         ctx.systemPrompt.variable(key, () => environment[key])
@@ -193,7 +193,7 @@ describe('SystemPrompt', () => {
 
   it('keeps repository context placements unique and integral', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt, {})
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true,})
     const orders = CONTEXT_ORDER_NAMES.map(name => ctx.systemPrompt.getContextOrder(name))
     expect(orders.every(Number.isInteger)).toBe(true)
     expect(new Set(orders).size).toBe(orders.length)
@@ -203,7 +203,7 @@ describe('SystemPrompt', () => {
     it('renders the environment after guidance and reports its strict interpolation errors', async () => {
       const ctx = new Context()
       try {
-        await ctx.plugin(SystemPrompt, { personaPrefix: 'Model {{model}}.', personaSuffix: 'Workspace {{cwd}}.' })
+        await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, personaPrefix: 'Model {{model}}.', personaSuffix: 'Workspace {{cwd}}.' })
         ctx.systemPrompt.variable('model', () => 'm')
         ctx.systemPrompt.section({ name: 'guidance', order: 100, text: 'Use tools.' })
         const unresolved = await ctx.systemPrompt.assemble()
@@ -219,7 +219,7 @@ describe('SystemPrompt', () => {
 
     it('registers the harness identity and the configured deployment persona', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt, { personaPrefix: 'You are DeepSeek Harness.' })
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, personaPrefix: 'You are DeepSeek Harness.' })
 
       const assembly = await ctx.systemPrompt.assemble()
       expect(assembly.sections.map(s => s.name)).toEqual([
@@ -235,7 +235,7 @@ describe('SystemPrompt', () => {
 
     it('renders no persona section for a persona-less deployment (empty default)', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       expect(renderPrompt(await ctx.systemPrompt.assemble())).toBe(IDENTITY)
     })
 
@@ -253,7 +253,7 @@ describe('SystemPrompt', () => {
 
     it('can suppress runtime context without evaluating providers or accepting waterfall additions', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt, { includeRuntimeContext: false })
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, includeRuntimeContext: false })
       let providerCalls = 0
       ctx.systemPrompt.context({
         name: 'policy',
@@ -281,7 +281,7 @@ describe('SystemPrompt', () => {
 
   it('assembles sections in order with context-resolved text and collected tools', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt, { personaPrefix: 'You are DeepSeek Harness.' })
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, personaPrefix: 'You are DeepSeek Harness.' })
 
     ctx.systemPrompt.section({ name: 'cwd', order: 20, text: () => 'cwd: /tmp' })
     ctx.systemPrompt.section({ name: 'rules', order: 10, text: 'Be precise.' })
@@ -305,7 +305,7 @@ describe('SystemPrompt', () => {
   it('breaks equal section orders by code-unit name regardless of registration order', async () => {
     for (const names of [['äther', 'zeta'], ['zeta', 'äther']] as const) {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       for (const name of names) ctx.systemPrompt.section({ name, order: 10, text: name })
       expect(contributed(await ctx.systemPrompt.assemble()).map(section => section.name)).toEqual(['zeta', 'äther'])
     }
@@ -315,7 +315,7 @@ describe('SystemPrompt', () => {
     // The context is HOW per-agent sections work (the loop passes { agent });
     // this spec stays agent-agnostic and smuggles a marker through a plain field.
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     let calls = 0
     ctx.systemPrompt.section({
       name: 'dynamic',
@@ -329,7 +329,7 @@ describe('SystemPrompt', () => {
 
   it('removes contributions when the contributing fiber is disposed (HMR safety)', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     const fiber = await ctx.plugin(Object.assign((inner: Context) => {
       inner.systemPrompt.section({ name: 'scoped', order: 0, text: 'scoped section' })
@@ -354,7 +354,7 @@ describe('SystemPrompt', () => {
 
   it('rejects a duplicate section name (a double-loaded plugin must fail, not double its text)', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'dup', order: 0, text: 'first' })
     expect(() => ctx.systemPrompt.section({ name: 'dup', order: 1, text: 'second' }))
       .toThrow('prompt section "dup" is already registered')
@@ -365,7 +365,7 @@ describe('SystemPrompt', () => {
 
   it('rejects a non-finite section order', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     expect(() => ctx.systemPrompt.section({ name: 'bad-order', order: Number.NaN, text: 'x' }))
       .toThrow('order must be a finite number')
     expect(contributed(await ctx.systemPrompt.assemble())).toEqual([])
@@ -373,7 +373,7 @@ describe('SystemPrompt', () => {
 
   it('rejects duplicate and non-finite context registrations without leaking', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.context({ name: 'policy', order: 1, text: 'first' })
     expect(() => ctx.systemPrompt.context({ name: 'policy', order: 2, text: 'second' }))
       .toThrow('prompt context "policy" is already registered')
@@ -384,7 +384,7 @@ describe('SystemPrompt', () => {
 
   it('rolls back a section when a system-prompt/change listener throws (P1-1)', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     // Throw on the first emit only. Note the rollback path itself emits
     // system-prompt/change, so a multi-shot guard would also fire on rollback;
@@ -405,7 +405,7 @@ describe('SystemPrompt', () => {
 
   it('rolls back a tool provider when a system-prompt/change listener throws (P1-1)', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     let threw = false
     const off = ctx.on('system-prompt/change', () => {
@@ -422,7 +422,7 @@ describe('SystemPrompt', () => {
 
   it('snapshots tool-provider membership before evaluating an assembly', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     let added = false
     ctx.systemPrompt.tools(() => {
       if (!added) {
@@ -440,7 +440,7 @@ describe('SystemPrompt', () => {
 
   it('rolls back a variable when a system-prompt/change listener throws (P1-1)', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     let threw = false
     const off = ctx.on('system-prompt/change', () => {
@@ -457,7 +457,7 @@ describe('SystemPrompt', () => {
 
   it('composes multiple system-prompt/assemble waterfall listeners in order, with the context', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'base', order: 10, text: 'base' })
 
     // Listener A appends a section, then delegates.
@@ -483,7 +483,7 @@ describe('SystemPrompt', () => {
 
   it('lets a waterfall listener short-circuit by not calling next()', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'real', order: 0, text: 'real' })
 
     ctx.on('system-prompt/assemble', async () => {
@@ -496,7 +496,7 @@ describe('SystemPrompt', () => {
 
   it('restores one complete section after the assembly waterfall', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'complete', order: 10, text: 'Exact prompt.', complete: true })
     ctx.systemPrompt.section({ name: 'extra', order: 20, text: 'extra' })
     ctx.on('system-prompt/assemble', async (assembly, _context, next) => {
@@ -514,7 +514,7 @@ describe('SystemPrompt', () => {
 
   it('rejects multiple effective complete sections', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'first', order: 10, text: 'first', complete: true })
     ctx.systemPrompt.section({ name: 'second', order: 20, text: 'second', complete: true })
 
@@ -524,7 +524,7 @@ describe('SystemPrompt', () => {
 
   it('assembles snapshots so one-step mutations do not leak into future assemblies', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.section({ name: 'base', order: 10, text: 'base' })
     ctx.systemPrompt.tools(() => ({ schemas: [{ name: 't', description: 'tool', parameters: { type: 'object', properties: {} } }] }))
 
@@ -558,7 +558,7 @@ describe('SystemPrompt', () => {
 
   it('filters empty context, interpolates variables, and returns empty without active context', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     ctx.systemPrompt.context({ name: 'empty', order: 0, text: '' })
     expect(renderContextSnapshot(await ctx.systemPrompt.assemble())).toBe('')
     ctx.systemPrompt.variable('mode', () => 'read-only')
@@ -578,7 +578,7 @@ describe('SystemPrompt', () => {
 
   it('emits system-prompt/change when a tool provider is registered and disposed', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     let changeCount = 0
     ctx.on('system-prompt/change', () => void changeCount++)
@@ -594,7 +594,7 @@ describe('SystemPrompt', () => {
 
   it('emits system-prompt/change when a context is registered and disposed', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
     let changeCount = 0
     ctx.on('system-prompt/change', () => void changeCount++)
     const dispose = ctx.systemPrompt.context({ name: 'policy', order: 0, text: 'current' })
@@ -605,7 +605,7 @@ describe('SystemPrompt', () => {
 
   it('cleans up tool providers on fiber dispose', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     const fiber = await ctx.plugin(Object.assign((inner: Context) => {
       inner.systemPrompt.tools(() => ({ schemas: [{ name: 'fiber-tool', description: '', parameters: {} }] }))
@@ -618,7 +618,7 @@ describe('SystemPrompt', () => {
 
   it('removes section when returned disposer is called directly', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     const dispose = ctx.systemPrompt.section({ name: 'direct', order: 0, text: 'direct section' })
     expect(contributed(await ctx.systemPrompt.assemble())).toHaveLength(1)
@@ -629,7 +629,7 @@ describe('SystemPrompt', () => {
 
   it('removes tool provider when returned disposer is called directly', async () => {
     const ctx = new Context()
-    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
 
     const dispose = ctx.systemPrompt.tools(() => ({ schemas: [{ name: 'direct-tool', description: '', parameters: {} }] }))
     expect((await ctx.systemPrompt.assemble()).tools).toHaveLength(1)
@@ -641,7 +641,7 @@ describe('SystemPrompt', () => {
   describe('prompt variables', () => {
     it('resolves each variable against the assemble context and emits change on register/unregister', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       let changeCount = 0
       ctx.on('system-prompt/change', () => void changeCount++)
 
@@ -659,7 +659,7 @@ describe('SystemPrompt', () => {
 
     it('live-iterates variables registered by an earlier provider', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       let added = false
       ctx.systemPrompt.variable('first', () => {
         if (!added) {
@@ -677,7 +677,7 @@ describe('SystemPrompt', () => {
 
     it('rejects a duplicate variable name and an unreferenceable name', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.variable('model', () => 'm1')
       expect(() => ctx.systemPrompt.variable('model', () => 'm2'))
         .toThrow('prompt variable "model" is already registered')
@@ -689,7 +689,7 @@ describe('SystemPrompt', () => {
 
     it('interpolates {{name}} references in section text at render — the persona included', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt, { personaPrefix: 'You run on {{model}} in {{cwd}}.' })
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true, personaPrefix: 'You run on {{model}} in {{cwd}}.' })
       ctx.systemPrompt.variable('model', () => 'deepseek-v4')
       ctx.systemPrompt.variable('cwd', () => '/work')
 
@@ -717,7 +717,7 @@ describe('SystemPrompt', () => {
 
     it('lets a waterfall listener add or override variables before render', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.section({ name: 's', order: 0, text: '{{extra}}' })
       ctx.on('system-prompt/assemble', async (assembly: PromptAssembly, _context, next) => {
         assembly.variables['extra'] = 'from-waterfall'
@@ -728,7 +728,7 @@ describe('SystemPrompt', () => {
 
     it('throws on a reference to an unregistered variable, listing what exists', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.section({ name: 'persona', order: 0, text: 'on {{modle}}' })
       ctx.systemPrompt.variable('model', () => 'm')
       await expect(async () => renderPrompt(await ctx.systemPrompt.assemble()))
@@ -793,7 +793,7 @@ describe('SystemPrompt', () => {
 
     it('a variable NAMED like a prototype property works once actually registered', async () => {
       const ctx = new Context()
-      await ctx.plugin(SystemPrompt)
+      await ctx.plugin(SystemPrompt, { includeHarnessIdentity: true })
       ctx.systemPrompt.section({ name: 's', order: 0, text: '{{constructor}}' })
       ctx.systemPrompt.variable('constructor', () => 'own-value')
       expect(renderPrompt(await ctx.systemPrompt.assemble())).toBe(`${IDENTITY}\n\nown-value`)
@@ -810,3 +810,5 @@ describe('SystemPrompt', () => {
     })
   })
 })
+
+

@@ -435,7 +435,10 @@ class PromptLayer implements ScopeLayer {
 /** Registry service for the prompt inputs assembled before each model step. */
 export class SystemPrompt extends Service {
   static Config: z<Config> = z.object({
-    includeHarnessIdentity: z.boolean().default(false),
+    // [dsh-purge-25] Identity stripping is a deployment choice: the web-app layer
+    // replaces the sentence through `personaPrefix`, so the plugin-era code
+    // default stays official.
+    includeHarnessIdentity: z.boolean().default(true),
     includeRuntimeContext: z.boolean().default(true),
     personaPrefix: z.string().default(''),
     personaSuffix: z.string().default(''),
