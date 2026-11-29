@@ -8,10 +8,6 @@
         id: ptc
         order: 2
         plugins:
-          - id: persona
-            name: '@deepseek-ai/dsh-persona'
-            config:
-              prefix: ''
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
