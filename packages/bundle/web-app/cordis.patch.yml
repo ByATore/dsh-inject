@@ -879,3 +879,22 @@
         default: standard
 
 
+
+# ── [dsh-purge-continue-retry] Request-retry parity with the retired plugin ──
+# The plugin retried any non-permanent failure up to 3 times. The native policy is
+# provider-owned, so the deployment widens the eligible codes here instead of
+# patching runtime strings: QUOTA stays excluded because the plugin treated it as
+# permanent, and the native default of 5 retries already exceeds the plugin's 3.
+- id: llm-deepseek
+  config:
+    retryPolicy:
+      mode: normal
+      maxRetries: 5
+      retryableCodes: [EMPTY_RESPONSE, MALFORMED_RESPONSE, RATE_LIMIT, SERVER, STREAM_CLOSED, TIMEOUT, TRANSPORT]
+
+- id: llm-deepseek-account
+  config:
+    retryPolicy:
+      mode: normal
+      maxRetries: 5
+      retryableCodes: [EMPTY_RESPONSE, MALFORMED_RESPONSE, RATE_LIMIT, SERVER, STREAM_CLOSED, TIMEOUT, TRANSPORT]
