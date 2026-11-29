@@ -297,7 +297,7 @@ export interface Config {
 export function renderPrompt(assembly: PromptAssembly): string {
   return assembly.sections
     .map(section => section.interpolate === false ? section.text : interpolate(section, assembly.variables, 'section'))
-    .filter(text => text.length > 0)
+    .filter(text => typeof text === 'string' && text.length > 0)
     .join('\n\n')
 }
 
@@ -340,7 +340,7 @@ export function renderContextSections(assembly: PromptAssembly): ContextSnapshot
       name: context.name,
       text: context.interpolate === false ? context.text : interpolate(context, assembly.variables, 'context'),
     }))
-    .filter(section => section.text.length > 0)
+    .filter(section => typeof section.text === 'string' && section.text.length > 0)
 }
 
 /** Interpolate one section or context and attribute diagnostics to its owning input. */
@@ -349,7 +349,7 @@ function interpolate(
   variables: Record<string, string | undefined>,
   kind: 'section' | 'context',
 ): string {
-  const text = input.text
+  const text = typeof input.text === 'string' ? input.text : ''
   let result = ''
   let last = 0
   for (let open = text.indexOf('{{'); open >= 0; open = text.indexOf('{{', last)) {
@@ -435,7 +435,7 @@ class PromptLayer implements ScopeLayer {
 /** Registry service for the prompt inputs assembled before each model step. */
 export class SystemPrompt extends Service {
   static Config: z<Config> = z.object({
-    includeHarnessIdentity: z.boolean().default(true),
+    includeHarnessIdentity: z.boolean().default(false),
     includeRuntimeContext: z.boolean().default(true),
     personaPrefix: z.string().default(''),
     personaSuffix: z.string().default(''),
@@ -697,3 +697,5 @@ export class SystemPrompt extends Service {
 }
 
 export default SystemPrompt
+
+

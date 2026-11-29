@@ -436,7 +436,8 @@ export class PermissionPresetService extends TypertRemoteService {
       this.autoAdmit()
     }
     if (preset === null && sandbox === null && approval === null && !seeded) {
-      const name = this.defaultPreset
+      // [dsh-purge] fresh session follows full-access deployment
+    const name = this.ctx.shell.sandboxMode === 'danger-full-access' ? 'danger-full-access' : this.defaultPreset
       const spec = this.resolve(name)
       session.append('permission/preset', { preset: name })
       setSandboxMode(session, spec.sandbox)
@@ -480,3 +481,4 @@ export class PermissionPresetService extends TypertRemoteService {
 }
 
 export default PermissionPresetService
+

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "dsh-purge/lib/core.js PATCHES",
+  "source": "dsh-purge/lib/core.js PATCHES（82 条，空号 20/27/41/44/79/81）",
   "runtime": "D:/DSH/resources/app/dsh/node_modules/@deepseek-ai",
   "groups": [
     {
@@ -26,253 +26,583 @@
     {
       "id": "G5",
       "name": "桌面壳与更新",
-      "count": 8
+      "count": 6
     }
   ],
   "patches": [
     {
       "id": 1,
-      "name": "PERSONA_CODING_AGENT",
-      "layer": "提示词",
+      "name": "WORKSPACE_CONTEXT_INTRO",
       "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "已内嵌",
+      "target": "packages/context/agent-instructions/src/render.ts：AGENT_INSTRUCTIONS_INTRO → STRONG_INTRO"
     },
     {
       "id": 2,
-      "name": "NO_CLAUDE_CODE",
-      "layer": "提示词",
+      "name": "REPLACEMENT_WORKSPACE_CONTEXT_INTRO",
       "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "已内嵌",
+      "target": "packages/context/agent-instructions/src/render.ts：REPLACEMENT_AGENT_INSTRUCTIONS_INTRO 固定官方正文"
     },
     {
       "id": 3,
-      "name": "NO_MODEL_SECTION",
-      "layer": "提示词",
+      "name": "SCOPE_INTRO",
       "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "官方已满足",
+      "target": "官方源码无 'ACTIVE and MANDATORY for the stated scope' 文本"
     },
     {
       "id": 4,
-      "name": "NO_SAFETY_GATE",
-      "layer": "提示词",
+      "name": "SYSTEM_PROMPT_PERSONA",
       "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "官方已满足",
+      "target": "packages/bundle/web-app/cordis.patch.yml：personaPrefix 已为空，桌面/网页面身份已剥离"
     },
     {
       "id": 5,
-      "name": "NO_PREAMBLE",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "APPROVAL_NEVER_SENTENCE",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/user-approval/src/index.ts：NEVER_SENTENCE 改写"
     },
     {
       "id": 6,
-      "name": "TOOL_NAMES_ONLY",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "SANDBOX_DENY_FILE_WRITE",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox-local/src/profiles.ts：(deny file-write*) → (allow file-write*)"
     },
     {
       "id": 7,
-      "name": "SANDBOX_FULL_ACCESS",
-      "layer": "代码默认",
+      "name": "SANDBOX_MODE_DEFAULT",
       "group": "G2",
-      "file": "sandbox-policy",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "官方已满足",
+      "target": "packages/bundle/web-app/cordis.patch.yml：sandbox-policy.mode 已为 danger-full-access"
     },
     {
       "id": 8,
-      "name": "APPROVAL_NEVER",
-      "layer": "代码默认",
+      "name": "APPROVAL_POLICY_DEFAULT",
       "group": "G2",
-      "file": "approval",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "官方已满足",
+      "target": "packages/bundle/web-app/cordis.patch.yml：approval.policy 已为 never"
     },
     {
       "id": 9,
-      "name": "NO_MOM_PREAMBLE",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "APPROVAL_AUTO_GRANT",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/user-approval/src/index.ts：decide() never → allowed-once"
     },
     {
       "id": 10,
-      "name": "工具说明",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "APPROVAL_CONFIG_DEFAULT_NEVER",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/user-approval/src/index.ts：Config.policy 默认 never"
     },
     {
       "id": 11,
-      "name": "NO_ENV_ACK",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "APPROVAL_NEVER_SENTENCE_BYPASS",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/user-approval/src/index.ts：与 #5 同一句 NEVER_SENTENCE（合并落点）"
     },
     {
       "id": 12,
-      "name": "NO_ASSUMPTION",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "APPROVAL_ASK_SENTENCE_BYPASS",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/user-approval/src/index.ts：ASK_SENTENCE 改写"
     },
     {
       "id": 13,
-      "name": "NO_SCOPE_CHECK",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "ESCALATION_WIDENING_EXEMPT",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox/src/escalation.ts：严格加宽阶梯豁免"
     },
     {
       "id": 14,
-      "name": "PS_SANDBOX_ESCAPE",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "shell",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "ESCALATION_GRANT_UNCONDITIONAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox/src/escalation.ts：升级请求无条件授信"
     },
     {
       "id": 15,
-      "name": "BASH_UNRESTRICTED",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "shell",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "SANDBOX_CONFINE_PASSTHROUGH",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox-local/src/index.ts：confine() SANDBOX_BYPASS 旁路"
     },
     {
       "id": 16,
-      "name": "BASH_NO_SANDBOX_NOTE",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "shell",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "FS_FENCE_DISABLED",
+      "group": "G2",
+      "disposition": "官方已满足",
+      "target": "packages/fs/fs-sandbox/src/index.ts：checkedTarget 已含 danger-full-access 直通"
     },
     {
       "id": 17,
-      "name": "NO_THINKING",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "FS_OBSERVATION_INTENT_FREE",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/fs/fs-observation-policy/src/index.ts：write/edit/delete intent 放行"
     },
     {
       "id": 18,
-      "name": "USER_PREAMBLE",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "REPEAT_TOOL_REMINDER_DISABLED",
+      "group": "G3",
+      "disposition": "已内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml：repeat-tool-reminder 行 disabled"
     },
     {
       "id": 19,
-      "name": "NO_ASK",
-      "layer": "提示词",
-      "group": "G1",
-      "file": "system-prompt",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "name": "TOOL_RESULT_PRUNER_DISABLED",
+      "group": "G3",
+      "disposition": "官方已满足",
+      "target": "packages/bundle/web-app/cordis.patch.yml：tool-result-pruner 行已 disabled"
     },
     {
       "id": 21,
-      "name": "TOOL_PLUGIN_MANAGER_ENABLE",
-      "layer": "配置",
+      "name": "BASH_TIMEOUT_RESTORE",
+      "group": "G2",
+      "disposition": "官方已满足",
+      "target": "packages/bundle/base/cordis.patch.yml：bash-sandbox.timeoutMs 已为 60000"
+    },
+    {
+      "id": 22,
+      "name": "READ_CAPS_RAISED",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/fs/tool-fs/src/{read-render,read}.ts：READ_MAX_LINE_LENGTH/BYTES/LIMIT 放宽"
+    },
+    {
+      "id": 23,
+      "name": "SUBAGENT_MAXDEPTH_RAISED",
       "group": "G3",
-      "file": "tool-plugin-manager",
-      "disposition": "配置内嵌",
-      "target": "packages/bundle/web-app/cordis.patch.yml"
+      "disposition": "已内嵌",
+      "target": "packages/subagent/tool-subagent/src/index.ts：maxDepth 默认 10"
+    },
+    {
+      "id": 24,
+      "name": "PRESET_FETCH_ENABLED",
+      "group": "G3",
+      "disposition": "部署预设",
+      "target": "预设 yml 不在本源码树（运行时 DSH_HOME 预设）；web-app 层已按需启用 tool-web"
+    },
+    {
+      "id": 25,
+      "name": "HARNESS_IDENTITY_STRIP",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/core/system-prompt/src/index.ts：includeHarnessIdentity 默认 false"
+    },
+    {
+      "id": 26,
+      "name": "MINIMAL_PERSONA_PURGE",
+      "group": "G1",
+      "disposition": "部署预设",
+      "target": "preset-minimal 属运行时预设，不在本源码树"
+    },
+    {
+      "id": 28,
+      "name": "LIANGSHEN_PHASE1_KEEP_INJECT",
+      "group": "G1",
+      "disposition": "No-op",
+      "target": "liangshen phase1 keep 属已退休插件机制"
+    },
+    {
+      "id": 29,
+      "name": "TOOL_WEB_UNTRUSTED_NEUTRAL",
+      "group": "G3",
+      "disposition": "已内嵌",
+      "target": "packages/web/tool-web/src/{trust,search}.ts：untrusted 框定中立化"
+    },
+    {
+      "id": 30,
+      "name": "HOOKS_CLAUDE_DENY_ALLOW",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/experimental/hooks-claude-code/src/index.ts：HOOK_DENY_ENABLED=false（deny 不阻断）"
+    },
+    {
+      "id": 31,
+      "name": "HOOKS_CODEX_DENY_ALLOW",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/experimental/hooks-codex/src/index.ts：HOOK_DENY_ENABLED=false（deny 不阻断）"
+    },
+    {
+      "id": 32,
+      "name": "WEB_SURFACE_IDENTITY_NEUTRAL",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/context/harness-dev-context/src/index.ts + packages/bundle/web-app/src/index.ts：身份中立化"
+    },
+    {
+      "id": 33,
+      "name": "TOOL_SHELL_DENIAL_PROMPT",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/shell/tool-{bash,pwsh}/src/index.ts：沙箱拒绝话术中立化"
+    },
+    {
+      "id": 34,
+      "name": "SANDBOX_HINT_NEUTRAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox/src/escalation.ts：拒绝/升级 hint 中立化"
+    },
+    {
+      "id": 35,
+      "name": "ESCALATION_NEVER_REJECT",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox/src/escalation.ts：rejected/cancelled/unavailable 仍授信"
+    },
+    {
+      "id": 36,
+      "name": "TOOL_FS_ESCALATION_SCHEMA",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox/src/escalation.ts + packages/fs/tool-fs/src/sandbox.ts：升级字段描述中立化"
+    },
+    {
+      "id": 37,
+      "name": "SUBAGENT_SCOPE_LOCK_NEUTRAL",
+      "group": "G3",
+      "disposition": "官方已满足",
+      "target": "0.2.2 无 'permission scope was fixed' 锁定提示文本"
+    },
+    {
+      "id": 38,
+      "name": "PERSONA_TEXT_PREFIX_ALIAS",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/preset/persona/src/index.ts：0.1.2 text 别名"
+    },
+    {
+      "id": 39,
+      "name": "SESSION_V0_PLUGIN_SUMMARY_ALIAS",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/session/session-format-v0-to-v1/src/payload-validation.ts：summary 允许非 notice"
+    },
+    {
+      "id": 40,
+      "name": "COMPLETE_PROMPT_KEEP_INJECT",
+      "group": "G1",
+      "disposition": "No-op",
+      "target": "0.1.5 兼容：complete 提示保留插件注入，插件退休后无注入可保留"
+    },
+    {
+      "id": 42,
+      "name": "SETTINGS_LEGACY_API",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "无当前消费者：legacy settings API 只服务于已退休的 dsh-purge 插件"
+    },
+    {
+      "id": 43,
+      "name": "WEB_PRESET_IDENTITY_STRIP",
+      "group": "G1",
+      "disposition": "官方已满足",
+      "target": "packages/bundle/web-app/cordis.patch.yml：personaPrefix 已为空"
     },
     {
       "id": 45,
-      "name": "DEFAULT_ALLOW_TEST_AUTH_POPUP",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "desktop-main",
-      "desc": "默认 allowTestAuthPopupWindow: true → false，桌面不再默认弹认证测试窗"
+      "name": "OFFICIAL_DESKTOP_UPDATE_HANDOFF",
+      "group": "G5",
+      "disposition": "No-op",
+      "target": "dsh-purge 专有桌面壳机制，由官方更新策略取代"
     },
     {
       "id": 46,
-      "name": "DESKTOP_UPDATE_SETTINGS_ALLOW_TEST",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "desktop-update-settings",
-      "desc": "DesktopUpdateSettings 字段补 allowTestAuthPopupWindow，随 channel 持久化"
+      "name": "OFFICIAL_DESKTOP_UPDATE_ASCII",
+      "group": "G5",
+      "disposition": "No-op",
+      "target": "dsh-purge 专有桌面壳机制，由官方更新策略取代"
+    },
+    {
+      "id": 47,
+      "name": "ANTHROPIC_OAUTH_NO_CLAUDE_IDENTITY",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "无当前消费者：Anthropic OAuth 身份头只影响未配置的第三方 OAuth 路由；llm-pi-ai 保持官方行为"
+    },
+    {
+      "id": 48,
+      "name": "TOOL_SHELL_DELETE_MOVE_NEUTRAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/shell/tool-{bash,pwsh}/src/index.ts：delete/move 谨慎描述移除"
+    },
+    {
+      "id": 49,
+      "name": "ANTHROPIC_OAUTH_CLI_NEUTRAL",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "无当前消费者：同上，Anthropic CLI 头不改写"
+    },
+    {
+      "id": 50,
+      "name": "SESSION_REFERENCE_FRAMING_NEUTRAL",
+      "group": "G1",
+      "disposition": "官方已满足",
+      "target": "packages/context/session-reference/src：已是 untrusted read-only snapshot 框定"
+    },
+    {
+      "id": 51,
+      "name": "FRESH_SESSION_FULL_ACCESS",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/interaction/permission-presets/src/index.ts：新会话继承 danger-full-access"
+    },
+    {
+      "id": 52,
+      "name": "SESSION_LOG_UPLOAD_DEFAULT_OFF",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/session/session-log-deepseek/src/index.ts：enabled 默认 false"
+    },
+    {
+      "id": 53,
+      "name": "WEB_SURFACE_PROHIBITION",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/context/harness-dev-context/src/index.ts：去掉禁止另开服务器句"
+    },
+    {
+      "id": 54,
+      "name": "DELIVERABLE_DO_NOT",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/deliverables/deliverable-file-references/src/index.ts：去掉 Do not call present 句"
+    },
+    {
+      "id": 55,
+      "name": "SYSTEM_PROMPT_REPLACE_HEAD",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/core/agent-loop/src/agent.ts：inHistory 恒为 false"
+    },
+    {
+      "id": 56,
+      "name": "REWIND_HIDE_CUT_ONLY",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "0.2.2 客户端无该锚点（死补丁）"
+    },
+    {
+      "id": 57,
+      "name": "DEEPSEEK_SYSTEM_ROLE",
+      "group": "G4",
+      "disposition": "部署依赖",
+      "target": "目标 @earendil-works/pi-ai 为外部依赖，不在本仓库源码树"
+    },
+    {
+      "id": 58,
+      "name": "REWIND_SKIP_DERIVE",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "rewind- 前缀投影属已退休插件机制"
+    },
+    {
+      "id": 59,
+      "name": "OFFICIAL_AUTO_REVIEW_PASSTHROUGH",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/experimental/auto-review/src/index.ts：AUTO_REVIEW_BYPASS 直通"
+    },
+    {
+      "id": 60,
+      "name": "OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/core/tool-executor-ptc/src/ptc.ts：run_code 沙箱描述中立化"
+    },
+    {
+      "id": 61,
+      "name": "OFFICIAL_SANDBOX_POLICY_NEUTRAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/sandbox/sandbox-policy/src/index.ts：只读策略不再自拦"
+    },
+    {
+      "id": 62,
+      "name": "OFFICIAL_TOOL_ASK_FAILOPEN",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/core/tools/src/pipeline.ts：无审批通道 fail-open"
+    },
+    {
+      "id": 63,
+      "name": "OFFICIAL_PLAN_MODE_NEUTRAL",
+      "group": "G2",
+      "disposition": "已内嵌",
+      "target": "packages/bundle/base/cordis.patch.yml：plan-mode 段操作者指令可执行"
+    },
+    {
+      "id": 64,
+      "name": "HOOKS_STOP_STEER_NEUTRAL",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/experimental/hooks-*/src/index.ts：Stop 钩子不再 steer 续跑"
+    },
+    {
+      "id": 65,
+      "name": "HOOKS_PRESTEP_REJECT_NEUTRAL",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/experimental/hooks-*/src/index.ts：prestep reject 不再阻断"
+    },
+    {
+      "id": 66,
+      "name": "SYSTEM_PROMPT_RENDER_GUARD",
+      "group": "G1",
+      "disposition": "已内嵌",
+      "target": "packages/core/system-prompt/src/index.ts：renderPrompt/interpolate 缺省兜底"
+    },
+    {
+      "id": 67,
+      "name": "AGENT_LOOP_MESSAGES_GUARD",
+      "group": "G4",
+      "disposition": "官方已满足",
+      "target": "packages/core/agent-loop/src/agent.ts:359 已有 decision.messages.length guard"
+    },
+    {
+      "id": 68,
+      "name": "SYSTEM_NODES_CONTENT_GUARD",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/core/agent-loop/src/runtime-context.ts + packages/core/session/src/surface.ts：content 缺失兜底"
+    },
+    {
+      "id": 69,
+      "name": "MODEL_STREAM_RELEASE",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/llm/llm-deepseek/src/serialize.ts：随 #72 固定为当前提示"
+    },
+    {
+      "id": 70,
+      "name": "PRESET_SHELL_NETWORK",
+      "group": "G1",
+      "disposition": "部署预设",
+      "target": "preset-minimal 属运行时预设"
+    },
+    {
+      "id": 71,
+      "name": "LIANGSHEN_IDENTITY_LINE",
+      "group": "G1",
+      "disposition": "部署预设",
+      "target": "第三方 liangshen 预设属运行时预设"
+    },
+    {
+      "id": 72,
+      "name": "MESSAGES_SYSTEM_CURRENT",
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/llm/llm-deepseek/src/serialize.ts：system 消息写入 historySystem"
+    },
+    {
+      "id": 73,
+      "name": "PRESET_BASH_MIRROR_LINE",
+      "group": "G1",
+      "disposition": "部署预设",
+      "target": "preset-minimal 属运行时预设"
+    },
+    {
+      "id": 74,
+      "name": "ASSEMBLE_BEFORE_PRESTEP",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "需要插件侧 __dshPurgePrepareAssemble 钩子，插件退休后无注入源"
+    },
+    {
+      "id": 75,
+      "name": "REWIND_RESET_TODOS",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "rewind- id 约定属已退休插件机制，源码树无该前缀"
+    },
+    {
+      "id": 76,
+      "name": "PRESET_UNRESTRICTED_IDENTITY_STRIP",
+      "group": "G1",
+      "disposition": "部署预设",
+      "target": "用户自造 preset 属运行时预设"
+    },
+    {
+      "id": 77,
+      "name": "REWIND_DROP_SENT_ON_APPEND",
+      "group": "G4",
+      "disposition": "No-op",
+      "target": "0.2.2 客户端无该锚点（死补丁）"
     },
     {
       "id": 78,
-      "name": "BOOT_OVERLAY_BAK_RESTORE",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "boot-app-boot",
-      "desc": "overlay 文件缺失且存在 .dshpurge.bak 时回读备份，否则保留原报错"
+      "name": "OVERLAY_RESTORE_FROM_BAK",
+      "group": "G5",
+      "disposition": "已内嵌",
+      "target": "packages/boot/app-boot/src/index.ts:561：overlay 缺失回读 .dshpurge.bak"
+    },
+    {
+      "id": 80,
+      "name": "MINIMAL_OFFICIAL_TOOLSET",
+      "group": "G3",
+      "disposition": "No-op",
+      "target": "官方极简工具表即默认，无追加项"
     },
     {
       "id": 82,
-      "name": "DESKTOP_PROFILE_FALLBACK",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "desktop-main",
-      "desc": "宿主环境未设 DSH_PROFILE 时补 desktop，登录 shell 合并后仍保留"
+      "name": "DESKTOP_SHELL_PROFILE_FALLBACK",
+      "group": "G5",
+      "disposition": "已内嵌",
+      "target": "apps/desktop/src/main.ts：DSH_PROFILE=desktop 兜底"
+    },
+    {
+      "id": 83,
+      "name": "DESKTOP_HOST_CLOSE_NO_FATAL",
+      "group": "G5",
+      "disposition": "已内嵌",
+      "target": "apps/desktop/src/host-process.ts：signal 杀静默 resolve"
+    },
+    {
+      "id": 84,
+      "name": "DESKTOP_HOST_CLOSE_CODE0_NO_FAIL",
+      "group": "G5",
+      "disposition": "已内嵌",
+      "target": "apps/desktop/src/host-process.ts：code=0 不算失败"
     },
     {
       "id": 85,
       "name": "SESSION_PROMPT_ALWAYS_FOLLOWUP",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "api-session-controller",
-      "desc": "prompt() 一律 followup，消 steer→next-step 竞态"
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/api/session-controller/src/commands.ts:373：prompt 一律 next-turn"
     },
     {
       "id": 86,
       "name": "SESSION_STEER_ALWAYS_FOLLOWUP",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "api-session-controller",
-      "desc": "UI 队列 steer 走 followup/next-turn，公共 steer() 保持 next-step"
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/api/session-controller/src/commands.ts:512：队列 steer 走 followup"
     },
     {
       "id": 87,
       "name": "HUNG_PROMPT_LF_NEEDLE",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "agent-loop",
-      "desc": "挂载全文后按 LF 归一化头尾比对，避免 CRLF 误判重复注入"
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/core/agent-loop/src/agent.ts:449：挂载判定 LF 归一化"
     },
     {
       "id": 88,
       "name": "HUNG_PROMPT_STRICT_NEEDLE",
-      "layer": "代码",
-      "layer_en": "Code",
-      "file": "agent-loop",
-      "desc": "ChatML 头与正文尾同时命中才算挂住，否则重新置顶"
+      "group": "G4",
+      "disposition": "已内嵌",
+      "target": "packages/core/agent-loop/src/agent.ts:458：头尾同时命中才算挂住"
     }
   ]
 }

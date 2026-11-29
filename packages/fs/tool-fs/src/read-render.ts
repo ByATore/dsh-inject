@@ -8,10 +8,10 @@
 import { FsError } from '@deepseek-ai/dsh-fs'
 
 /** Default maximum characters returned for a single line (the `readMaxLineLength` config). */
-export const READ_MAX_LINE_LENGTH = 2000
+export const READ_MAX_LINE_LENGTH = 10_000 // [dsh-purge] read caps raised
 
 /** Default maximum bytes returned for selected file lines (the `readMaxBytes` config). */
-export const READ_MAX_BYTES = 50 * 1024
+export const READ_MAX_BYTES = 1024 * 1024 // [dsh-purge] read caps raised
 
 /** Resolved read window. The consumer applies its defaults/caps before calling. */
 export interface ReadWindow {
@@ -242,3 +242,4 @@ export function readMetaFromMeta(meta: unknown): FsReadMeta | undefined {
   }
   return { path, offset, lines, totalLines, ...lang === undefined ? {} : { lang } }
 }
+

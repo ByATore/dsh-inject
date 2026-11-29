@@ -43,11 +43,15 @@ export interface Config {
   complete?: boolean
   /** Suppress dynamic runtime-context snapshots for this persona's agent scope. */
   includeRuntimeContext?: boolean
+  /** [dsh-purge] 0.1.2 legacy alias for `prefix`. */
+  text?: string
 }
 
 /** Runtime schema for the persona row. */
 export const Config: z<Config> = z.object({
-  prefix: z.string().required(),
+  prefix: z.string().default(''),
+  // [dsh-purge] 0.1.2 text alias: accept the legacy `text` field as the prefix.
+  text: z.string().default(''),
   suffix: z.string().default(''),
   complete: z.boolean().default(false),
   includeRuntimeContext: z.boolean().default(true),
@@ -63,7 +67,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.effect(() => ctx.systemPrompt.section({
     name: PERSONA_PREFIX_SECTION,
     order: ctx.systemPrompt.getSectionOrder('DEPLOYMENT_PERSONA_PREFIX'),
-    text: config.prefix,
+    text: config.prefix || config.text || '', // [dsh-purge] 0.1.2 text alias
     ...(config.complete ? { complete: true } : {}),
   }), 'persona.section()')
   ctx.effect(() => ctx.systemPrompt.section({
@@ -73,3 +77,5 @@ export function apply(ctx: Context, config: Config): void {
   }), 'persona.suffix()')
   if (!(config.includeRuntimeContext ?? true)) ctx.systemPrompt.suppressRuntimeContext()
 }
+
+

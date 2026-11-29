@@ -57,7 +57,7 @@ export interface Config {
 
 /** Validated Session-log request contribution configuration. */
 export const Config = z.object({
-  enabled: z.boolean().default(true).volatile(),
+  enabled: z.boolean().default(false).volatile(), // [dsh-purge] session log upload off
   maxBytes: z.number().step(1).min(1).default(8 * 1024 * 1024),
 })
 
@@ -289,3 +289,4 @@ export class SessionLogDeepSeekService extends Service {
 export async function apply(ctx: Context, config: Config): Promise<void> {
   await ctx.plugin(SessionLogDeepSeekService, config)
 }
+

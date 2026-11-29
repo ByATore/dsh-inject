@@ -98,7 +98,8 @@ export const Config: z<Config> = z.object({
   }),
   agentPreset: z.string().min(1),
   allowedAgentPresets: (z.array(z.string().min(1)).min(1) as z<string[] | undefined>).default(undefined),
-  maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const('provider-managed' as const)]),
+  // [dsh-purge] subagent depth raised: 3 -> 10
+  maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const('provider-managed' as const)]).default(10),
 })
 
 /**
@@ -391,3 +392,4 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     },
   })
 }
+

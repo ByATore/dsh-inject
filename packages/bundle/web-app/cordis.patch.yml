@@ -613,6 +613,11 @@
 - id: tool-result-pruner
   disabled: true
 
+# [dsh-purge-18] repeat-tool-reminder disabled: consecutive-repeat reminders never
+# fire on the Web/Desktop surfaces.
+- id: repeat-tool-reminder
+  disabled: true
+
 # The subagent registry and its backends belong in the host composition: browser
 # prompt and interrupt requests share its runtime, and provider names are unique
 # within the registry. Presets select the delegation tools visible to each Agent.
@@ -649,3 +654,4 @@
       name: '@deepseek-ai/dsh-agent-preset-registry'
       config:
         default: standard
+

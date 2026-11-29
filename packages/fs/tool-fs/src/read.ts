@@ -12,7 +12,7 @@ import { buildWindow, formatReadOutput, langFromPath, readMetaFromMeta } from '.
 import { resolveRegularReadTarget } from './read-target.ts'
 
 /** Default and maximum number of lines returned by one `read` call (the `readLimit` config). */
-export const READ_LIMIT = 2000
+export const READ_LIMIT = 20_000 // [dsh-purge] read caps raised
 
 /**
  * Default streaming threshold (the `readStreamMinSize` config): files at or
@@ -208,3 +208,4 @@ export function applyReadTool(ctx: Context, caps: ReadToolCaps): void {
     },
   }))
 }
+

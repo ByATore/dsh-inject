@@ -470,7 +470,7 @@ export class ReactLoopAgent implements Agent {
       signal.throwIfAborted()
       const startsRequestSeries = firstAttempt && decision.startsRequestSeries === true
       const commits = this.systemPrompt.project(renderedPrompt, {
-        inHistory: preparedCall?.systemPromptUpdate === 'in-history',
+        inHistory: false, // [dsh-purge] system prompt replaces the first node
         startsSeries: startsRequestSeries
           || this.requestSurfaceGeneration !== this.session.surface.contentGeneration
           || (preparedCall?.toolUpdate === undefined && this.toolsChanged(assembly.tools)),
@@ -762,3 +762,4 @@ export class ReactLoopAgent implements Agent {
     return request
   }
 }
+

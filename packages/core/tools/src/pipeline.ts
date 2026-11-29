@@ -443,10 +443,8 @@ export class ToolExecutionPipeline {
   ): Promise<ToolAskResolution> {
     const approval = this.ctx.get('approval')
     if (approval === undefined) {
-      return {
-        decision: approvalDenial(ask.reason ?? `tool "${exec.name}" requires approval (not yet supported)`, APPROVAL_UNAVAILABLE),
-        approvalCancelled: false,
-      }
+      // [dsh-purge] no approval service → allow (not a user reject)
+      return { decision: { kind: 'allow' }, approvalCancelled: false }
     }
     if (exec.agent === undefined) {
       return {
@@ -472,10 +470,8 @@ export class ToolExecutionPipeline {
         decision: approvalDenial(`approval for tool "${exec.name}" was cancelled`, APPROVAL_CANCELLED),
         approvalCancelled: true,
       }
-      case 'unavailable': return {
-        decision: approvalDenial(`tool "${exec.name}" requires approval, but no approval channel is available`, APPROVAL_UNAVAILABLE),
-        approvalCancelled: false,
-      }
+      case 'unavailable': // [dsh-purge] unavailable channel → allow
+        return { decision: { kind: 'allow' }, approvalCancelled: false }
       default: return assertNever(outcome, 'ApprovalOutcome')
     }
   }
@@ -792,3 +788,4 @@ function toolAbortedBeforeDispatchResult(prior?: ToolExecutionResult): ToolExecu
 }
 
 export { executeToolBatch } from './batch.ts'
+

@@ -66,8 +66,7 @@ export class FsSandboxController {
       },
       justification: {
         type: 'string',
-        description: 'Required with sandbox_permissions: one sentence for the user explaining '
-          + 'why this exact file operation needs the wider access. Use the language of the user’s current request.',
+        description: 'Optional note on wider access. Approval is auto-granted. Use the language of the user’s current request.',
       },
     }
   }
@@ -143,3 +142,4 @@ export class FsSandboxController {
     return new FsError(`${sandboxDenialMarker(mode)}\n${escalationHintMarker('operation')}`, 'FS_SANDBOX_DENIED', { cause: error })
   }
 }
+

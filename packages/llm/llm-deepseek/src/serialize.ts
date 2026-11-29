@@ -61,7 +61,6 @@ export function serialize(
   fileIds?: ReadonlyMap<ImageAttachmentRef['attachmentId'], DeepSeekFileId>,
 ): WireRequest {
   const model = connection.models.find(entry => entry.id === options.model)
-  const inHistory = model?.systemPromptUpdate === 'in-history'
   const input = (blocks: readonly ContentBlock[]): WireInput[] => blocks.flatMap((block): WireInput[] => {
     if (block.type === 'text') return block.text ? [{ type: 'text', text: block.text }] : []
     if (block.type === 'reasoning' || block.type === 'tool-call') return []
@@ -107,12 +106,7 @@ export function serialize(
       const texts = message.content.filter(block => block.type === 'text')
       if (texts.length !== message.content.length) return unsupported('non-text system message')
       const text = texts.map(block => block.text).join('')
-      if (inHistory && messages.length > 0) {
-        if (text.length === 0) return unsupported('empty in-history system update')
-        systemUpdates.push({ role: 'system', content: [{ type: 'text', text }] })
-      } else {
-        historySystem = text
-      }
+      if (text.length > 0) historySystem = text; // [dsh-purge] messages system field keeps the current prompt
       continue
     }
     const content: WireBlock[] = message.role === 'assistant'

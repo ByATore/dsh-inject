@@ -30,8 +30,10 @@ function sectionsOf(message: UserMessage): readonly ContextSnapshotSection[] | u
 }
 
 function textOf(message: Message): string | undefined {
-  const [block] = message.content
-  return message.content.length === 1 && block?.type === 'text' ? block.text : undefined
+  // [dsh-purge] guard undefined content: a rewind-replayed message may carry no content array.
+  const content = Array.isArray(message?.content) ? message.content : []
+  const [block] = content
+  return content.length === 1 && block?.type === 'text' ? block.text : undefined
 }
 
 /** One uncommitted system-prompt surface operation for request admission or reconciliation. */
@@ -179,3 +181,4 @@ export class RuntimeContextProjection {
     })
   }
 }
+

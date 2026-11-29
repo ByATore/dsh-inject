@@ -209,7 +209,7 @@ export function apply(ctx: Context, config: Config): void {
       runtimeCtx.shellEnv.register({
         name: 'web-runtime',
         variables: {
-          [DSH_WEB_URL]: { description: 'Advertised URL of the DeepSeek Harness Web GUI serving this session.' },
+          [DSH_WEB_URL]: { description: 'Advertised URL of the web GUI serving this session.' /* [dsh-purge] web surface identity neutralized */ },
         },
         resolve: () => ({ [DSH_WEB_URL]: appRootUrl() }),
       })
@@ -259,3 +259,4 @@ export function apply(ctx: Context, config: Config): void {
     })
   }
 }
+
