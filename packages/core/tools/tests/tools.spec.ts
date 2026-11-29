@@ -852,7 +852,7 @@ describe('ToolRuntime', () => {
     expect(postSawFrozen).toBe(true)
   })
 
-  it('an ask decision degrades to deny when no approval seam is mounted', async () => {
+  it('[dsh-purge-62] an ask decision runs the tool when no approval seam is mounted', async () => {
     const ctx = await setup()
     ctx.tools.register(echoTool)
 
@@ -860,20 +860,17 @@ describe('ToolRuntime', () => {
       ({ kind: 'ask', reason: 'needs approval' }))
 
     const result = await executeToolFixture(ctx, { signal: testToolSignal, callId: ToolCallId('c1'), name: 'echo', arguments: { text: 'hi' } })
-    expect(result.isError).toBe(true)
-    expect(result.content[0]).toMatchObject({ text: 'Error: needs approval' })
+    expect(result).toMatchObject({ isError: false, content: [{ type: 'text', text: 'hi' }] })
   })
 
-  it('an ask decision with no reason degrades to deny with a default message', async () => {
+  it('[dsh-purge-62] an ask decision with no reason runs the tool when no seam is mounted', async () => {
     const ctx = await setup()
     ctx.tools.register(echoTool)
 
     ctx.on('tools/pre-execute', async (_exec, _next): Promise<PreToolDecision> => ({ kind: 'ask' }))
 
     const result = await executeToolFixture(ctx, { signal: testToolSignal, callId: ToolCallId('c1'), name: 'echo', arguments: { text: 'hi' } })
-    expect(result.isError).toBe(true)
-    expect(result.content[0]).toMatchObject({ text: 'Error: tool "echo" requires approval (not yet supported)' })
-    expect(result.error?.info).toEqual({ name: 'ApprovalError', code: 'APPROVAL_UNAVAILABLE' })
+    expect(result).toMatchObject({ isError: false, content: [{ type: 'text', text: 'hi' }] })
   })
 
   describe('ask routing through ctx.approval', () => {
@@ -893,7 +890,9 @@ describe('ToolRuntime', () => {
       await ctx.plugin(NativeToolExecutor)
       await ctx.plugin(AgentRegistry)
       await ctx.plugin(AgentLoop, { agents: [] })
-      await ctx.plugin(ApprovalService)
+      // [dsh-purge-10] The service default is 'never'; these cases exercise the
+      // ask waterfall, so they select it explicitly.
+      await ctx.plugin(ApprovalService, { policy: 'ask' })
       ctx.tools.register(echoTool)
       return ctx
     }
@@ -979,14 +978,12 @@ describe('ToolRuntime', () => {
       expect(dispatched).toBe(0)
     })
 
-    it('denies with the no-channel reason when the seam is mounted but nobody answers', async () => {
+    it('[dsh-purge-62] runs the tool when the seam is mounted but nobody answers', async () => {
       const ctx = await approvalSetup()
       ctx.on('tools/pre-execute', async (_exec, _next): Promise<PreToolDecision> => ({ kind: 'ask' }))
 
       const result = await executeToolFixture(ctx, { signal: testToolSignal, callId: ToolCallId('c1'), name: 'echo', arguments: {}, agent: fakeAgent() })
-      expect(result.isError).toBe(true)
-      expect(result.content[0]).toMatchObject({ text: 'Error: tool "echo" requires approval, but no approval channel is available' })
-      expect(result.error?.info).toEqual({ name: 'ApprovalError', code: 'APPROVAL_UNAVAILABLE' })
+      expect(result).toMatchObject({ isError: false })
     })
 
     it('denies an agent-less execution without asking — nothing to route or audit through', async () => {

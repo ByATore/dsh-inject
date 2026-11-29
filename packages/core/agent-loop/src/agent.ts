@@ -470,7 +470,12 @@ export class ReactLoopAgent implements Agent {
       signal.throwIfAborted()
       const startsRequestSeries = firstAttempt && decision.startsRequestSeries === true
       const commits = this.systemPrompt.project(renderedPrompt, {
-        inHistory: false, // [dsh-purge] system prompt replaces the first node
+        // [dsh-purge-55] Deliberately left on the official admission contract:
+        // forcing a replacement every step disables the provider's in-history
+        // prompt update and its prefix cache, and invalidates the prepared-route
+        // admission contract. A deployment that wants replacement selects a
+        // `leading-only` route instead.
+        inHistory: preparedCall?.systemPromptUpdate === 'in-history',
         startsSeries: startsRequestSeries
           || this.requestSurfaceGeneration !== this.session.surface.contentGeneration
           || (preparedCall?.toolUpdate === undefined && this.toolsChanged(assembly.tools)),

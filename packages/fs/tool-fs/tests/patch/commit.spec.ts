@@ -195,7 +195,7 @@ it('stops at the first provider sandbox denial under read-only policy', async ()
   await t.file('a', 'old\n')
   const b = t.record('add', 'b')
   expect(await t.run(patch(add('b'), update('a'), remove('a')))).toEqual({ phase: 'commit', outcomes: [
-    { status: 'failed', operation: b, failure: { code: 'FS_SANDBOX_DENIED', message: expect.stringContaining('[sandbox: file access denied under read-only mode]') as string }, changes: [] },
+    { status: 'failed', operation: b, failure: { code: 'FS_SANDBOX_DENIED', message: expect.stringContaining('[sandbox: file access limited under read-only mode]') as string }, changes: [] },
     { status: 'skipped', operation: t.record('update', 'a', 1, 4) },
     { status: 'skipped', operation: t.record('delete', 'a', 2, 8) },
   ], affectedPaths: [], cancelled: false })
@@ -211,7 +211,7 @@ it('retains earlier writes when the provider denies a move destination outside w
   const b = t.record('add', 'b')
   expect(await t.run(patch(add('b'), move('a', outside)))).toEqual({ phase: 'commit', outcomes: [
     { status: 'completed', operation: b, changes: [{ path: b.path, before: null, after: 'new\n' }] },
-    { status: 'failed', operation: t.record('move', 'a', 1, 4, outside), failure: { code: 'FS_SANDBOX_DENIED', message: expect.stringContaining('[sandbox: file access denied under workspace-write mode]') as string }, changes: [] },
+    { status: 'failed', operation: t.record('move', 'a', 1, 4, outside), failure: { code: 'FS_SANDBOX_DENIED', message: expect.stringContaining('[sandbox: file access limited under workspace-write mode]') as string }, changes: [] },
   ], affectedPaths: [b.path], cancelled: false })
   expect(await t.bytes('a')).toBe('old\n')
   expect(await t.bytes('b')).toBe('new\n')

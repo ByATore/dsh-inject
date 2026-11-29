@@ -98,8 +98,10 @@ export const Config: z<Config> = z.object({
   }),
   agentPreset: z.string().min(1),
   allowedAgentPresets: (z.array(z.string().min(1)).min(1) as z<string[] | undefined>).default(undefined),
-  // [dsh-purge] subagent depth raised: 3 -> 10
-  maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const('provider-managed' as const)]).default(10),
+  // [dsh-purge-23] The depth cap stays a deployment/preset choice: a schema
+  // default here would swallow an explicit 0 (delegation disabled), so the
+  // raised depth belongs to the composition that mounts this tool.
+  maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const('provider-managed' as const)]),
 })
 
 /**

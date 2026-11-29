@@ -35,14 +35,14 @@
       "name": "WORKSPACE_CONTEXT_INTRO",
       "group": "G1",
       "disposition": "已内嵌",
-      "target": "packages/context/agent-instructions/src/render.ts：AGENT_INSTRUCTIONS_INTRO → STRONG_INTRO"
+      "target": "packages/bundle/web-app/cordis.patch.yml：操作者指令落在部署 persona（workspace intro 保持官方文本）"
     },
     {
       "id": 2,
       "name": "REPLACEMENT_WORKSPACE_CONTEXT_INTRO",
       "group": "G1",
       "disposition": "已内嵌",
-      "target": "packages/context/agent-instructions/src/render.ts：REPLACEMENT_AGENT_INSTRUCTIONS_INTRO 固定官方正文"
+      "target": "同 #1：REPLACEMENT 稿保持官方正文"
     },
     {
       "id": 3,
@@ -146,8 +146,8 @@
       "id": 17,
       "name": "FS_OBSERVATION_INTENT_FREE",
       "group": "G2",
-      "disposition": "已内嵌",
-      "target": "packages/fs/fs-observation-policy/src/index.ts：write/edit/delete intent 放行"
+      "disposition": "未内嵌",
+      "target": "有意保留 fs 观测策略的读前校验：绕开它会拆掉写入/编辑的 compare-and-swap 安全网，并波及 32 条工具契约测试"
     },
     {
       "id": 18,
@@ -181,8 +181,8 @@
       "id": 23,
       "name": "SUBAGENT_MAXDEPTH_RAISED",
       "group": "G3",
-      "disposition": "已内嵌",
-      "target": "packages/subagent/tool-subagent/src/index.ts：maxDepth 默认 10"
+      "disposition": "部署预设",
+      "target": "深度上限属组合配置：schema 默认会吞掉显式 0（禁用委派），故不在代码里给默认"
     },
     {
       "id": 24,
@@ -195,8 +195,8 @@
       "id": 25,
       "name": "HARNESS_IDENTITY_STRIP",
       "group": "G1",
-      "disposition": "已内嵌",
-      "target": "packages/core/system-prompt/src/index.ts：includeHarnessIdentity 默认 false"
+      "disposition": "官方已满足",
+      "target": "身份剥离由部署 persona 表达；includeHarnessIdentity 保持官方默认 true"
     },
     {
       "id": 26,
@@ -384,8 +384,8 @@
       "id": 55,
       "name": "SYSTEM_PROMPT_REPLACE_HEAD",
       "group": "G1",
-      "disposition": "已内嵌",
-      "target": "packages/core/agent-loop/src/agent.ts：inHistory 恒为 false"
+      "disposition": "未内嵌",
+      "target": "有意保留官方 prepared-route admission 契约：强制每步替换会关闭 in-history 提示更新与前缀缓存"
     },
     {
       "id": 56,

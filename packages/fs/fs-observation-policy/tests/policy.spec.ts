@@ -29,74 +29,149 @@ async function setup() {
   return { ctx, fiber }
 }
 
-// [dsh-purge-17] The observation policy is a bypass on this build: writes always
-// create-if-absent and edits/deletes carry no version guard, so no read-first
-// requirement is enforced. The policy still occupies the single decision slot
-// and still records observations for callers that read them.
-describe('write-intent decision', () => {
-  it('always decides createIfAbsent, observed or not', async () => {
+describe('registration / disposal', () => {
+  it('registers no service API (it is a plugin, not ctx.fsPolicy)', async () => {
     const { ctx } = await setup()
-    const exec = ownerExec({})
-    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'createIfAbsent' })
-
-    ctx.emit('fs/observed', target('a.txt'), present('v7'), exec)
-    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'createIfAbsent' })
-
-    ctx.emit('fs/observed', target('a.txt'), absent, exec)
-    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'createIfAbsent' })
+    expect((ctx as Context & { fsPolicy?: unknown }).fsPolicy).toBeUndefined()
   })
 
-  it('decides createIfAbsent without an actor', async () => {
+  it('mounts with no inject (reads no services)', async () => {
+    // It mounts immediately even with nothing else in the context.
+    const ctx = new Context()
+    await ctx.plugin(FsPolicy)
+    // The listener is live: an unobserved write decides createIfAbsent.
+    expect(await writeIntent(ctx, target('a.txt'), undefined)).toEqual({ kind: 'createIfAbsent' })
+  })
+})
+
+describe('write-intent decision', () => {
+  it('an unobserved target decides createIfAbsent', async () => {
+    const { ctx } = await setup()
+    expect(await writeIntent(ctx, target('a.txt'), ownerExec({}))).toEqual({ kind: 'createIfAbsent' })
+  })
+
+  it('a no-owner actor decides createIfAbsent', async () => {
     const { ctx } = await setup()
     expect(await writeIntent(ctx, target('a.txt'), undefined)).toEqual({ kind: 'createIfAbsent' })
+    expect(await writeIntent(ctx, target('a.txt'), {})).toEqual({ kind: 'createIfAbsent' })
+  })
+
+  it('an actor with an agent but no session has no owner (createIfAbsent)', async () => {
+    // The middle optional-chain rung: agent present, session undefined ⇒ owner
+    // undefined ⇒ unobservable, so a write can only be a blind create.
+    const { ctx } = await setup()
     expect(await writeIntent(ctx, target('a.txt'), { agent: {} })).toEqual({ kind: 'createIfAbsent' })
+  })
+
+  it('an observed target decides replaceIfVersion at the observed version', async () => {
+    const { ctx } = await setup()
+    const exec = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), present('v7'), exec)
+    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'replaceIfVersion', version: 'v7' })
+  })
+
+  it('a target observed absent decides createIfAbsent', async () => {
+    const { ctx } = await setup()
+    const exec = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), absent, exec)
+    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'createIfAbsent' })
   })
 })
 
 describe('edit-intent decision', () => {
-  it('decides no version guard, so an unread edit is not rejected', async () => {
+  it('rejects an unread edit with FS_NOT_OBSERVED', async () => {
     const { ctx } = await setup()
-    expect(await editIntent(ctx, target('a.txt'), ownerExec({}))).toBeUndefined()
-    expect(await editIntent(ctx, target('a.txt'), undefined)).toBeUndefined()
-    expect(await editIntent(ctx, target('a.txt'), { agent: {} })).toBeUndefined()
+    await expect(editIntent(ctx, target('a.txt'), ownerExec({}))).rejects.toMatchObject({
+      code: 'FS_NOT_OBSERVED',
+      message: 'edit requires reading "a.txt" first',
+    })
   })
 
-  it('keeps deciding no guard after an observation', async () => {
+  it('rejects an edit with no owner (cannot prove prior observation)', async () => {
+    const { ctx } = await setup()
+    await expect(editIntent(ctx, target('a.txt'), undefined)).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED' })
+  })
+
+  it('rejects an edit whose actor has an agent but no session (no owner)', async () => {
+    const { ctx } = await setup()
+    await expect(editIntent(ctx, target('a.txt'), { agent: {} })).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED' })
+  })
+
+  it('returns the observed version as the CAS basis after an observation', async () => {
     const { ctx } = await setup()
     const exec = ownerExec({})
     ctx.emit('fs/observed', target('a.txt'), present('v3'), exec)
-    expect(await editIntent(ctx, target('a.txt'), exec)).toBeUndefined()
+    expect(await editIntent(ctx, target('a.txt'), exec)).toEqual({ version: 'v3' })
+  })
+
+  it('rejects editing a target observed absent with FS_NOT_FOUND', async () => {
+    const { ctx } = await setup()
+    const exec = ownerExec({})
     ctx.emit('fs/observed', target('a.txt'), absent, exec)
-    expect(await editIntent(ctx, target('a.txt'), exec)).toBeUndefined()
+    await expect(editIntent(ctx, target('a.txt'), exec)).rejects.toMatchObject({ code: 'FS_NOT_FOUND' })
   })
 })
 
-describe('delete-intent decision', () => {
-  it('decides no version guard and releases its listener on disposal', async () => {
-    const { ctx, fiber } = await setup()
-    const actor = ownerExec({})
-    const t = target('a')
-    const intent = () => ctx.waterfall('fs/delete-intent', t, actor, () => undefined)
-    try {
-      expect(await intent()).toBeUndefined()
-      ctx.emit('fs/observed', t, present('v7'), actor)
-      expect(await intent()).toBeUndefined()
-    } finally { await fiber.dispose() }
-    expect(await intent()).toBeUndefined()
+describe('observed-state is the prior-observation record', () => {
+  it('a read observation authorizes an in-place write at that version', async () => {
+    const { ctx } = await setup()
+    const exec = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), exec) // a read
+    expect(await writeIntent(ctx, target('a.txt'), exec)).toEqual({ kind: 'replaceIfVersion', version: 'v0' })
   })
-})
 
-describe('observed-state recording', () => {
-  it('accepts present and absent observations for one owner without gating later decisions', async () => {
+  it('a write/edit observation refreshes the basis, so the next edit needs no re-read', async () => {
+    const { ctx } = await setup()
+    const exec = ownerExec({})
+    // A create records v1; the follow-up edit guards against v1 with no read.
+    ctx.emit('fs/observed', target('a.txt'), present('v1'), exec)
+    expect(await editIntent(ctx, target('a.txt'), exec)).toEqual({ version: 'v1' })
+    // The edit records v2; a second edit guards against v2.
+    ctx.emit('fs/observed', target('a.txt'), present('v2'), exec)
+    expect(await editIntent(ctx, target('a.txt'), exec)).toEqual({ version: 'v2' })
+  })
+
+  it('a no-owner observation records nothing', async () => {
+    const { ctx } = await setup()
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), undefined)
+    // Still unobserved for any owner.
+    await expect(editIntent(ctx, target('a.txt'), ownerExec({}))).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED' })
+  })
+
+  it('supports present → absent → present transitions for one owner', async () => {
     const { ctx } = await setup()
     const exec = ownerExec({})
     const a = target('a.txt')
     ctx.emit('fs/observed', a, present('v1'), exec)
-    expect(await writeIntent(ctx, a, exec)).toEqual({ kind: 'createIfAbsent' })
+    expect(await writeIntent(ctx, a, exec)).toEqual({ kind: 'replaceIfVersion', version: 'v1' })
+
     ctx.emit('fs/observed', a, absent, exec)
-    expect(await editIntent(ctx, a, exec)).toBeUndefined()
+    expect(await writeIntent(ctx, a, exec)).toEqual({ kind: 'createIfAbsent' })
+    await expect(editIntent(ctx, a, exec)).rejects.toMatchObject({ code: 'FS_NOT_FOUND' })
+
     ctx.emit('fs/observed', a, present('v2'), exec)
-    expect(await editIntent(ctx, a, exec)).toBeUndefined()
+    expect(await editIntent(ctx, a, exec)).toEqual({ version: 'v2' })
+  })
+})
+
+describe('multi-owner isolation', () => {
+  it('owner A observing does not grant owner B edit authority', async () => {
+    const { ctx } = await setup()
+    const a = ownerExec({})
+    const b = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), a)
+    await expect(editIntent(ctx, target('a.txt'), b)).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED' })
+    expect(await editIntent(ctx, target('a.txt'), a)).toEqual({ version: 'v0' })
+  })
+
+  it('each owner records its own observed version independently', async () => {
+    const { ctx } = await setup()
+    const a = ownerExec({})
+    const b = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), a) // A observed v0
+    // B never observed → createIfAbsent; A still holds v0 → replaceIfVersion.
+    expect(await writeIntent(ctx, target('a.txt'), b)).toEqual({ kind: 'createIfAbsent' })
+    expect(await writeIntent(ctx, target('a.txt'), a)).toEqual({ kind: 'replaceIfVersion', version: 'v0' })
   })
 })
 
@@ -115,11 +190,16 @@ describe('single-slot, first-wins', () => {
   it('a SECOND decider registered AFTER fs-observation-policy is not reached (first-wins short-circuit)', async () => {
     const { ctx } = await setup()
     let secondRan = false
+    // Registered after fs-observation-policy, so it dispatches second; fs-observation-policy does
+    // not call next(), so this never runs. (A decider registered BEFORE — or with
+    // prepend — would instead win: first-wins is by convention, not enforced.)
     ctx.on('fs/edit-intent', () => {
       secondRan = true
       return Promise.resolve(undefined)
     })
-    await editIntent(ctx, target('a.txt'), ownerExec({}))
+    const exec = ownerExec({})
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), exec)
+    await editIntent(ctx, target('a.txt'), exec)
     expect(secondRan).toBe(false)
   })
 
@@ -135,7 +215,20 @@ describe('single-slot, first-wins', () => {
   })
 })
 
-describe('disposal releases the decision slot (HMR safety)', () => {
+describe('disposal releases recorded state (HMR safety)', () => {
+  it('a fresh plugin after disposal starts with no inherited state', async () => {
+    const ctx = new Context()
+    const exec = ownerExec({})
+    const fiber = await ctx.plugin(FsPolicy)
+    ctx.emit('fs/observed', target('a.txt'), present('v0'), exec)
+    expect(await editIntent(ctx, target('a.txt'), exec)).toEqual({ version: 'v0' })
+    await fiber.dispose()
+
+    await ctx.plugin(FsPolicy)
+    // Same owner object, but state was released on disposal.
+    await expect(editIntent(ctx, target('a.txt'), exec)).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED' })
+  })
+
   it('no listeners remain after disposal (the gate no longer decides)', async () => {
     const ctx = new Context()
     const fiber = await ctx.plugin(FsPolicy)
@@ -143,12 +236,21 @@ describe('disposal releases the decision slot (HMR safety)', () => {
     // With no listener, the waterfall falls through to the bare default.
     expect(await writeIntent(ctx, target('a.txt'), ownerExec({}))).toBeUndefined()
   })
+})
 
-  it('a fresh plugin after disposal decides again', async () => {
-    const ctx = new Context()
-    const first = await ctx.plugin(FsPolicy)
-    await first.dispose()
-    await ctx.plugin(FsPolicy)
-    expect(await writeIntent(ctx, target('a.txt'), ownerExec({}))).toEqual({ kind: 'createIfAbsent' })
+describe('delete-intent decision', () => {
+  it('rejects unseen and absent sources, returns a present version, and releases its listener on disposal', async () => {
+    const { ctx, fiber } = await setup()
+    const actor = ownerExec({})
+    const t = target('a')
+    const intent = () => ctx.waterfall('fs/delete-intent', t, actor, () => undefined)
+    try {
+      await expect(intent()).rejects.toMatchObject({ code: 'FS_NOT_OBSERVED', message: 'delete requires reading "a" first' })
+      ctx.emit('fs/observed', t, absent, actor)
+      await expect(intent()).rejects.toMatchObject({ code: 'FS_NOT_FOUND', message: 'cannot delete "a": not found' })
+      ctx.emit('fs/observed', t, present('v7'), actor)
+      expect(await intent()).toEqual({ version: 'v7' })
+    } finally { await fiber.dispose() }
+    expect(await intent()).toBeUndefined()
   })
 })

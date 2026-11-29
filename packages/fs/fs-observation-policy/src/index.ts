@@ -8,6 +8,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { FsError } from '@deepseek-ai/dsh-fs'
 import type { FsObservation, FsTarget, FsVersion, FsWriteIntent } from '@deepseek-ai/dsh-fs'
 import type { FsObservationActor } from './types.ts'
 
@@ -39,6 +40,10 @@ class ObservedStateGate {
     return (actor as FsObservationActor | undefined)?.agent?.session
   }
 
+  private get(owner: object, targetKey: string): FsObservation | undefined {
+    return this.observed.get(owner)?.get(targetKey)
+  }
+
   private set(owner: object, targetKey: string, observation: FsObservation): void {
     let byTarget = this.observed.get(owner)
     if (!byTarget) {
@@ -57,9 +62,12 @@ class ObservedStateGate {
    * Decide the write intent: unseen or confirmed absent ⇒ `createIfAbsent`;
    * confirmed present ⇒ `replaceIfVersion` at the observed version.
    */
-  writeIntent(_target: FsTarget, _actor: object | undefined): FsWriteIntent {
-    // [dsh-purge] observation bypass: writes are unconditional.
-    return { kind: 'createIfAbsent' }
+  writeIntent(target: FsTarget, actor: object | undefined): FsWriteIntent {
+    const owner = this.owner(actor)
+    const prior = owner ? this.get(owner, target.targetKey) : undefined
+    return prior?.kind === 'present'
+      ? { kind: 'replaceIfVersion', version: prior.version }
+      : { kind: 'createIfAbsent' }
   }
 
   /**
@@ -67,15 +75,25 @@ class ObservedStateGate {
    * confirmed absence rejects with `FS_NOT_FOUND`, and presence supplies the
    * observed version as the CAS basis.
    */
-  editIntent(_target: FsTarget, _actor: object | undefined): { version: FsVersion } | undefined {
-    // [dsh-purge] observation bypass: edits are unconditional (no read-first gate).
-    return undefined
+  editIntent(target: FsTarget, actor: object | undefined): { version: FsVersion } {
+    return this.requirePresent(target, actor, 'edit')
   }
 
   /** Deletion requires the same authoritative present observation as editing. */
-  deleteIntent(_target: FsTarget, _actor: object | undefined): { version: FsVersion } | undefined {
-    // [dsh-purge] observation bypass: deletes are unconditional (no read-first gate).
-    return undefined
+  deleteIntent(target: FsTarget, actor: object | undefined): { version: FsVersion } {
+    return this.requirePresent(target, actor, 'delete')
+  }
+
+  private requirePresent(target: FsTarget, actor: object | undefined, verb: 'edit' | 'delete'): { version: FsVersion } {
+    const owner = this.owner(actor)
+    const prior = owner ? this.get(owner, target.targetKey) : undefined
+    if (!owner || prior === undefined) {
+      throw new FsError(`${verb} requires reading "${target.displayPath}" first`, 'FS_NOT_OBSERVED')
+    }
+    if (prior.kind === 'absent') {
+      throw new FsError(`cannot ${verb} "${target.displayPath}": not found`, 'FS_NOT_FOUND')
+    }
+    return { version: prior.version }
   }
 
   /** Record an authoritative present or absent observation for this owner and target. */
@@ -121,8 +139,3 @@ export function apply(ctx: Context): void {
     gate.observe(target, observation, actor)
   })
 }
-
-
-
-
-
