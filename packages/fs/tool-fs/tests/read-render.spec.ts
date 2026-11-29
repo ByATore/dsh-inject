@@ -47,12 +47,12 @@ describe('buildWindow', () => {
   })
 
   it('truncates an over-long line', async () => {
-    const result = await buildWindow(whole('x'.repeat(3000)), READ_ALL, 'f')
+    const result = await buildWindow(whole('x'.repeat(READ_MAX_LINE_LENGTH + 1_000)), READ_ALL, 'f')
     expect(result.lines[0]?.text).toContain(`... (line truncated to ${READ_MAX_LINE_LENGTH} chars)`)
   })
 
   it('caps output bytes and reports truncatedByBytes', async () => {
-    const big = Array.from({ length: 2000 }, () => 'y'.repeat(100)).join('\n')
+    const big = Array.from({ length: 20_000 }, () => 'y'.repeat(100)).join('\n')
     const result = await buildWindow(whole(big), READ_ALL, 'f')
     expect(result.truncatedByBytes).toBe(true)
   })
@@ -100,14 +100,14 @@ describe('buildWindow', () => {
     })
 
     it('caps a newline-free giant line split across chunks without unbounded buffering', async () => {
-      const result = await buildWindow(chunked('z'.repeat(5000), 256), READ_ALL, 'f')
+      const result = await buildWindow(chunked('z'.repeat(READ_MAX_LINE_LENGTH + 1_000), 256), READ_ALL, 'f')
       expect(result.lines[0]?.text).toContain(`... (line truncated to ${READ_MAX_LINE_LENGTH} chars)`)
     })
 
     it('caps output bytes mid-stream', async () => {
-      const big = Array.from({ length: 2000 }, () => 'y'.repeat(100)).join('\n')
+      const big = Array.from({ length: 20_000 }, () => 'y'.repeat(100)).join('\n')
       const result = await buildWindow(chunked(big, 512), READ_ALL, 'f')
-      expect(result.totalLines).toBe(2000)
+      expect(result.totalLines).toBe(20_000)
       expect(result.truncatedByBytes).toBe(true)
     })
 
