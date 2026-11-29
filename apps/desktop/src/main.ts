@@ -401,8 +401,11 @@ async function main(): Promise<void> {
     for (const failure of result.failures) console.warn(`desktop login shell: ${failure.shell} failed (${failure.reason})`)
     return result.environment
   })
-  let hostEnvironment: NodeJS.ProcessEnv = process.env
-  const prepareHostEnvironment = async (): Promise<void> => { hostEnvironment = await loginShell }
+  // [dsh-purge-82] desktop profile fallback: hosts inherit DSH_PROFILE=desktop when unset
+  let hostEnvironment: NodeJS.ProcessEnv = process.env.DSH_PROFILE === undefined
+    ? { ...process.env, DSH_PROFILE: 'desktop' }
+    : process.env
+  const prepareHostEnvironment = async (): Promise<void> => { hostEnvironment = { ...await loginShell, DSH_PROFILE: hostEnvironment.DSH_PROFILE ?? 'desktop' } }
   let quitting = false
   let startup: Promise<void> | undefined
   let workspaceRecovery: Promise<void> | undefined
@@ -761,6 +764,9 @@ async function main(): Promise<void> {
     (success, reason) => { void track('desktop_upgrade_download_result', { is_success: success, ...reason === undefined ? {} : { error_reason: reason } }) },
     updateChannel,
   )
+
+  // [dsh-purge] install policy comes from durable settings; the default 'refuse' blocks handoff
+  updates.setInstallPolicy(initialChannel.kind === 'ready' ? initialChannel.install : 'refuse')
 
   if (initialChannel.kind === 'error') updates.suspendConfiguration(initialChannel.error.path)
   const publishChannel = (state: DesktopChannelState): DesktopChannelState => {

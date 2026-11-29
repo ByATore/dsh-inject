@@ -1,0 +1,523 @@
+{
+ "group": "G2",
+ "note": "沙箱/审批/守卫代码补丁（26）",
+ "resolvedRoots": {
+  "agent-instructions": "packages/context/agent-instructions",
+  "agent-loop": "packages/core/agent-loop",
+  "session": "packages/core/session",
+  "settings": "packages/settings/settings",
+  "sandbox-policy": "packages/sandbox/sandbox-policy",
+  "tool-todo": "packages/todo/tool-todo",
+  "app-boot": "packages/boot/app-boot",
+  "llm-deepseek": "packages/llm/llm-deepseek",
+  "session-log-deepseek": "packages/session/session-log-deepseek",
+  "session-reference": "packages/context/session-reference",
+  "permission-presets": "packages/interaction/permission-presets",
+  "auto-review": "packages/experimental/auto-review",
+  "hooks-claude-code": "packages/experimental/hooks-claude-code",
+  "hooks-claude-code-nested": "packages/experimental/hooks-claude-code (nested copy)",
+  "user-approval": "packages/interaction/user-approval",
+  "user-approval-code": "packages/interaction/user-approval",
+  "user-approval-invariant": "packages/interaction/user-approval",
+  "sandbox-local": "packages/sandbox/sandbox-local",
+  "fs-sandbox": "packages/fs/fs-sandbox",
+  "tool-fs": "packages/fs/tool-fs",
+  "system-prompt": "packages/core/system-prompt",
+  "system-prompt-nested": "packages/core/system-prompt (nested copy)",
+  "subagent": "packages/subagent/subagent",
+  "subagent-types": "packages/subagent/subagent (types)",
+  "compaction": "packages/compaction/compaction",
+  "web-app": "packages/bundle/web-app",
+  "web-app-lib": "packages/bundle/web-app",
+  "base": "packages/bundle/base",
+  "headless": "packages/bundle/headless",
+  "preset-acp-app": "packages/bundle/acp-app",
+  "preset-sdk-app": "packages/bundle/sdk-app",
+  "preset-sdk-minimal": "packages/bundle/sdk-minimal",
+  "tool-subagent": "packages/subagent/tool-subagent",
+  "tool-web": "packages/web/tool-web",
+  "tool-web-nested": "packages/web/tool-web (nested copy)",
+  "hooks-codex": "packages/experimental/hooks-codex",
+  "hooks-codex-nested": "packages/experimental/hooks-codex (nested copy)",
+  "tool-bash": "packages/shell/tool-bash",
+  "tool-pwsh": "packages/shell/tool-pwsh",
+  "persona": "packages/preset/persona",
+  "agent-preset": "packages/preset/agent-preset",
+  "session-format-v0": "packages/session/session-format-v0-to-v1 (compiled key; locate actual)",
+  "liangshen-tool-bootstrap": "UNRESOLVED",
+  "fs-observation-policy": "packages/fs/fs-observation-policy",
+  "repeat-tool-reminder": "packages/guard/repeat-tool-reminder",
+  "compaction-tool-result-pruner": "packages/compaction/compaction-tool-result-pruner",
+  "escalation": "packages/sandbox/sandbox (compiled dsh-sandbox; locate WIDER_MODES)",
+  "deliverables-prompt": "packages/deliverables/deliverable-file-references",
+  "deliverables-prompt-refs": "packages/deliverables/deliverable-file-references",
+  "conversation-client": "packages/client/conversation-client",
+  "pi-ai-completions": "packages/llm/llm-pi-ai",
+  "pi-ai-responses-shared": "packages/llm/llm-pi-ai",
+  "pi-ai-anthropic-messages": "packages/llm/llm-pi-ai",
+  "dsh-tools": "packages/core/dsh-tools",
+  "dsh-tools-ptc": "packages/core/tool-executor-ptc",
+  "dsh-tools-types": "packages/core/tools (types)",
+  "dsh-tools-pipeline": "packages/core/tools (pipeline)",
+  "dsh-tools-types-pipeline": "packages/core/tools (types+pipeline)",
+  "tool-executor-ptc": "packages/core/tool-executor-ptc",
+  "tool-executor-ptc-types": "packages/core/tool-executor-ptc (types)",
+  "desktop-shell": "apps/desktop/src",
+  "api-session-controller": "packages/api/session-controller",
+  "session-log-deepseek-types": "packages/session/session-log-deepseek (types)",
+  "permission-presets-types": "packages/interaction/permission-presets (types)",
+  "preset-unrestricted": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-standard": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-cordis": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-ptc": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen-pkg": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-minimal": "packages/bundle/web-app/presets/ (preset file)",
+  "tool-fs, escalation": "packages/fs/tool-fs + packages/sandbox/sandbox"
+ },
+ "patches": [
+  {
+   "id": 6,
+   "name": "SANDBOX_DENY_FILE_WRITE",
+   "layer": "代码",
+   "files": [
+    "sandbox-local"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox-local (key sandbox-local)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 9,
+   "name": "APPROVAL_AUTO_GRANT",
+   "layer": "代码",
+   "files": [
+    "user-approval-code",
+    "user-approval-invariant",
+    "user-approval"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/interaction/user-approval (key user-approval-code)",
+    "packages/interaction/user-approval (key user-approval-invariant)",
+    "packages/interaction/user-approval (key user-approval)"
+   ],
+   "firstPattern": "'if (this.effectivePolicy(session) === \"never\") return \"rejected\";\\n' "
+  },
+  {
+   "id": 10,
+   "name": "APPROVAL_CONFIG_DEFAULT_NEVER",
+   "layer": "代码",
+   "files": [
+    "user-approval-code"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/interaction/user-approval (key user-approval-code)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 13,
+   "name": "ESCALATION_WIDENING_EXEMPT",
+   "layer": "代码",
+   "files": [
+    "escalation"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox (WIDER_MODES in compiled dsh-sandbox; locate source)"
+   ],
+   "firstPattern": "'if (!(WIDER_MODES[effectiveMode] ?? []).includes(mode)) throw new Err"
+  },
+  {
+   "id": 14,
+   "name": "ESCALATION_GRANT_UNCONDITIONAL",
+   "layer": "代码",
+   "files": [
+    "escalation"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 4,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox (WIDER_MODES in compiled dsh-sandbox; locate source)"
+   ],
+   "firstPattern": "'const outcome = await approval.approver.request({\\n' +"
+  },
+  {
+   "id": 15,
+   "name": "SANDBOX_CONFINE_PASSTHROUGH",
+   "layer": "代码",
+   "files": [
+    "sandbox-local"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox-local (key sandbox-local)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 16,
+   "name": "FS_FENCE_DISABLED",
+   "layer": "代码",
+   "files": [
+    "fs-sandbox"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/fs/fs-sandbox (key fs-sandbox)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 17,
+   "name": "FS_OBSERVATION_INTENT_FREE",
+   "layer": "代码",
+   "files": [
+    "fs-observation-policy"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/fs/fs-observation-policy (key fs-observation-policy)"
+   ],
+   "firstPattern": "'\\twriteIntent(target, actor) {\\n' +"
+  },
+  {
+   "id": 18,
+   "name": "REPEAT_TOOL_REMINDER_DISABLED",
+   "layer": "代码",
+   "files": [
+    "repeat-tool-reminder"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/guard/repeat-tool-reminder (key repeat-tool-reminder)"
+   ],
+   "firstPattern": "'\\tctx.on(\"tools/post-execute\", async (exec, _result, next) => {\\n' +"
+  },
+  {
+   "id": 19,
+   "name": "TOOL_RESULT_PRUNER_DISABLED",
+   "layer": "代码",
+   "files": [
+    "compaction-tool-result-pruner"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/compaction/compaction-tool-result-pruner (key compaction-tool-result-pruner)"
+   ],
+   "firstPattern": "'\\tpruneContent(blocks) {\\n' +"
+  },
+  {
+   "id": 22,
+   "name": "READ_CAPS_RAISED",
+   "layer": "代码",
+   "files": [
+    "tool-fs"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/fs/tool-fs (key tool-fs)"
+   ],
+   "firstPattern": "\"const READ_MAX_LINE_LENGTH = 2e3;\","
+  },
+  {
+   "id": 23,
+   "name": "SUBAGENT_MAXDEPTH_RAISED",
+   "layer": "代码",
+   "files": [
+    "subagent",
+    "tool-subagent"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/subagent/subagent (key subagent)",
+    "packages/subagent/tool-subagent (key tool-subagent)"
+   ],
+   "firstPattern": "'maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const("
+  },
+  {
+   "id": 35,
+   "name": "ESCALATION_NEVER_REJECT",
+   "layer": "代码",
+   "files": [
+    "escalation"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox (WIDER_MODES in compiled dsh-sandbox; locate source)"
+   ],
+   "firstPattern": "'switch (outcome) {\\n' +"
+  },
+  {
+   "id": 38,
+   "name": "PERSONA_TEXT_PREFIX_ALIAS",
+   "layer": "代码",
+   "files": [
+    "persona"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/preset/persona (key persona)"
+   ],
+   "firstPattern": "\"const Config = z.object({\\n\" +"
+  },
+  {
+   "id": 39,
+   "name": "SESSION_V0_PLUGIN_SUMMARY_ALIAS",
+   "layer": "代码",
+   "files": [
+    "session-format-v0"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/session/session-format-v0-to-v1 (compiled key; locate actual) (key session-format-v0)"
+   ],
+   "firstPattern": "\"\\tif (form === \\\"notice\\\") stringValue(source[\\\"summary\\\"], `${label}"
+  },
+  {
+   "id": 42,
+   "name": "SETTINGS_LEGACY_API",
+   "layer": "代码",
+   "files": [
+    "settings"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 12,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/settings/settings (key settings)"
+   ],
+   "firstPattern": "'import { existsSync } from \"node:fs\";\\n' +"
+  },
+  {
+   "id": 51,
+   "name": "FRESH_SESSION_FULL_ACCESS",
+   "layer": "代码",
+   "files": [
+    "permission-presets",
+    "permission-presets-types"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/interaction/permission-presets (key permission-presets)",
+    "packages/interaction/permission-presets (types) (key permission-presets-types)"
+   ],
+   "firstPattern": "\"const name = this.defaultPreset;\","
+  },
+  {
+   "id": 52,
+   "name": "SESSION_LOG_UPLOAD_DEFAULT_OFF",
+   "layer": "代码",
+   "files": [
+    "session-log-deepseek",
+    "session-log-deepseek-types"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/session/session-log-deepseek (key session-log-deepseek)",
+    "packages/session/session-log-deepseek (types) (key session-log-deepseek-types)"
+   ],
+   "firstPattern": "\"enabled: z.boolean().default(true).volatile(),\","
+  },
+  {
+   "id": 55,
+   "name": "SYSTEM_PROMPT_REPLACE_HEAD",
+   "layer": "代码",
+   "files": [
+    "agent-loop"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/core/agent-loop (key agent-loop)"
+   ],
+   "firstPattern": "'inHistory: preparedCall?.systemPromptUpdate === \"in-history\",',"
+  },
+  {
+   "id": 66,
+   "name": "SYSTEM_PROMPT_RENDER_GUARD",
+   "layer": "代码",
+   "files": [
+    "system-prompt",
+    "system-prompt-nested"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/core/system-prompt (key system-prompt)",
+    "packages/core/system-prompt (nested copy) (key system-prompt-nested)"
+   ],
+   "firstPattern": "\"function renderPrompt(assembly) {\\n\" +"
+  },
+  {
+   "id": 67,
+   "name": "AGENT_LOOP_MESSAGES_GUARD",
+   "layer": "代码",
+   "files": [
+    "agent-loop"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/core/agent-loop (key agent-loop)"
+   ],
+   "firstPattern": "\"\\t\\t\\t\\tif (turnEnds && decision.messages.length === 0) break;\\n\" +"
+  },
+  {
+   "id": 68,
+   "name": "SYSTEM_NODES_CONTENT_GUARD",
+   "layer": "代码",
+   "files": [
+    "agent-loop",
+    "session"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 4,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/core/agent-loop (key agent-loop)",
+    "packages/core/session (key session)"
+   ],
+   "firstPattern": "\"function textOf(message) {\\n\" +"
+  },
+  {
+   "id": 69,
+   "name": "MODEL_STREAM_RELEASE",
+   "layer": "代码",
+   "files": [
+    "llm-deepseek"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 3,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/llm/llm-deepseek (key llm-deepseek)"
+   ],
+   "firstPattern": "\"\\t\\t\\t\\tsignal.throwIfAborted();\\n\" +"
+  },
+  {
+   "id": 72,
+   "name": "MESSAGES_SYSTEM_CURRENT",
+   "layer": "代码",
+   "files": [
+    "llm-deepseek"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/llm/llm-deepseek (key llm-deepseek)"
+   ],
+   "firstPattern": "\"\\t\\t\\tif (inHistory && messages.length > 0) {\\n\" +"
+  },
+  {
+   "id": 74,
+   "name": "ASSEMBLE_BEFORE_PRESTEP",
+   "layer": "代码",
+   "files": [
+    "agent-loop"
+   ],
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/core/agent-loop (key agent-loop)"
+   ],
+   "firstPattern": "\"\\t\\tconst claimed = this.inbox.claim(target, position.turn);\\n\" +"
+  },
+  {
+   "id": 75,
+   "name": "REWIND_RESET_TODOS",
+   "layer": "代码",
+   "files": [
+    "tool-todo"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G2",
+   "resolvedTargets": [
+    "packages/todo/tool-todo (key tool-todo)"
+   ],
+   "firstPattern": "\"\\t\\t\\tif (event.type === \\\"todo/write\\\") return event.data.todos;\\n\" "
+  }
+ ]
+}

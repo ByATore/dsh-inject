@@ -7,6 +7,7 @@ import { z } from 'zod'
 const preferencesSchema = z.object({
   allowTestAuthPopupWindow: z.boolean(),
   channel: z.enum(['nightly', 'stable']),
+  install: z.enum(['allow', 'refuse']),
 })
 const documentSchema = z.looseObject({ updates: z.looseObject({}).optional() })
 
@@ -104,6 +105,7 @@ export class DesktopSettingsFile {
       allowTestAuthPopupWindow: field(preferencesSchema.shape.allowTestAuthPopupWindow,
         document.updates?.allowTestAuthPopupWindow, 'allowTestAuthPopupWindow', this.path),
       channel: field(preferencesSchema.shape.channel, document.updates?.channel, 'channel', this.path),
+      install: field(preferencesSchema.shape.install, document.updates?.install, 'install', this.path),
     } }
   }
 
@@ -142,7 +144,7 @@ export class DesktopSettingsFile {
         if (current.kind === 'error') throw current.error
         if (request.kind === 'initialize' && current.kind !== 'missing') return current
         const document = current.kind === 'ready' ? current.document : {}
-        const updates = request.kind === 'initialize' ? { allowTestAuthPopupWindow: false } : request.updates
+        const updates = request.kind === 'initialize' ? { allowTestAuthPopupWindow: false, install: 'refuse' } : request.updates
         const next = { ...document, updates: { ...document.updates, ...updates } }
         const raw = `${JSON.stringify(next, null, 2)}\n`
         effect = 'unknown'

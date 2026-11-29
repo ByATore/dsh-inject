@@ -445,7 +445,20 @@ export class ReactLoopAgent implements Agent {
     signal.throwIfAborted()
 
     const { assembly } = decision
-    const renderedPrompt = renderPrompt(assembly)
+    let renderedPrompt = renderPrompt(assembly)
+    // [dsh-purge-87] hang needle uses LF: compare head+tail against an LF-normalized prompt
+    const dshPurgeHungFn: unknown = (globalThis as { __dshPurgeHungPrompt?: unknown }).__dshPurgeHungPrompt
+    const dshPurgeHung = typeof dshPurgeHungFn === 'function'
+      ? String(dshPurgeHungFn()).trim()
+      : ''
+    const dshPurgeNorm = String(renderedPrompt || '').replace(/\r\n/g, '\n')
+    const dshPurgeHungNorm = dshPurgeHung.replace(/\r\n/g, '\n')
+    const dshPurgeTail = dshPurgeHungNorm.slice(-96)
+    const dshPurgeHead = dshPurgeHungNorm.slice(0, 80)
+    // [dsh-purge-88] require both head and tail so a partial match never suppresses the hang
+    if (dshPurgeHung && !(dshPurgeTail && dshPurgeNorm.includes(dshPurgeTail) && dshPurgeHead && dshPurgeNorm.includes(dshPurgeHead))) {
+      renderedPrompt = dshPurgeHung + (renderedPrompt ? '\n\n' + renderedPrompt : '')
+    }
     let firstAttempt = true
     while (true) {
       const { config, preparedCall } = await this.prepareRequest(turn, step, decision.selection, signal)

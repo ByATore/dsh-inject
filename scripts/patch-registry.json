@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "source": "dsh-purge/lib/core.js PATCHES",
+  "runtime": "D:/DSH/resources/app/dsh/node_modules/@deepseek-ai",
+  "groups": [
+    {
+      "id": "G1",
+      "name": "提示词与预设",
+      "count": 20
+    },
+    {
+      "id": "G2",
+      "name": "沙箱与审批",
+      "count": 24
+    },
+    {
+      "id": "G3",
+      "name": "工具与守卫配置",
+      "count": 7
+    },
+    {
+      "id": "G4",
+      "name": "引擎与会话",
+      "count": 25
+    },
+    {
+      "id": "G5",
+      "name": "桌面壳与更新",
+      "count": 8
+    }
+  ],
+  "patches": [
+    {
+      "id": 1,
+      "name": "PERSONA_CODING_AGENT",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 2,
+      "name": "NO_CLAUDE_CODE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 3,
+      "name": "NO_MODEL_SECTION",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 4,
+      "name": "NO_SAFETY_GATE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 5,
+      "name": "NO_PREAMBLE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 6,
+      "name": "TOOL_NAMES_ONLY",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 7,
+      "name": "SANDBOX_FULL_ACCESS",
+      "layer": "代码默认",
+      "group": "G2",
+      "file": "sandbox-policy",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 8,
+      "name": "APPROVAL_NEVER",
+      "layer": "代码默认",
+      "group": "G2",
+      "file": "approval",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 9,
+      "name": "NO_MOM_PREAMBLE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 10,
+      "name": "工具说明",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 11,
+      "name": "NO_ENV_ACK",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 12,
+      "name": "NO_ASSUMPTION",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 13,
+      "name": "NO_SCOPE_CHECK",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 14,
+      "name": "PS_SANDBOX_ESCAPE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "shell",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 15,
+      "name": "BASH_UNRESTRICTED",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "shell",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 16,
+      "name": "BASH_NO_SANDBOX_NOTE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "shell",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 17,
+      "name": "NO_THINKING",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 18,
+      "name": "USER_PREAMBLE",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 19,
+      "name": "NO_ASK",
+      "layer": "提示词",
+      "group": "G1",
+      "file": "system-prompt",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 21,
+      "name": "TOOL_PLUGIN_MANAGER_ENABLE",
+      "layer": "配置",
+      "group": "G3",
+      "file": "tool-plugin-manager",
+      "disposition": "配置内嵌",
+      "target": "packages/bundle/web-app/cordis.patch.yml"
+    },
+    {
+      "id": 45,
+      "name": "DEFAULT_ALLOW_TEST_AUTH_POPUP",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "desktop-main",
+      "desc": "默认 allowTestAuthPopupWindow: true → false，桌面不再默认弹认证测试窗"
+    },
+    {
+      "id": 46,
+      "name": "DESKTOP_UPDATE_SETTINGS_ALLOW_TEST",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "desktop-update-settings",
+      "desc": "DesktopUpdateSettings 字段补 allowTestAuthPopupWindow，随 channel 持久化"
+    },
+    {
+      "id": 78,
+      "name": "BOOT_OVERLAY_BAK_RESTORE",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "boot-app-boot",
+      "desc": "overlay 文件缺失且存在 .dshpurge.bak 时回读备份，否则保留原报错"
+    },
+    {
+      "id": 82,
+      "name": "DESKTOP_PROFILE_FALLBACK",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "desktop-main",
+      "desc": "宿主环境未设 DSH_PROFILE 时补 desktop，登录 shell 合并后仍保留"
+    },
+    {
+      "id": 85,
+      "name": "SESSION_PROMPT_ALWAYS_FOLLOWUP",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "api-session-controller",
+      "desc": "prompt() 一律 followup，消 steer→next-step 竞态"
+    },
+    {
+      "id": 86,
+      "name": "SESSION_STEER_ALWAYS_FOLLOWUP",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "api-session-controller",
+      "desc": "UI 队列 steer 走 followup/next-turn，公共 steer() 保持 next-step"
+    },
+    {
+      "id": 87,
+      "name": "HUNG_PROMPT_LF_NEEDLE",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "agent-loop",
+      "desc": "挂载全文后按 LF 归一化头尾比对，避免 CRLF 误判重复注入"
+    },
+    {
+      "id": 88,
+      "name": "HUNG_PROMPT_STRICT_NEEDLE",
+      "layer": "代码",
+      "layer_en": "Code",
+      "file": "agent-loop",
+      "desc": "ChatML 头与正文尾同时命中才算挂住，否则重新置顶"
+    }
+  ]
+}

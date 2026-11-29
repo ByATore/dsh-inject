@@ -5,7 +5,7 @@ import type { DesktopUpdateChannel } from './update-channel.ts'
 
 /** Invalid explicit channels suspend ordinary updates; only absence uses the package default. */
 export type DesktopUpdateSettingsResult =
-  | { kind: 'ready'; channel: DesktopUpdateChannel }
+  | { kind: 'ready'; channel: DesktopUpdateChannel; install: 'allow' | 'refuse' }
   | { kind: 'error'; error: DesktopSettingsFileError }
 
 /** No file watching; loading and explicit UI saves share shell storage and validation. */
@@ -26,10 +26,13 @@ export class DesktopUpdateSettings {
   async load(): Promise<DesktopUpdateSettingsResult> {
     const result = await this.file.read()
     if (result.kind === 'error') return result
-    if (result.kind === 'missing') return { kind: 'ready', channel: this.packagedChannel }
+    if (result.kind === 'missing') return { kind: 'ready', channel: this.packagedChannel, install: 'refuse' }
     const channel = result.fields.channel
+    const install = result.fields.install
     if (channel.kind === 'invalid') return { kind: 'error', error: channel.error }
-    return { kind: 'ready', channel: channel.kind === 'valid' ? channel.value : this.packagedChannel }
+    if (install.kind === 'invalid') return { kind: 'error', error: install.error }
+    return { kind: 'ready', channel: channel.kind === 'valid' ? channel.value : this.packagedChannel,
+      install: install.kind === 'valid' ? install.value : 'refuse' }
   }
 
   /**
@@ -38,8 +41,8 @@ export class DesktopUpdateSettings {
    * @returns After a confirmed write, including logged lock-release failures.
    * Uncertain writes reject without retry; diagnostics are appended to settings.json.save.jsonl.
    */
-  async save(channel: DesktopUpdateChannel): Promise<void> {
-    try { await this.file.saveUpdates({ channel }) } catch (error) {
+  async save(channel: DesktopUpdateChannel, install?: 'allow' | 'refuse'): Promise<void> {
+    try { await this.file.saveUpdates(install === undefined ? { channel } : { channel, install }) } catch (error) {
       if (!(error instanceof DesktopSettingsFileError) || error.problem.kind !== 'write') throw error
       const entry = { time: new Date().toISOString(), event: 'settings-save-failed', effect: error.problem.effect,
         path: this.path, reason: error.cause instanceof Error ? error.cause.message : String(error.cause) }

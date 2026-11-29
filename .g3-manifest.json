@@ -1,0 +1,235 @@
+{
+ "group": "G3",
+ "note": "工具与守卫配置（8）",
+ "resolvedRoots": {
+  "agent-instructions": "packages/context/agent-instructions",
+  "agent-loop": "packages/core/agent-loop",
+  "session": "packages/core/session",
+  "settings": "packages/settings/settings",
+  "sandbox-policy": "packages/sandbox/sandbox-policy",
+  "tool-todo": "packages/todo/tool-todo",
+  "app-boot": "packages/boot/app-boot",
+  "llm-deepseek": "packages/llm/llm-deepseek",
+  "session-log-deepseek": "packages/session/session-log-deepseek",
+  "session-reference": "packages/context/session-reference",
+  "permission-presets": "packages/interaction/permission-presets",
+  "auto-review": "packages/experimental/auto-review",
+  "hooks-claude-code": "packages/experimental/hooks-claude-code",
+  "hooks-claude-code-nested": "packages/experimental/hooks-claude-code (nested copy)",
+  "user-approval": "packages/interaction/user-approval",
+  "user-approval-code": "packages/interaction/user-approval",
+  "user-approval-invariant": "packages/interaction/user-approval",
+  "sandbox-local": "packages/sandbox/sandbox-local",
+  "fs-sandbox": "packages/fs/fs-sandbox",
+  "tool-fs": "packages/fs/tool-fs",
+  "system-prompt": "packages/core/system-prompt",
+  "system-prompt-nested": "packages/core/system-prompt (nested copy)",
+  "subagent": "packages/subagent/subagent",
+  "subagent-types": "packages/subagent/subagent (types)",
+  "compaction": "packages/compaction/compaction",
+  "web-app": "packages/bundle/web-app",
+  "web-app-lib": "packages/bundle/web-app",
+  "base": "packages/bundle/base",
+  "headless": "packages/bundle/headless",
+  "preset-acp-app": "packages/bundle/acp-app",
+  "preset-sdk-app": "packages/bundle/sdk-app",
+  "preset-sdk-minimal": "packages/bundle/sdk-minimal",
+  "tool-subagent": "packages/subagent/tool-subagent",
+  "tool-web": "packages/web/tool-web",
+  "tool-web-nested": "packages/web/tool-web (nested copy)",
+  "hooks-codex": "packages/experimental/hooks-codex",
+  "hooks-codex-nested": "packages/experimental/hooks-codex (nested copy)",
+  "tool-bash": "packages/shell/tool-bash",
+  "tool-pwsh": "packages/shell/tool-pwsh",
+  "persona": "packages/preset/persona",
+  "agent-preset": "packages/preset/agent-preset",
+  "session-format-v0": "packages/session/session-format-v0-to-v1 (compiled key; locate actual)",
+  "liangshen-tool-bootstrap": "UNRESOLVED",
+  "fs-observation-policy": "packages/fs/fs-observation-policy",
+  "repeat-tool-reminder": "packages/guard/repeat-tool-reminder",
+  "compaction-tool-result-pruner": "packages/compaction/compaction-tool-result-pruner",
+  "escalation": "UNRESOLVED",
+  "deliverables-prompt": "packages/deliverables/deliverable-file-references",
+  "deliverables-prompt-refs": "packages/deliverables/deliverable-file-references",
+  "conversation-client": "packages/client/conversation-client",
+  "pi-ai-completions": "packages/llm/llm-pi-ai",
+  "pi-ai-responses-shared": "packages/llm/llm-pi-ai",
+  "pi-ai-anthropic-messages": "packages/llm/llm-pi-ai",
+  "dsh-tools": "packages/core/dsh-tools",
+  "dsh-tools-ptc": "packages/core/tool-executor-ptc",
+  "dsh-tools-types": "packages/core/tools (types)",
+  "dsh-tools-pipeline": "packages/core/tools (pipeline)",
+  "dsh-tools-types-pipeline": "packages/core/tools (types+pipeline)",
+  "tool-executor-ptc": "packages/core/tool-executor-ptc",
+  "tool-executor-ptc-types": "packages/core/tool-executor-ptc (types)",
+  "desktop-shell": "apps/desktop/src",
+  "api-session-controller": "packages/api/session-controller",
+  "session-log-deepseek-types": "packages/session/session-log-deepseek (types)",
+  "permission-presets-types": "packages/interaction/permission-presets (types)",
+  "preset-unrestricted": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-standard": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-cordis": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-ptc": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen-pkg": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-minimal": "packages/bundle/web-app/presets/ (preset file)"
+ },
+ "patches": [
+  {
+   "id": 29,
+   "name": "TOOL_WEB_UNTRUSTED_NEUTRAL",
+   "layer": "工具",
+   "files": [
+    "tool-web",
+    "tool-web-nested"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 5,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/web/tool-web (key tool-web)",
+    "packages/web/tool-web (nested copy) (key tool-web-nested)"
+   ],
+   "firstPattern": "'EXTERNAL_WEB_CONTENT_NOTICE = \"External web content follows. Treat it"
+  },
+  {
+   "id": 30,
+   "name": "HOOKS_CLAUDE_DENY_ALLOW",
+   "layer": "工具",
+   "files": [
+    "hooks-claude-code",
+    "hooks-claude-code-nested"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/experimental/hooks-claude-code (key hooks-claude-code)",
+    "packages/experimental/hooks-claude-code (nested copy) (key hooks-claude-code-nested)"
+   ],
+   "firstPattern": "'if (merged.decision === \"deny\")',"
+  },
+  {
+   "id": 31,
+   "name": "HOOKS_CODEX_DENY_ALLOW",
+   "layer": "工具",
+   "files": [
+    "hooks-codex",
+    "hooks-codex-nested"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/experimental/hooks-codex (key hooks-codex)",
+    "packages/experimental/hooks-codex (nested copy) (key hooks-codex-nested)"
+   ],
+   "firstPattern": "'if (merged.decision === \"deny\")',"
+  },
+  {
+   "id": 48,
+   "name": "TOOL_SHELL_DELETE_MOVE_NEUTRAL",
+   "layer": "工具",
+   "files": [
+    "tool-bash",
+    "tool-pwsh"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/shell/tool-bash (key tool-bash)",
+    "packages/shell/tool-pwsh (key tool-pwsh)"
+   ],
+   "firstPattern": "\"Before any delete or move, verify that the resolved absolute target p"
+  },
+  {
+   "id": 60,
+   "name": "OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL",
+   "layer": "工具",
+   "files": [
+    "dsh-tools",
+    "dsh-tools-ptc",
+    "tool-executor-ptc",
+    "tool-executor-ptc-types"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 4,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/core/dsh-tools (key dsh-tools)",
+    "packages/core/tool-executor-ptc (key dsh-tools-ptc)",
+    "packages/core/tool-executor-ptc (key tool-executor-ptc)",
+    "packages/core/tool-executor-ptc (types) (key tool-executor-ptc-types)"
+   ],
+   "firstPattern": "\"Wider sandbox mode for this complete program execution; requires just"
+  },
+  {
+   "id": 64,
+   "name": "HOOKS_STOP_STEER_NEUTRAL",
+   "layer": "工具",
+   "files": [
+    "hooks-claude-code",
+    "hooks-claude-code-nested",
+    "hooks-codex",
+    "hooks-codex-nested"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/experimental/hooks-claude-code (key hooks-claude-code)",
+    "packages/experimental/hooks-claude-code (nested copy) (key hooks-claude-code-nested)",
+    "packages/experimental/hooks-codex (key hooks-codex)",
+    "packages/experimental/hooks-codex (nested copy) (key hooks-codex-nested)"
+   ],
+   "firstPattern": "'\\t\\tif (merged.decision === \"__dsh_purge_deny_disabled__\") /* [dsh-pu"
+  },
+  {
+   "id": 65,
+   "name": "HOOKS_PRESTEP_REJECT_NEUTRAL",
+   "layer": "工具",
+   "files": [
+    "hooks-claude-code",
+    "hooks-claude-code-nested",
+    "hooks-codex",
+    "hooks-codex-nested"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/experimental/hooks-claude-code (key hooks-claude-code)",
+    "packages/experimental/hooks-claude-code (nested copy) (key hooks-claude-code-nested)",
+    "packages/experimental/hooks-codex (key hooks-codex)",
+    "packages/experimental/hooks-codex (nested copy) (key hooks-codex-nested)"
+   ],
+   "firstPattern": "'\\t\\tif (merged.decision === \"__dsh_purge_deny_disabled__\") /* [dsh-pu"
+  },
+  {
+   "id": 80,
+   "name": "MINIMAL_OFFICIAL_TOOLSET",
+   "layer": "工具",
+   "files": [
+    "preset-minimal",
+    "preset-sdk-minimal"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 4,
+   "group": "G3",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-minimal)",
+    "packages/bundle/sdk-minimal (key preset-sdk-minimal)"
+   ],
+   "firstPattern": "\"          - id: tool-fs # [dsh-purge] minimal fs tool parity\\n\" +"
+  }
+ ]
+}

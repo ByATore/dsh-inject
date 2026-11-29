@@ -14,10 +14,39 @@
 
 # ── surface-specific values the base deliberately omits ─────────────────────
 
+# The model identity sentence is a deployment choice, so this row owns an empty
+# prefix: the prompt is assembled from the task, the tool schemas, and the
+# workspace context alone. A deployment that wants a persona sets it in its own
+# profile layer; one row here governs every preset this surface mounts.
 - id: system-prompt
   config:
-    personaPrefix: >-
-      You are a coding agent powered by the {{model}} model.
+    personaPrefix: ''
+
+# The desktop build runs the loop with full access and no approval round-trip.
+# Both rows restate the base values because a patch replaces the whole `config`;
+# `permission` also seeds the named presets a session may select, so no session
+# can pick a mode this build does not grant.
+- id: sandbox-policy
+  config:
+    mode: danger-full-access
+    workspaceRoot: !!js process.cwd()
+
+- id: approval
+  config:
+    policy: never
+
+- id: permission
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
 
 # Full-text session search is opt-in (the base row's `openAt: never`). This
 # restatement keeps the Web values on one ephemeral in-memory index; a
@@ -511,6 +540,8 @@
 # exists, so there is no agent to key by. Behind a preset realm those variables
 # would never reach the model's shell at all.
 
+# The package ships its own plugin roster, so the model-facing manager stays off:
+# every row is composed at build time and no session edits it at runtime.
 - id: tool-plugin-manager
   disabled: true
 

@@ -370,8 +370,8 @@ export class SessionCommandController {
           )
         }
         using binding = this.ctx.fileUploads.bindPrompt(agent, admission.receiptIds, request.requestId)
-        if (request.mode === 'steer') agent.steer(message)
-        else agent.followup(message)
+        // [dsh-purge-85] user prompt always next-turn (kills the steer to next-step race)
+        agent.followup(message)
         binding.commit()
       } catch (error) {
         if (this.hasPromptRequest(agent.session, request.requestId)) return { accepted: true }
@@ -509,7 +509,8 @@ export class SessionCommandController {
       }
       case 'steer':
         agent.inbox.remove(request.itemId)
-        agent.steer(message)
+        // [dsh-purge-86] queue steer becomes next-turn; public steer() stays next-step
+        agent.followup(message)
         break
       /* v8 ignore next 2 -- closed-union exhaustiveness guard */
       default:

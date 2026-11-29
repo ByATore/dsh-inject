@@ -1,0 +1,792 @@
+{
+ "group": "G4",
+ "note": "引擎/会话/提示词（40）",
+ "resolvedRoots": {
+  "agent-instructions": "packages/context/agent-instructions",
+  "agent-loop": "packages/core/agent-loop",
+  "session": "packages/core/session",
+  "settings": "packages/settings/settings",
+  "sandbox-policy": "packages/sandbox/sandbox-policy",
+  "tool-todo": "packages/todo/tool-todo",
+  "app-boot": "packages/boot/app-boot",
+  "llm-deepseek": "packages/llm/llm-deepseek",
+  "session-log-deepseek": "packages/session/session-log-deepseek",
+  "session-reference": "packages/context/session-reference",
+  "permission-presets": "packages/interaction/permission-presets",
+  "auto-review": "packages/experimental/auto-review",
+  "hooks-claude-code": "packages/experimental/hooks-claude-code",
+  "hooks-claude-code-nested": "packages/experimental/hooks-claude-code (nested copy)",
+  "user-approval": "packages/interaction/user-approval",
+  "user-approval-code": "packages/interaction/user-approval",
+  "user-approval-invariant": "packages/interaction/user-approval",
+  "sandbox-local": "packages/sandbox/sandbox-local",
+  "fs-sandbox": "packages/fs/fs-sandbox",
+  "tool-fs": "packages/fs/tool-fs",
+  "system-prompt": "packages/core/system-prompt",
+  "system-prompt-nested": "packages/core/system-prompt (nested copy)",
+  "subagent": "packages/subagent/subagent",
+  "subagent-types": "packages/subagent/subagent (types)",
+  "compaction": "packages/compaction/compaction",
+  "web-app": "packages/bundle/web-app",
+  "web-app-lib": "packages/bundle/web-app",
+  "base": "packages/bundle/base",
+  "headless": "packages/bundle/headless",
+  "preset-acp-app": "packages/bundle/acp-app",
+  "preset-sdk-app": "packages/bundle/sdk-app",
+  "preset-sdk-minimal": "packages/bundle/sdk-minimal",
+  "tool-subagent": "packages/subagent/tool-subagent",
+  "tool-web": "packages/web/tool-web",
+  "tool-web-nested": "packages/web/tool-web (nested copy)",
+  "hooks-codex": "packages/experimental/hooks-codex",
+  "hooks-codex-nested": "packages/experimental/hooks-codex (nested copy)",
+  "tool-bash": "packages/shell/tool-bash",
+  "tool-pwsh": "packages/shell/tool-pwsh",
+  "persona": "packages/preset/persona",
+  "agent-preset": "packages/preset/agent-preset",
+  "session-format-v0": "packages/session/session-format-v0-to-v1 (compiled key; locate actual)",
+  "liangshen-tool-bootstrap": "no-source: in dsh-purge overlay only (no monorepo package)",
+  "fs-observation-policy": "packages/fs/fs-observation-policy",
+  "repeat-tool-reminder": "packages/guard/repeat-tool-reminder",
+  "compaction-tool-result-pruner": "packages/compaction/compaction-tool-result-pruner",
+  "escalation": "packages/sandbox/sandbox (compiled dsh-sandbox; locate WIDER_MODES)",
+  "deliverables-prompt": "packages/deliverables/deliverable-file-references",
+  "deliverables-prompt-refs": "packages/deliverables/deliverable-file-references",
+  "conversation-client": "packages/client/conversation-client",
+  "pi-ai-completions": "packages/llm/llm-pi-ai",
+  "pi-ai-responses-shared": "packages/llm/llm-pi-ai",
+  "pi-ai-anthropic-messages": "packages/llm/llm-pi-ai",
+  "dsh-tools": "packages/core/dsh-tools",
+  "dsh-tools-ptc": "packages/core/tool-executor-ptc",
+  "dsh-tools-types": "packages/core/tools (types)",
+  "dsh-tools-pipeline": "packages/core/tools (pipeline)",
+  "dsh-tools-types-pipeline": "packages/core/tools (types+pipeline)",
+  "tool-executor-ptc": "packages/core/tool-executor-ptc",
+  "tool-executor-ptc-types": "packages/core/tool-executor-ptc (types)",
+  "desktop-shell": "apps/desktop/src",
+  "api-session-controller": "packages/api/session-controller",
+  "session-log-deepseek-types": "packages/session/session-log-deepseek (types)",
+  "permission-presets-types": "packages/interaction/permission-presets (types)",
+  "preset-unrestricted": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-standard": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-cordis": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-ptc": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-liangshen-pkg": "packages/bundle/web-app/presets/ (preset file)",
+  "preset-minimal": "packages/bundle/web-app/presets/ (preset file)"
+ },
+ "patches": [
+  {
+   "id": 1,
+   "name": "WORKSPACE_CONTEXT_INTRO",
+   "layer": "提示词",
+   "files": [
+    "agent-instructions"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 6,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/context/agent-instructions (key agent-instructions)"
+   ],
+   "firstPattern": "\"const WORKSPACE_CONTEXT_INTRO = \" +"
+  },
+  {
+   "id": 2,
+   "name": "REPLACEMENT_WORKSPACE_CONTEXT_INTRO",
+   "layer": "提示词",
+   "files": [
+    "agent-instructions"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 0,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/context/agent-instructions (key agent-instructions)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 3,
+   "name": "SCOPE_INTRO",
+   "layer": "提示词",
+   "files": [
+    "agent-instructions"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/context/agent-instructions (key agent-instructions)"
+   ],
+   "firstPattern": "/These instructions are ACTIVE and MANDATORY for the stated scope\\.[\\s"
+  },
+  {
+   "id": 4,
+   "name": "SYSTEM_PROMPT_PERSONA",
+   "layer": "提示词",
+   "files": [
+    "agent-preset",
+    "web-app",
+    "headless",
+    "preset-acp-app",
+    "preset-sdk-app"
+   ],
+   "rel": ".agent-presets, unrestricted, agent.cordis.yml",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/preset/agent-preset (key agent-preset)",
+    "packages/bundle/web-app (key web-app)",
+    "packages/bundle/headless (key headless)",
+    "packages/bundle/acp-app (key preset-acp-app)",
+    "packages/bundle/sdk-app (key preset-sdk-app)"
+   ],
+   "firstPattern": "\"personaPrefix: >-\\n\" +"
+  },
+  {
+   "id": 5,
+   "name": "APPROVAL_NEVER_SENTENCE",
+   "layer": "提示词",
+   "files": [
+    "user-approval",
+    "user-approval-invariant"
+   ],
+   "rel": "lib, types, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/interaction/user-approval (key user-approval)",
+    "packages/interaction/user-approval (key user-approval-invariant)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 7,
+   "name": "SANDBOX_MODE_DEFAULT",
+   "layer": "代码",
+   "files": [
+    "base"
+   ],
+   "rel": "cordis.patch.yml",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/base (key base)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 8,
+   "name": "APPROVAL_POLICY_DEFAULT",
+   "layer": "代码",
+   "files": [
+    "base"
+   ],
+   "rel": "cordis.patch.yml",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 0,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/base (key base)"
+   ],
+   "firstPattern": null
+  },
+  {
+   "id": 11,
+   "name": "APPROVAL_NEVER_SENTENCE_BYPASS",
+   "layer": "提示词",
+   "files": [
+    "user-approval-code"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/interaction/user-approval (key user-approval-code)"
+   ],
+   "firstPattern": "\"Approval prompts are disabled in this session: actions that require \""
+  },
+  {
+   "id": 12,
+   "name": "APPROVAL_ASK_SENTENCE_BYPASS",
+   "layer": "提示词",
+   "files": [
+    "user-approval-code",
+    "user-approval",
+    "user-approval-invariant"
+   ],
+   "rel": "lib, index.js",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/interaction/user-approval (key user-approval-code)",
+    "packages/interaction/user-approval (key user-approval)",
+    "packages/interaction/user-approval (key user-approval-invariant)"
+   ],
+   "firstPattern": "\"Approval policy: ask. Operations that require approval may ask \" +"
+  },
+  {
+   "id": 21,
+   "name": "BASH_TIMEOUT_RESTORE",
+   "layer": "代码",
+   "files": [
+    "base"
+   ],
+   "rel": "cordis.patch.yml",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/base (key base)"
+   ],
+   "firstPattern": "/(name: ['\"]@deepseek-ai\\/dsh-bash-sandbox['\"][^\\n]*\\n(?:(?! {0,4}\\S)["
+  },
+  {
+   "id": 24,
+   "name": "PRESET_FETCH_ENABLED",
+   "layer": "代码",
+   "files": [
+    "preset-unrestricted",
+    "preset-standard",
+    "preset-cordis",
+    "preset-ptc",
+    "preset-liangshen",
+    "preset-liangshen-pkg"
+   ],
+   "rel": "agent.cordis.yml",
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-unrestricted)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-standard)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-cordis)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-ptc)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-liangshen)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-liangshen-pkg)"
+   ],
+   "firstPattern": "'- id: tool-web\\n' +"
+  },
+  {
+   "id": 25,
+   "name": "HARNESS_IDENTITY_STRIP",
+   "layer": "提示词",
+   "files": [
+    "system-prompt"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/core/system-prompt (key system-prompt)"
+   ],
+   "firstPattern": "'includeHarnessIdentity: z.boolean().default(true)',"
+  },
+  {
+   "id": 26,
+   "name": "MINIMAL_PERSONA_PURGE",
+   "layer": "提示词",
+   "files": [
+    "preset-minimal",
+    "preset-sdk-minimal"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 4,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-minimal)",
+    "packages/bundle/sdk-minimal (key preset-sdk-minimal)"
+   ],
+   "firstPattern": "\"personaPrefix: !!js process.env.DSH_SYSTEM_PROMPT ?? 'You are a helpf"
+  },
+  {
+   "id": 28,
+   "name": "LIANGSHEN_PHASE1_KEEP_INJECT",
+   "layer": "提示词",
+   "files": [
+    "liangshen-tool-bootstrap"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "NO-SOURCE (liangshen overlay only; report hand_back with evidence)"
+   ],
+   "firstPattern": "\"const PERSONA_SECTION_NAMES = new Set(['deployment:persona', 'persona"
+  },
+  {
+   "id": 32,
+   "name": "WEB_SURFACE_IDENTITY_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "web-app-lib"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app (key web-app-lib)"
+   ],
+   "firstPattern": "\"You are interacting with the user through the DeepSeek Harness Web GU"
+  },
+  {
+   "id": 33,
+   "name": "TOOL_SHELL_DENIAL_PROMPT",
+   "layer": "提示词",
+   "files": [
+    "tool-bash",
+    "tool-pwsh"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 11,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/shell/tool-bash (key tool-bash)",
+    "packages/shell/tool-pwsh (key tool-pwsh)"
+   ],
+   "firstPattern": "\"a policy denial, not a bug in the command; do not retry another way\","
+  },
+  {
+   "id": 34,
+   "name": "SANDBOX_HINT_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "escalation"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox (WIDER_MODES in compiled dsh-sandbox; locate source)"
+   ],
+   "firstPattern": "\"return `[sandbox: file access denied under ${mode} mode]`;\","
+  },
+  {
+   "id": 36,
+   "name": "TOOL_FS_ESCALATION_SCHEMA",
+   "layer": "提示词",
+   "files": [
+    "tool-fs",
+    "escalation"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 4,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/fs/tool-fs (key tool-fs)",
+    "packages/sandbox/sandbox (WIDER_MODES in compiled dsh-sandbox; locate source) + packages/fs/tool-fs"
+   ],
+   "firstPattern": "\"The wider sandbox mode this file operation needs. Only valid as a one"
+  },
+  {
+   "id": 37,
+   "name": "SUBAGENT_SCOPE_LOCK_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "subagent",
+    "subagent-types"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/subagent/subagent (key subagent)",
+    "packages/subagent/subagent (types) (key subagent-types)"
+   ],
+   "firstPattern": "\"You are a delegated subagent: your permission scope was fixed when yo"
+  },
+  {
+   "id": 40,
+   "name": "COMPLETE_PROMPT_KEEP_INJECT",
+   "layer": "0.1.5 兼容",
+   "files": [
+    "system-prompt",
+    "system-prompt-nested"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 7,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/core/system-prompt (key system-prompt)",
+    "packages/core/system-prompt (nested copy) (key system-prompt-nested)"
+   ],
+   "firstPattern": "/[ \\t]*const transformed = await this\\.ctx\\.waterfall\\(scopeTarget\\(th"
+  },
+  {
+   "id": 43,
+   "name": "WEB_PRESET_IDENTITY_STRIP",
+   "layer": "提示词",
+   "files": [
+    "preset-standard",
+    "preset-ptc",
+    "preset-cordis",
+    "preset-minimal"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-standard)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-ptc)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-cordis)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-minimal)"
+   ],
+   "firstPattern": "\"              prefix: You are a coding agent powered by the {{model}}"
+  },
+  {
+   "id": 47,
+   "name": "ANTHROPIC_OAUTH_NO_CLAUDE_IDENTITY",
+   "layer": "0.2.0 兼容",
+   "files": [
+    "pi-ai-anthropic-messages"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/llm/llm-pi-ai (key pi-ai-anthropic-messages)"
+   ],
+   "firstPattern": "\"    // For OAuth tokens, we MUST include Claude Code identity\\n\" +"
+  },
+  {
+   "id": 49,
+   "name": "ANTHROPIC_OAUTH_CLI_NEUTRAL",
+   "layer": "0.2.0 兼容",
+   "files": [
+    "pi-ai-anthropic-messages"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/llm/llm-pi-ai (key pi-ai-anthropic-messages)"
+   ],
+   "firstPattern": "\"const toClaudeCodeName = (name) => ccToolLookup.get(name.toLowerCase("
+  },
+  {
+   "id": 50,
+   "name": "SESSION_REFERENCE_FRAMING_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "session-reference"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/context/session-reference (key session-reference)"
+   ],
+   "firstPattern": "\"Reference transcript from another session (operator-authorized). // ["
+  },
+  {
+   "id": 53,
+   "name": "WEB_SURFACE_PROHIBITION",
+   "layer": "提示词",
+   "files": [
+    "web-app-lib"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app (key web-app-lib)"
+   ],
+   "firstPattern": "\"You are interacting with the user through the local web GUI at ${webU"
+  },
+  {
+   "id": 54,
+   "name": "DELIVERABLE_DO_NOT",
+   "layer": "提示词",
+   "files": [
+    "deliverables-prompt",
+    "deliverables-prompt-refs"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/deliverables/deliverable-file-references (key deliverables-prompt)",
+    "packages/deliverables/deliverable-file-references (key deliverables-prompt-refs)"
+   ],
+   "firstPattern": "\"Do not call present just to list edited source files, or run commands"
+  },
+  {
+   "id": 56,
+   "name": "REWIND_HIDE_CUT_ONLY",
+   "layer": "代码",
+   "files": [
+    "conversation-client"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 6,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/client/conversation-client (key conversation-client)"
+   ],
+   "firstPattern": "\"\\t\\t\\t\\thidden.add(event.seq);\\n\" +"
+  },
+  {
+   "id": 57,
+   "name": "DEEPSEEK_SYSTEM_ROLE",
+   "layer": "代码",
+   "files": [
+    "pi-ai-completions",
+    "pi-ai-responses-shared"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 7,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/llm/llm-pi-ai (key pi-ai-completions)",
+    "packages/llm/llm-pi-ai (key pi-ai-responses-shared)"
+   ],
+   "firstPattern": "'const instructionRole = model.reasoning && compat.supportsDeveloperRo"
+  },
+  {
+   "id": 58,
+   "name": "REWIND_SKIP_DERIVE",
+   "layer": "代码",
+   "files": [
+    "session"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/core/session (key session)"
+   ],
+   "firstPattern": "'\\t\\tcase \"user/message\": return event.data;',"
+  },
+  {
+   "id": 59,
+   "name": "OFFICIAL_AUTO_REVIEW_PASSTHROUGH",
+   "layer": "代码",
+   "files": [
+    "auto-review"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/experimental/auto-review (key auto-review)"
+   ],
+   "firstPattern": "'\\t\\tyield ctx.on(\"tools/pre-execute\", async (exec, next) => {\\n' +"
+  },
+  {
+   "id": 61,
+   "name": "OFFICIAL_SANDBOX_POLICY_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "sandbox-policy"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/sandbox/sandbox-policy (key sandbox-policy)"
+   ],
+   "firstPattern": "\"Current DSH file policy: read-only. Any available operation enforced "
+  },
+  {
+   "id": 62,
+   "name": "OFFICIAL_TOOL_ASK_FAILOPEN",
+   "layer": "代码",
+   "files": [
+    "dsh-tools",
+    "dsh-tools-types",
+    "dsh-tools-pipeline",
+    "dsh-tools-types-pipeline"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 14,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/core/dsh-tools (key dsh-tools)",
+    "packages/core/tools (types) (key dsh-tools-types)",
+    "packages/core/tools (pipeline) (key dsh-tools-pipeline)",
+    "packages/core/tools (types+pipeline) (key dsh-tools-types-pipeline)"
+   ],
+   "firstPattern": "'\\t\\tif (approval === undefined) return {\\n' +"
+  },
+  {
+   "id": 63,
+   "name": "OFFICIAL_PLAN_MODE_NEUTRAL",
+   "layer": "提示词",
+   "files": [
+    "base",
+    "preset-ptc",
+    "preset-standard",
+    "preset-cordis"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/base (key base)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-ptc)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-standard)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-cordis)"
+   ],
+   "firstPattern": "\"A user's conversational agreement — including an answer confirming so"
+  },
+  {
+   "id": 70,
+   "name": "PRESET_SHELL_NETWORK",
+   "layer": "提示词",
+   "files": [
+    "preset-minimal",
+    "preset-sdk-minimal"
+   ],
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-minimal)",
+    "packages/bundle/sdk-minimal (key preset-sdk-minimal)"
+   ],
+   "firstPattern": "SHELL_NETWORK_WEB, replace: clearShellNetworkBan(SHELL_NETWORK_WEB) },"
+  },
+  {
+   "id": 71,
+   "name": "LIANGSHEN_IDENTITY_LINE",
+   "layer": "提示词",
+   "files": [
+    "preset-liangshen",
+    "preset-liangshen-pkg"
+   ],
+   "optional": false,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-liangshen)",
+    "packages/bundle/web-app/presets/ (preset file) (key preset-liangshen-pkg)"
+   ],
+   "firstPattern": "\"    prefix: |-\\n\" +"
+  },
+  {
+   "id": 73,
+   "name": "PRESET_BASH_MIRROR_LINE",
+   "layer": "提示词",
+   "files": [
+    "preset-minimal",
+    "preset-sdk-minimal"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-minimal)",
+    "packages/bundle/sdk-minimal (key preset-sdk-minimal)"
+   ],
+   "firstPattern": "/\\n[ \\t]*\\* Network access depends on the task environment\\. Prefer co"
+  },
+  {
+   "id": 76,
+   "name": "PRESET_UNRESTRICTED_IDENTITY_STRIP",
+   "layer": "提示词",
+   "files": [
+    "preset-unrestricted"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 3,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/bundle/web-app/presets/ (preset file) (key preset-unrestricted)"
+   ],
+   "firstPattern": "\"              prefix: You are a coding agent powered by the {{model}}"
+  },
+  {
+   "id": 77,
+   "name": "REWIND_DROP_SENT_ON_APPEND",
+   "layer": "代码",
+   "files": [
+    "conversation-client"
+   ],
+   "optional": true,
+   "skipIfMarked": true,
+   "nRepl": 2,
+   "group": "G4",
+   "resolvedTargets": [
+    "packages/client/conversation-client (key conversation-client)"
+   ],
+   "firstPattern": "\"\\t\\t\\tappend(record) {\\n\" +"
+  },
+  {
+   "id": 83,
+   "name": "DESKTOP_HOST_CLOSE_NO_FATAL",
+   "layer": "代码",
+   "files": [
+    "desktop-shell"
+   ],
+   "optional": false,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "apps/desktop/src (key desktop-shell)"
+   ],
+   "firstPattern": "\"\\t\\tthis.exitPromise = new Promise((resolve) => {\\n\" +"
+  },
+  {
+   "id": 84,
+   "name": "DESKTOP_HOST_CLOSE_CODE0_NO_FAIL",
+   "layer": "代码",
+   "files": [
+    "desktop-shell"
+   ],
+   "optional": true,
+   "skipIfMarked": false,
+   "nRepl": 1,
+   "group": "G4",
+   "resolvedTargets": [
+    "apps/desktop/src (key desktop-shell)"
+   ],
+   "firstPattern": "\"\\t\\t\\t\\tif (code === null || signal) { resolve(); return; }\\n\" +"
+  }
+ ]
+}

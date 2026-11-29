@@ -28,6 +28,7 @@ export class DesktopUpdateCoordinator {
   private checkOperation: Promise<DesktopUpdateState> | undefined
   private downloadOperation: Promise<DesktopUpdateState> | undefined
   private installOperation: Promise<DesktopUpdateState> | undefined
+  private installPolicy: 'allow' | 'refuse' = 'refuse'
 
   private readonly onProgress = (progress: ProgressInfo): void => {
     if (this.downloadGeneration !== this.generation || this.downloadOperation === undefined || this.downloaded) return
@@ -95,6 +96,14 @@ export class DesktopUpdateCoordinator {
 
   /** Revision captured by confirmations so channel changes invalidate old user actions. */
   get revision(): number { return this.generation }
+
+  /**
+   * Set the installation handoff policy; the default refuses to quit and install.
+   * @param policy - `allow` permits exactly the next handoff, `refuse` keeps refusing.
+   */
+  setInstallPolicy(policy: 'allow' | 'refuse'): void {
+    this.installPolicy = policy
+  }
 
   /**
    * Suspend ordinary updates when settings or previous-target cleanup are invalid.
@@ -214,6 +223,8 @@ export class DesktopUpdateCoordinator {
       try {
         if (!await this.beforeRestart()) return this.setState({ phase: 'ready', version })
         this.assertLive()
+        // [dsh-purge] install guard: refuse by default, only an explicit allow hands off to quitAndInstall
+        if (this.installPolicy !== 'allow') throw new Error('desktop update: installation is refused by policy')
         this.release = { kind: 'handed-off', version }
         this.updater.quitAndInstall(true, true)
         return this.current

@@ -558,6 +558,16 @@ export function loadOverlayPatches(binName: string, file: string): PatchOptions[
   try {
     content = readFileSync(file, 'utf8')
   } catch (error) {
+    // [dsh-purge] overlay file missing: fall back to the .dshpurge.bak original if present
+    let restored: string | undefined
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      try {
+        restored = readFileSync(file + '.dshpurge.bak', 'utf8')
+      } catch (backupError) {
+        if ((backupError as NodeJS.ErrnoException).code !== 'ENOENT') throw backupError
+      }
+    }
+    if (restored !== undefined) return parsePatchList(binName, file, restored, 'overlay')
     throw new Error(`${binName}: failed to read overlay ${file}: ${String(error)}`)
   }
   return parsePatchList(binName, file, content, 'overlay')
