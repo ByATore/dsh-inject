@@ -478,7 +478,15 @@ export async function packageTarget(
         { cwd: APP_ROOT, env: electronBuilderEnv, timeoutMs: 60_000 })
     })
   }
-  await execute(invocation.unsigned ? ['run', 'build', '--profile', 'local'] : ['run', 'build:official'], buildEnv, REPOSITORY_ROOT)
+  // Local packaging normally rebuilds artifacts as `local`; the opt-in
+  // DSH_DESKTOP_UNSIGNED_OFFICIAL flag keeps unsigned builds on the official
+  // branding profile so a self-built installer can ship the official shell.
+  const unsignedOfficial = invocation.unsigned && environment.DSH_DESKTOP_UNSIGNED_OFFICIAL === '1'
+  await execute(invocation.unsigned
+    ? unsignedOfficial
+      ? ['run', 'build:artifacts', '--profile', 'official']
+      : ['run', 'build', '--profile', 'local']
+    : ['run', 'build:official'], buildEnv, REPOSITORY_ROOT)
   let preparationFailure: { error: unknown } | undefined
   const executePreparation = async (args: readonly string[], env: NodeJS.ProcessEnv, cwd?: string): Promise<void> => {
     if (preparationFailure !== undefined) throw preparationFailure.error
