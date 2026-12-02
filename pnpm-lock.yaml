@@ -3241,6 +3241,9 @@ importers:
       '@deepseek-ai/dsh-plugin-market':
         specifier: workspace:*
         version: link:../../boot/plugin-market
+      '@deepseek-ai/dsh-redteam':
+        specifier: workspace:*
+        version: link:../../extensions/dsh-redteam
       '@deepseek-ai/dsh-schedule':
         specifier: workspace:*
         version: link:../../schedule/schedule
@@ -12172,6 +12175,8 @@ importers:
       '@deepseek-ai/dsh-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
+
+  packages/extensions/dsh-redteam: {}
 
   packages/extensions/tool-cordis:
     devDependencies:

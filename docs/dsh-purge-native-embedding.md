@@ -290,3 +290,21 @@ web-app 层要新增或重述的行（G2 负责，注意该文件规则：patch 
 ## 18. 执行拓扑
 
 Hybrid：G1（提示词 seam）与 G2 的 base/approval 行由 Lead 先冻结；G3、G4、G5 文件互不重叠，按第 6 节边界并行派发；全部回 Lead 做 R6 验收（读最终 diff、跑第 12 节检查）。
+
+## 19. 运行时能力原生化（82 条之外）
+
+82 条是插件对官方 Host 包做的字符串/代码补丁。插件自己还有一层**运行时循环**，不在那 82 条里。现在它们由第一方代码承载：
+
+| 能力 | 落点 | 状态 |
+| --- | --- | --- |
+| 尾部破甲提示（postPrompt） | `packages/bundle/web-app/cordis.patch.yml` 的 `personaSuffix` | 已在跑 |
+| 破甲段顺序注入 | `packages/bundle/web-app/src/purge-runtime.ts` 的 `dshpg-post`（order 5200） | 原生 section |
+| 分模型注入（postPromptByModel） | 同上，读 `AssembleContext.modelSelection` 的 `provider/model` | 原生 |
+| 能力选用协议（capabilityProtocol） | 同上 `dshpg-capabilities`（order 5201），红队主/子角色分稿 | 原生 |
+| 生成层熔断（fuse） | 同上，监听 `agent/request-error`，拒绝类失败连续 2 次追加降级尾 | 原生 |
+| 长会话再锚定（reanchor） | 同上，`agent/status` 空闲计数每 5 轮打一次再锚定标记 | 原生（人设本身每轮都在，不再补发消息） |
+| mnemon 消息过滤（stripMnemon） | 同上，`agent/pre-step` waterfall 过滤 `source` 含 `mnemon` 的消息 | 原生 |
+| 自动重试（autoRetry） | `llm-deepseek.retryPolicy`（5 次） | 已在跑 |
+| 红队（store/UI/tools/preset/skills） | `packages/extensions/dsh-redteam`，bundle patch 注册 `redteam-mode/store/ui` | 内置包随镜像出厂 |
+
+`@deepseek-ai/dsh-redteam` 的源码是纯 ESM（`dsh.runtimeOnly: true`），tsdown 不再为它合成 `lib/`；随包内容为 `src/`、`presets/redteam`、`skills/redteam`。预设模板与用户预设里的旧包名 `dsh-purge/redteam/tools`（以及更早的 `dsh-redteam-mode/tools`）会在启动自愈时改写为 `@deepseek-ai/dsh-redteam/tools`。

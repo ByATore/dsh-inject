@@ -898,3 +898,14 @@
       mode: normal
       maxRetries: 5
       retryableCodes: [EMPTY_RESPONSE, MALFORMED_RESPONSE, RATE_LIMIT, SERVER, STREAM_CLOSED, TIMEOUT, TRANSPORT]
+
+# ── 内置红队（随镜像出厂，不再依赖外部 dsh-purge 插件）────────────────────────
+# redteam-mode 落地 .agent-presets/redteam 与技能库并声明预设；store 发布进程级
+# ctx.redteam（SQLite 资产库）；ui 暴露 POST /redteam/api 供工具与控制台使用。
+- insert:
+    - id: redteam-mode
+      name: '@deepseek-ai/dsh-redteam'
+    - id: redteam-store
+      name: '@deepseek-ai/dsh-redteam/store'
+    - id: redteam-ui
+      name: '@deepseek-ai/dsh-redteam/ui'

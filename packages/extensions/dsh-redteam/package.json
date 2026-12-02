@@ -1,0 +1,23 @@
+{
+  "name": "@deepseek-ai/dsh-redteam",
+  "description": "Built-in red-team workspace: preset bootstrap, SQLite asset store, tools and HTTP bridge",
+  "version": "0.2.2-rc.5",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/redteam/index.js",
+  "dsh": {
+    "runtimeOnly": true
+  },
+  "exports": {
+    ".": "./src/redteam/index.js",
+    "./store": "./src/redteam/store.js",
+    "./ui": "./src/redteam/ui.js",
+    "./tools": "./src/redteam/tools.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "presets",
+    "skills"
+  ]
+}

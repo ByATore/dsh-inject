@@ -13,6 +13,7 @@ examples/*/*.jsonl
 .storages/
 .sessions/
 examples/*/.sessions/
+.tmp-dshhome/
 coverage/
 .coverage-times.json
 .doc-typecheck-*/
