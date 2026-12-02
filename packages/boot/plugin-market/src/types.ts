@@ -1,11 +1,11 @@
 /** JSON-safe records and events of the plugin market Remote namespace. */
-import type { MarketIndexMetadata, MarketInstallTarget, MarketPlugin, MarketVersion } from '@deepseek-ai/dsh-plugin-market-index'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
-import type { Branded } from '@deepseek-ai/dsh-brand'
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { DetailFailureReason } from '@deepseek-ai/dsh-plugin-detail/types'
+import type { MarketIndexMetadata, MarketInstallTarget, MarketPlugin, MarketVersion } from '@byatore/dsh-plugin-market-index'
+import type { LocalizedText } from '@byatore/dsh-package-manifest'
+import type { Branded } from '@byatore/dsh-brand'
+import type {} from '@byatore/dsh-typert-protocol'
+import type { DetailFailureReason } from '@byatore/dsh-plugin-detail/types'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@byatore/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** An index URL is not http(s), or carries credentials or a fragment. */
     'plugin-market/invalid-index-url': { readonly url: string; readonly reason: string }

@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-settings",
+  "name": "@byatore/dsh-client-ui-settings",
   "description": "Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -29,7 +29,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes"
+        "@byatore/dsh-api-remotes"
       ],
       "platform": "web"
     }
@@ -44,13 +44,13 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@byatore/dsh-api-remotes": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-settings": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@byatore/dsh-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { TokenUsage } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextPressureProjection, TokenUsageProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { RetryId } from '@deepseek-ai/dsh-llm-retry'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { CompactionId } from '@deepseek-ai/dsh-compaction'
+import { createMessage, createUserMessage } from '@byatore/dsh-llm'
+import type { TokenUsage } from '@byatore/dsh-llm'
+import SessionStore from '@byatore/dsh-session'
+import type { Session, SessionSeq } from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import TokenMeter from '@byatore/dsh-token-meter'
+import type { ContextPressureProjection, TokenUsageProjection } from '@byatore/dsh-token-meter/client'
+import { RetryId } from '@byatore/dsh-llm-retry'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import { CompactionId } from '@byatore/dsh-compaction'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

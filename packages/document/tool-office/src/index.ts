@@ -5,22 +5,22 @@
  * one source byte before the service runs, so a cached result never answers a call that cannot read the source.
  * Converted files stay in the Office kit's private output store; the model copies them into the workspace with the
  * shell, so these tools write no workspace file.
- * @module @deepseek-ai/dsh-tool-office
+ * @module @byatore/dsh-tool-office
  */
 
 import { basename } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { ImageAttachmentRef, ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import type { FsInfo, FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-llm'
-import { SubagentError } from '@deepseek-ai/dsh-subagent'
-import type {} from '@deepseek-ai/dsh-skill'
+import type { Agent } from '@byatore/dsh-agent'
+import type { ImageAttachmentRef, ImageMediaType } from '@byatore/dsh-attachment'
+import type { FsInfo, FsTarget } from '@byatore/dsh-fs'
+import type {} from '@byatore/dsh-llm'
+import { SubagentError } from '@byatore/dsh-subagent'
+import type {} from '@byatore/dsh-skill'
 import { OfficeKitError, OfficeSourceKey, type OfficeDocumentExtension, type OfficeImageInputExtension, type OfficeKit,
-  type OfficeKitSource, type OfficeWorkbookExtension } from '@deepseek-ai/dsh-office-kit'
-import { defineTool, type ToolActivationContext, type ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-working-directory'
+  type OfficeKitSource, type OfficeWorkbookExtension } from '@byatore/dsh-office-kit'
+import { defineTool, type ToolActivationContext, type ToolExecution } from '@byatore/dsh-tools'
+import type {} from '@byatore/dsh-working-directory'
 import { checkParameterNames, checkRenderArguments, checkConversionArguments, extensionOf, inputFamily, OUTPUT_FORMATS,
   RECALCULATION_FORMATS,
   type OfficeRenderArgs, type OfficeConvertArgs, type OfficeRecalculateArgs, type OfficeFamily, type OfficeOperationName,

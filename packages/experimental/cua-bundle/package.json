@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-cua-bundle",
+  "name": "@byatore/dsh-cua-bundle",
   "description": "Optional macOS Computer Use and permission setup",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -45,8 +45,8 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-computer-use": "workspace:*",
-    "@deepseek-ai/dsh-cua": "workspace:*"
+    "@byatore/dsh-computer-use": "workspace:*",
+    "@byatore/dsh-cua": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
@@ -58,6 +58,6 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~"
   },
   "optionalDependencies": {
-    "@deepseek-ai/dsh-experimental-cua-macos": "workspace:*"
+    "@byatore/dsh-experimental-cua-macos": "workspace:*"
   }
 }

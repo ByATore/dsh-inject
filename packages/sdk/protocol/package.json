@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-protocol",
+  "name": "@byatore/dsh-sdk-protocol",
   "description": "Shared wire protocol for the DeepSeek Harness SDK runtime: the newline-delimited JSON-RPC stdio transport and the named request, result, and notification types spoken between the runtime server and SDK clients",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -29,19 +29,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
+    "@byatore/dsh-commands": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-subagent": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-user-questions": "workspace:*"
+    "@byatore/dsh-user-questions": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
+    "@byatore/dsh-commands": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-subagent": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-user-questions": "workspace:*"
+    "@byatore/dsh-user-questions": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-typert-protocol",
+  "name": "@byatore/dsh-typert-protocol",
   "description": "Compiler-independent Remote metadata and Typert provider protocols",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -39,7 +39,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {

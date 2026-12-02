@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-agent-loop-testkit",
+  "name": "@byatore/dsh-agent-loop-testkit",
   "description": "Prerequisite mounting, production AgentLoop drivers, and Inbox stubs for tests",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -30,32 +30,32 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-agent-loop": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*"
+    "@byatore/dsh-working-directory": "workspace:*",
+    "@byatore/dsh-fs-local": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-ptc": "workspace:*"
+    "@byatore/dsh-tool-executor-native": "workspace:*",
+    "@byatore/dsh-tool-executor-ptc": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-agent-loop": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-ptc-runtime": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*"
+    "@byatore/dsh-working-directory": "workspace:*",
+    "@byatore/dsh-fs-local": "workspace:*"
   }
 }

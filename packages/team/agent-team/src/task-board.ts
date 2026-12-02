@@ -1,9 +1,9 @@
 /** Shared Team task DAG commands and runtime-enriched views. */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@byatore/dsh-agent'
 import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-subagent'
+import type { SessionId } from '@byatore/dsh-session'
+import type {} from '@byatore/dsh-subagent'
 import { TeamError } from './error.ts'
 import type { TeamJournal } from './journal.ts'
 import type { TeamState } from './projection.ts'

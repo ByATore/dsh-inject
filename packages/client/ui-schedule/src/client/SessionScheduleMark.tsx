@@ -11,9 +11,9 @@
 
 import {
   IconClockOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
+} from '@byatore/dsh-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@byatore/dsh-client-ui-slots'
+import type {} from '@byatore/dsh-client-ui-workspace/client'
 import {
   useSessionScheduleFacts, type SessionScheduleCatalogObservable,
 } from './session-schedule-state.ts'

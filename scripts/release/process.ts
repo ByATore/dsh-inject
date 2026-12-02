@@ -30,7 +30,10 @@ export interface CommandResult {
  * @returns The exit status and captured streams.
  */
 export function attempt(command: string, args: readonly string[], options: RunOptions = {}): CommandResult {
-  const result = spawnSync(command, [...args], { cwd: options.cwd, env: options.env, encoding: 'utf8' })
+  // Windows resolves a bare `npm` to an `npm.cmd` shim that spawnSync cannot
+  // start without a shell; every other release command is a real executable.
+  const shell = process.platform === 'win32' && command === 'npm'
+  const result = spawnSync(command, [...args], { cwd: options.cwd, env: options.env, encoding: 'utf8', shell })
   if (result.error !== undefined) throw result.error
   return { status: result.status, stdout: result.stdout, stderr: result.stderr }
 }
@@ -44,11 +47,13 @@ export function attempt(command: string, args: readonly string[], options: RunOp
  * @returns The exit status and captured streams.
  */
 export function attemptEchoed(command: string, args: readonly string[], options: RunOptions = {}): CommandResult {
+  const shell = process.platform === 'win32' && command === 'npm'
   const result = spawnSync(command, [...args], {
     cwd: options.cwd,
     env: options.env,
     encoding: 'utf8',
     stdio: ['inherit', 'pipe', 'pipe'],
+    shell,
   })
   if (result.error !== undefined) throw result.error
   if (result.stdout !== '') process.stdout.write(result.stdout)

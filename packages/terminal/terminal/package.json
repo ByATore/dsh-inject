@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-terminal",
+  "name": "@byatore/dsh-terminal",
   "description": "Persistent PTY session seam for the DeepSeek Harness — owner-scoped ids, backend registry, interactive sends, reads, signals, and awaited cleanup",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -32,17 +32,17 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-error": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-agent-loop-testkit": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-error": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

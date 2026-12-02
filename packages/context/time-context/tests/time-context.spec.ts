@@ -1,19 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import { createUserMessage, ToolCallId, LlmAdapter } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId, SessionLogOffset, type SessionEvent } from '@deepseek-ai/dsh-session'
-import AgentRegistry, { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { unsupportedModel, unsupportedInbox, mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as timeContext from '@deepseek-ai/dsh-time-context'
-import type { Config } from '@deepseek-ai/dsh-time-context'
+import { createUserMessage, ToolCallId, LlmAdapter } from '@byatore/dsh-llm'
+import type { GenerateOptions, StreamChunk } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import { Session, SessionId, SessionLogOffset, type SessionEvent } from '@byatore/dsh-session'
+import AgentRegistry, { agentEvents, type Agent } from '@byatore/dsh-agent'
+import { defineContentToolFixture } from '@byatore/dsh-tool-testkit'
+import AgentLoop from '@byatore/dsh-agent-loop'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import { unsupportedModel, unsupportedInbox, mountAgentLoopTestDependencies } from '@byatore/dsh-agent-loop-testkit'
+import * as timeContext from '@byatore/dsh-time-context'
+import type { Config } from '@byatore/dsh-time-context'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'compaction-basic': { kind: 'compaction-basic' } & ContextFormed
     'time-context-test': { kind: 'time-context-test' } & ContextFormed

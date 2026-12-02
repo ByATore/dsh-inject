@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-api-job-controller",
+  "name": "@byatore/dsh-api-job-controller",
   "description": "Job Remote observation stream and the reference-counted client job-output service",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -41,11 +41,11 @@
   "dsh": {
     "client": {
       "external": [
-        "@deepseek-ai/dsh-api-gateway/client"
+        "@byatore/dsh-api-gateway/client"
       ],
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-client-connection"
+        "@byatore/dsh-api-gateway",
+        "@byatore/dsh-client-connection"
       ],
       "platform": "web"
     }
@@ -71,7 +71,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
@@ -80,13 +80,13 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-jobs": "workspace:*",
-    "@deepseek-ai/dsh-jobs-local": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-api-gateway": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-jobs": "workspace:*",
+    "@byatore/dsh-jobs-local": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-typert-registry": "workspace:*"
   }
 }

@@ -1,24 +1,24 @@
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { AttachmentId, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { LlmAttemptId } from '@deepseek-ai/dsh-llm/brand'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
+import { AttachmentId, type ImageAttachmentRef } from '@byatore/dsh-attachment'
+import { LlmAttemptId } from '@byatore/dsh-llm/brand'
+import type { StreamChunk } from '@byatore/dsh-llm'
 import type {
   AssistantLiveChunkEvent, SessionEventLike, SessionEventLikeEntry,
   SessionLiveEventEntry, SessionTransientEventEntry,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session/types'
-import { ConversationNodeAssembler } from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@byatore/dsh-api-session-controller/client'
+import { SessionSeq } from '@byatore/dsh-session/types'
+import type { SessionEvent, SessionId } from '@byatore/dsh-session/types'
+import { ConversationNodeAssembler } from '@byatore/dsh-client-ui-conversation/client'
 import type {
   ConversationContextReader, ConversationLocation, ConversationMatch,
   ConversationNodeContext, ConversationNodeDefinition, ConversationStartMatch,
   ConversationViewDefinition,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { resolveSlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
-import type { StoredEntry } from '@deepseek-ai/dsh-client-ui-slots'
+} from '@byatore/dsh-client-ui-conversation/client'
+import { SlotRegistry } from '@byatore/dsh-client-ui-renderer/client'
+import { makeTranslate } from '@byatore/dsh-client-test-runtime'
+import { resolveSlotLabel } from '@byatore/dsh-client-ui-slots'
+import type { StoredEntry } from '@byatore/dsh-client-ui-slots'
 import { de, en, es, fr, ja, NS, pt, ru, zh } from '../src/client/locales.ts'
 import type {
   StatsCall, StatsContribution, StatsSnapshot, StatsStepMetrics, StatsStepState, StatsViewNode,

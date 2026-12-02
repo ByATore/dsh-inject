@@ -1,32 +1,32 @@
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { ToolExecutionInput } from '@deepseek-ai/dsh-tools'
-import * as PtcToolExecutor from '@deepseek-ai/dsh-tool-executor-ptc'
+import type { ScopeKey } from '@byatore/dsh-scope'
+import type { ToolExecutionInput } from '@byatore/dsh-tools'
+import * as PtcToolExecutor from '@byatore/dsh-tool-executor-ptc'
 import { PtcExecutor, CodeRunFailedError, CodeResetFailedError } from '../src/index.ts'
-import { NativeToolExecutor } from '@deepseek-ai/dsh-tool-executor-native'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
+import { NativeToolExecutor } from '@byatore/dsh-tool-executor-native'
+import { setSandboxMode } from '@byatore/dsh-sandbox-policy'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@byatore/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { ToolSchema } from '@deepseek-ai/dsh-llm'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import { PtcRuntime } from '@deepseek-ai/dsh-ptc-runtime'
-import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@deepseek-ai/dsh-ptc-runtime'
-import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool } from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Agent, AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import SessionStore, { Session, SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@deepseek-ai/dsh-user-approval'
-import type { SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionProjections from '@deepseek-ai/dsh-session-projection'
+import { createUserMessage, ToolCallId  } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import type { ToolSchema } from '@byatore/dsh-llm'
+import { createScope } from '@byatore/dsh-scope'
+import type { Scope } from '@byatore/dsh-scope'
+import SystemPrompt, { renderPrompt } from '@byatore/dsh-system-prompt'
+import { PtcRuntime } from '@byatore/dsh-ptc-runtime'
+import type { PtcRunFailure, PtcRunRequest, PtcRunResult } from '@byatore/dsh-ptc-runtime'
+import ToolRuntime, { RUN_CODE_NAME, TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH, defineTool } from '@byatore/dsh-tools'
+import { defineContentToolFixture } from '@byatore/dsh-tool-testkit'
+import type { JsonSchemaNode, PostToolDecision, ToolExecutionResult } from '@byatore/dsh-tools'
+import type { Agent, AgentCancelCause } from '@byatore/dsh-agent'
+import SessionStore, { Session, SessionId, SessionSeq } from '@byatore/dsh-session'
+import ApprovalService, { type ApprovalOutcome, type ApprovalRequest } from '@byatore/dsh-user-approval'
+import type { SessionEventMap } from '@byatore/dsh-session'
+import type { JsonValue } from '@byatore/dsh-util-values'
+import SandboxPolicy from '@byatore/dsh-sandbox-policy'
+import SessionProjections from '@byatore/dsh-session-projection'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'order-probe': { kind: 'order-probe' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed
@@ -45,7 +45,7 @@ const testToolSignal = new AbortController().signal
 
 /** A scriptable in-repo PtcRuntime: each test sets `behavior` to drive the bindings however it needs. */
 class FakeRuntime extends PtcRuntime {
-  resolve(request: import('@deepseek-ai/dsh-ptc-runtime').PtcRunRequest): import('@deepseek-ai/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
+  resolve(request: import('@byatore/dsh-ptc-runtime').PtcRunRequest): import('@byatore/dsh-ptc-runtime').PtcRunSpec { return { ...request, cwd: request.cwd ?? process.cwd(), timeoutMs: request.timeoutMs ?? 120_000 } }
 
   readonly language: string
   readonly isolation = 'fake'
@@ -2420,7 +2420,7 @@ describe('per-agent presentation', () => {
   })
 
   it('inherits a STANDING preset scope\'s mode down the chain, agents beside it unaffected', async () => {
-    const { bindScopeParent } = await import('@deepseek-ai/dsh-scope')
+    const { bindScopeParent } = await import('@byatore/dsh-scope')
     const { ctx, systemPrompt } = await setup({ mode: 'native' })
     const calls = registerEcho(ctx)
     // The preset's standing scope declares once; the agent only PARENTS to it

@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+  "name": "@byatore/dsh-experimental-plugin-market-bundle",
   "description": "Experimental custom plugin indexes: a Discover tab that browses and installs bundles from plugin indexes",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -37,8 +37,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-client-ui-plugin-market": "workspace:*",
-    "@deepseek-ai/dsh-plugin-market": "workspace:*"
+    "@byatore/dsh-client-ui-plugin-market": "workspace:*",
+    "@byatore/dsh-plugin-market": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

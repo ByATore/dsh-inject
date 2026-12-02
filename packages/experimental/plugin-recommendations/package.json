@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-plugin-recommendations",
+  "name": "@byatore/dsh-plugin-recommendations",
   "description": "Official plugin suggestions with explicit user activation and persistent conversation decisions",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -38,26 +38,26 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@byatore/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@byatore/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-plugin-manager": "workspace:*",
+    "@byatore/dsh-package-manifest": "workspace:*",
+    "@byatore/dsh-api-remote-access": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*"
   },
   "dependencies": {
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-ui-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*"
+    "@byatore/dsh-client-ui-plugin-recommendations": "workspace:*",
+    "@byatore/dsh-action-cards": "workspace:*",
+    "@byatore/dsh-client-ui-action-cards": "workspace:*"
   },
   "files": [
     "icon.svg",

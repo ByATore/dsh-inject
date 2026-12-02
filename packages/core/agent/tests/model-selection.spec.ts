@@ -6,10 +6,10 @@ import {
   type Agent,
   type AgentOptions,
   type ModelSelection,
-} from '@deepseek-ai/dsh-agent'
-import { createUserMessage, ReasoningEffortId, type UserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId, type EpochHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@byatore/dsh-agent'
+import { createUserMessage, ReasoningEffortId, type UserMessage } from '@byatore/dsh-llm'
+import SessionStore, { Session, SessionId, type EpochHeader } from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
 import { AgentModel, modelSelectionProjectionDefinition } from '../src/model-selection.ts'
 
 const INITIAL = { provider: 'alpha', model: 'a0' }

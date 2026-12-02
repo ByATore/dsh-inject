@@ -1,8 +1,8 @@
 /** Browser-safe panel state, the worktree request record, Remote error codes, and Host configuration of the forge panel. */
 
-import type {} from '@deepseek-ai/dsh-typert-protocol'
-import type { ChangeRequestSnapshot, ForgeCommit, ForgeReadiness, ForgeRepository } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionChangeRequest } from '@deepseek-ai/dsh-experimental-forge-session/types'
+import type {} from '@byatore/dsh-typert-protocol'
+import type { ChangeRequestSnapshot, ForgeCommit, ForgeReadiness, ForgeRepository } from '@byatore/dsh-experimental-forge/types'
+import type { SessionChangeRequest } from '@byatore/dsh-experimental-forge-session/types'
 
 /** Git facts for the checkout that contains the Session's current directory. */
 export interface ForgeCheckout {
@@ -423,7 +423,7 @@ export interface Config {
   reviewRefreshMs?: number
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@byatore/dsh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No registered provider serves the change request URL. */
     'forgePanel/unrecognized-url': Record<string, never>
@@ -489,14 +489,14 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@byatore/dsh-session/types' {
   interface PluginRecordMap {
     /** A request, withdrawal, or creation of the worktree a Session starts in. */
     'plugin:client-ui-forge/worktree': WorktreeRecord
   }
 }
 
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@byatore/dsh-session-projection/types' {
   interface SessionProjectionMap {
     /** The worktree the panel created for the Session while the Session works in it, else null. */
     forgeWorktree: ForgeSessionWorktree | null

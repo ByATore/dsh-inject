@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-session-query",
+  "name": "@byatore/dsh-session-query",
   "description": "Combined session query service contract with concrete reads, traces, and filters",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -30,39 +30,39 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-tool-todo": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-title": "workspace:*",
+    "@byatore/dsh-tool-todo": "workspace:*",
+    "@byatore/dsh-session-persistence": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-session-projection-cache": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-session-persistence": {
+    "@byatore/dsh-session-persistence": {
       "optional": true
     },
-    "@deepseek-ai/dsh-session-projection": {
+    "@byatore/dsh-session-projection": {
       "optional": true
     },
-    "@deepseek-ai/dsh-session-projection-cache": {
+    "@byatore/dsh-session-projection-cache": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-tool-todo": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-title": "workspace:*",
+    "@byatore/dsh-tool-todo": "workspace:*",
+    "@byatore/dsh-session-persistence": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-session-projection-cache": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-format-catalog": "workspace:*"
+    "@byatore/dsh-session-format-catalog": "workspace:*"
   }
 }

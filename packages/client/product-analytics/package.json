@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-product-analytics",
+  "name": "@byatore/dsh-client-product-analytics",
   "description": "Desktop product event collection and authenticated Host reporting",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -40,7 +40,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway"
+        "@byatore/dsh-api-gateway"
       ],
       "platform": "web"
     }
@@ -55,18 +55,18 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-host-product-telemetry-otel": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@byatore/dsh-api-gateway": "workspace:*",
+    "@byatore/dsh-compaction": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-host-product-telemetry-otel": "workspace:*",
+    "@byatore/dsh-deepseek-account": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-settings": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-otel": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*"
+    "@byatore/dsh-otel": "workspace:*",
+    "@byatore/dsh-app-boot": "workspace:*",
+    "@byatore/dsh-loader-smoke": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -83,7 +83,7 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   }

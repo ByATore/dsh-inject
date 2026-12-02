@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-tool-web",
+  "name": "@byatore/dsh-tool-web",
   "description": "Model-facing web tools (web_search, web_fetch) over the DeepSeek Harness web capability seam (ctx.web)",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -33,36 +33,36 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*"
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-web": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-output-retention": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@byatore/dsh-output-retention": "workspace:*",
+    "@byatore/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@joplin/turndown-plugin-gfm": "^1.0.67",
     "turndown": "^7.2.4"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-spill-local": "workspace:*",
-    "@deepseek-ai/dsh-spill-policy": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-call-timeout-policy": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-web-deepseek-api": "workspace:*",
-    "@deepseek-ai/dsh-web-fetch-http": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-spill-local": "workspace:*",
+    "@byatore/dsh-spill-policy": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tool-call-timeout-policy": "workspace:*",
+    "@byatore/dsh-tool-executor-native": "workspace:*",
+    "@byatore/dsh-tool-testkit": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-web": "workspace:*",
+    "@byatore/dsh-web-deepseek-api": "workspace:*",
+    "@byatore/dsh-web-fetch-http": "workspace:*",
     "@types/turndown": "^5.0.6",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*"
+    "@byatore/dsh-scope": "workspace:*",
+    "@byatore/dsh-token-meter": "workspace:*",
+    "@byatore/dsh-launch-environment": "workspace:*"
   }
 }

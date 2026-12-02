@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-inspector",
+  "name": "@byatore/dsh-experimental-inspector",
   "description": "Experimental cross-realm CDP hub for Host debugging and Client Runtime inspection",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -49,8 +49,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
+    "@byatore/dsh-app-boot": "workspace:*",
+    "@byatore/dsh-util-crypto": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "open": "^11.0.2",
     "serve-static": "^2.2.1",
@@ -62,26 +62,26 @@
   "devDependencies": {
     "chrome-devtools-frontend": "1.0.1638082",
     "@types/serve-static": "^2.2.0",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-shortcuts": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
+    "@byatore/dsh-client-ui-renderer": "workspace:*",
+    "@byatore/dsh-client-ui-layout": "workspace:*",
+    "@byatore/dsh-client-shortcuts": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-client-ui-primitives": "workspace:*",
+    "@byatore/dsh-client-locale": "workspace:*",
     "react": "^18.2.0",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-cmdline": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
     "@types/ws": "^8.18.1",
     "playwright": "^1.49.0",
     "tsx": "^4.23.13",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*"
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-client-modules": "workspace:*"
   }
 }

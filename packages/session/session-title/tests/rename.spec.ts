@@ -3,15 +3,15 @@
 // revision; explicit refresh stays the unpin).
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, vi } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { createUserMessage } from '@byatore/dsh-llm'
+import SessionStore, { Session, SessionId } from '@byatore/dsh-session'
+import AgentRegistry from '@byatore/dsh-agent'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
 import SessionTitleService, {
   SessionTitleProviderId,
   foldSessionTitle,
   type SessionTitleProviderRequest,
-} from '@deepseek-ai/dsh-session-title'
+} from '@byatore/dsh-session-title'
 
 const CONFIG = {
   fallbackMaxWords: 5,

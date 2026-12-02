@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-forge-github",
+  "name": "@byatore/dsh-experimental-forge-github",
   "description": "GitHub provider for the experimental forge registry, read through the GitHub CLI on the host",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -33,20 +33,20 @@
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@byatore/dsh-timeout": "workspace:*",
+    "@byatore/dsh-util-values": "workspace:*",
     "execa": "^10.0.1",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@byatore/dsh-experimental-forge": "workspace:*",
+    "@byatore/dsh-subprocess": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-experimental-forge": "workspace:*",
+    "@byatore/dsh-subprocess": "workspace:*"
   }
 }

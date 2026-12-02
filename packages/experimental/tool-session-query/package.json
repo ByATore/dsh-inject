@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-tool-session-query",
+  "name": "@byatore/dsh-tool-session-query",
   "description": "Workspace-authorized model-facing session history search, trace, and event read tools",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -33,35 +33,35 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-query": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-timeout": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-query-sqlite": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-tool-call-timeout-policy": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-agent-loop": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-persistence": "workspace:*",
+    "@byatore/dsh-session-persistence-jsonl": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-session-query": "workspace:*",
+    "@byatore/dsh-session-query-sqlite": "workspace:*",
+    "@byatore/dsh-session-title": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-timeout": "workspace:*",
+    "@byatore/dsh-tool-call-timeout-policy": "workspace:*",
+    "@byatore/dsh-tool-executor-native": "workspace:*",
+    "@byatore/dsh-tool-testkit": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*"
   }
 }

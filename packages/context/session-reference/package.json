@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-session-reference",
+  "name": "@byatore/dsh-session-reference",
   "description": "Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver)",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -50,32 +50,32 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-output-retention": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-spill": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-compaction": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-output-retention": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-session-projection-cache": "workspace:*",
+    "@byatore/dsh-session-query": "workspace:*",
+    "@byatore/dsh-session-title": "workspace:*",
+    "@byatore/dsh-spill": "workspace:*",
+    "@byatore/dsh-subagent": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-spill": {
+    "@byatore/dsh-spill": {
       "optional": true
     },
-    "@deepseek-ai/dsh-session-projection-cache": {
+    "@byatore/dsh-session-projection-cache": {
       "optional": true
     }
   },
@@ -83,26 +83,26 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-output-retention": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-session-query-sqlite": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-spill": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-spill-local": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-fs": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-compaction": "workspace:*",
+    "@byatore/dsh-fs-local": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-output-retention": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-session-projection-cache": "workspace:*",
+    "@byatore/dsh-session-query": "workspace:*",
+    "@byatore/dsh-session-query-sqlite": "workspace:*",
+    "@byatore/dsh-session-title": "workspace:*",
+    "@byatore/dsh-spill": "workspace:*",
+    "@byatore/dsh-subagent": "workspace:*",
+    "@byatore/dsh-spill-local": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tool-executor-native": "workspace:*",
+    "@byatore/dsh-tool-fs": "workspace:*",
+    "@byatore/dsh-tool-testkit": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-working-directory": "workspace:*"
   }
 }

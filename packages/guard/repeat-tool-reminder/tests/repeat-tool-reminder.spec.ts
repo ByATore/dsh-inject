@@ -1,18 +1,18 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@byatore/dsh-tool-testkit'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import * as RepeatToolGuard from '@deepseek-ai/dsh-repeat-tool-reminder'
-import type { Config } from '@deepseek-ai/dsh-repeat-tool-reminder'
+import { createUserMessage, ToolCallId  } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import { SessionId, type SessionEvent } from '@byatore/dsh-session'
+import { defineContentToolFixture } from '@byatore/dsh-tool-testkit'
+import type { Agent } from '@byatore/dsh-agent'
+import AgentLoop from '@byatore/dsh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@byatore/dsh-agent-loop-testkit'
+import * as RepeatToolGuard from '@byatore/dsh-repeat-tool-reminder'
+import type { Config } from '@byatore/dsh-repeat-tool-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

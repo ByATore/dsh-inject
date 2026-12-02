@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-computer-use",
+  "name": "@byatore/dsh-computer-use",
   "description": "Exclusive named computer-use provider registration",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -38,10 +38,10 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@byatore/dsh-brand": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@byatore/dsh-brand": "workspace:*"
   }
 }

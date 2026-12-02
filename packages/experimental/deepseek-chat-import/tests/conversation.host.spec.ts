@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { Session, SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
+import { AttachmentId } from '@byatore/dsh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@byatore/dsh-attachment'
+import { Session, SESSION_FORMAT_VERSION, SessionId } from '@byatore/dsh-session'
+import type { ContentBlock } from '@byatore/dsh-llm'
+import type { SessionEvent } from '@byatore/dsh-session'
 import {
   convertConversation, ExportConversationError, IMPORTED_MODEL_SOURCE, messageTime, selectBranch,
 } from '../src/conversation.ts'

@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-jobs",
+  "name": "@byatore/dsh-jobs",
   "description": "Background job registry (ctx.jobs) for the DeepSeek Harness — shared ids, owner isolation, polling, cancellation, and completion listeners for long-running tool work",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -39,24 +39,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-error": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-workspace": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-workspace": {
+    "@byatore/dsh-workspace": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-error": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-workspace": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

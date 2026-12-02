@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-forge-session",
+  "name": "@byatore/dsh-experimental-forge-session",
   "description": "Binds change requests to the Session that created, pushed, or tracked them",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -35,56 +35,56 @@
     "directory": "packages/experimental/forge-session"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
+    "@byatore/dsh-timeout": "workspace:*",
+    "@byatore/dsh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "shell-quote": "^1.12.0",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-shell-env": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@byatore/dsh-experimental-forge": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-shell": "workspace:*",
+    "@byatore/dsh-shell-env": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-github": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-shell-env": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-bash": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*",
-    "@deepseek-ai/dsh-shell": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-agent-loop": "workspace:*",
+    "@byatore/dsh-bash-local": "workspace:*",
+    "@byatore/dsh-experimental-forge": "workspace:*",
+    "@byatore/dsh-experimental-forge-github": "workspace:*",
+    "@byatore/dsh-fs-local": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-shell-env": "workspace:*",
+    "@byatore/dsh-subprocess-local": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tool-bash": "workspace:*",
+    "@byatore/dsh-tool-executor-native": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-working-directory": "workspace:*",
+    "@byatore/dsh-shell": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-shell": {
+    "@byatore/dsh-shell": {
       "optional": true
     },
-    "@deepseek-ai/dsh-shell-env": {
+    "@byatore/dsh-shell-env": {
       "optional": true
     },
-    "@deepseek-ai/dsh-tools": {
+    "@byatore/dsh-tools": {
       "optional": true
     },
-    "@deepseek-ai/dsh-sandbox-policy": {
+    "@byatore/dsh-sandbox-policy": {
       "optional": true
     }
   }

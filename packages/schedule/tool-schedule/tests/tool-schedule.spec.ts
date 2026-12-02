@@ -1,18 +1,18 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as PtcToolExecutor from '@deepseek-ai/dsh-tool-executor-ptc'
+import { executeToolFixture } from '@byatore/dsh-tool-testkit'
+import * as PtcToolExecutor from '@byatore/dsh-tool-executor-ptc'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import type { ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import type { Agent } from '@byatore/dsh-agent'
+import { ToolCallId } from '@byatore/dsh-llm'
+import { SessionId } from '@byatore/dsh-session'
+import { createScope } from '@byatore/dsh-scope'
+import { renderPrompt } from '@byatore/dsh-system-prompt'
+import type { ToolExecutionToken } from '@byatore/dsh-tools'
 import ScheduleService, {
   DEFAULT_LIST_LIMIT, MAX_LIST_LIMIT, MAX_TITLE_LENGTH, REQUIRED_TITLE_MESSAGE, ScheduleId, ScheduleInputError,
   createAfterScheduleRecord, formatScheduleLocalTime,
-} from '@deepseek-ai/dsh-schedule'
-import type { ScheduleCatalogEntry, ScheduleRecord } from '@deepseek-ai/dsh-schedule'
+} from '@byatore/dsh-schedule'
+import type { ScheduleCatalogEntry, ScheduleRecord } from '@byatore/dsh-schedule'
 import * as ToolSchedule from '../src/index.ts'
 import { agentFor, boundTask, harness, mountToolSchedule, PromptRuntime, seedTasks } from './harness.ts'
 

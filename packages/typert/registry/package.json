@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-typert-registry",
+  "name": "@byatore/dsh-typert-registry",
   "description": "Runtime registry for generated package reflection and Zod schemas",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -63,6 +63,6 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@byatore/dsh-typert-protocol": "workspace:*"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-entry-customization",
-  "version": "0.2.2-rc.5",
+  "name": "@byatore/dsh-client-ui-entry-customization",
+  "version": "0.2.2-inject.1",
   "description": "Customize plugin entries in the left sidebar, conversation views, and right sidebar, and quickly create new plugins.",
   "publishConfig": { "access": "public" },
   "repository": {
@@ -31,18 +31,18 @@
   "peerDependencies": { "@deepseek-ai/cordis": "workspace:~" },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-product-analytics": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-client-locale": "workspace:*",
+    "@byatore/dsh-client-product-analytics": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-ui-sidebar": "workspace:*",
+    "@byatore/dsh-client-ui-conversation": "workspace:*",
+    "@byatore/dsh-client-ui-sidebar-right": "workspace:*",
+    "@byatore/dsh-client-ui-plugin-manager": "workspace:*",
+    "@byatore/dsh-client-ui-workspace": "workspace:*",
+    "@byatore/dsh-client-ui-primitives": "workspace:*",
+    "@byatore/dsh-client-ui-renderer": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
     "clsx": "^2.1.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -52,9 +52,9 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@byatore/dsh-client-locale",
+        "@byatore/dsh-client-ui-plugin-manager",
+        "@byatore/dsh-client-ui-workspace"
       ]
     }
   },

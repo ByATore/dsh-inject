@@ -2,7 +2,7 @@
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { SubprocessHandle } from '@deepseek-ai/dsh-subprocess'
+import type { SubprocessHandle } from '@byatore/dsh-subprocess'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { buildNativeExecutable, type NativeExecutableBuild } from '../src/native-build.ts'
 

@@ -197,7 +197,7 @@ function renderToolsPackage(text) {
   let changed = false
   for (const oldName of ['dsh-redteam-mode/tools', 'dsh-purge/redteam/tools']) {
     if (next.includes(oldName)) {
-      next = next.split(oldName).join('@deepseek-ai/dsh-redteam/tools')
+      next = next.split(oldName).join('@byatore/dsh-redteam/tools')
       changed = true
     }
   }
@@ -246,7 +246,7 @@ function repairDelegation(text) {
         while (j < lines.length) {
           const cur = lines[j]
           if (cur.trim() !== "" && indentOf(cur) <= baseIndent) break
-          if (cur.includes("@deepseek-ai/dsh-tool-subagent-control/list-agents")) isRetiredExport = true
+          if (cur.includes("@byatore/dsh-tool-subagent-control/list-agents")) isRetiredExport = true
           j += 1
         }
         if (isRetiredExport) {
@@ -447,7 +447,7 @@ export function installPreset(options = {}) {
             : '预设里的技能目录写成了本机绝对路径')
             + '，已改为 dshHomePath(\'redteam/skills\')'
           : '')
-        + (tools.changed ? (rendered.changed ? '；' : '') + '工具包名已改为 @deepseek-ai/dsh-redteam/tools' : '')
+        + (tools.changed ? (rendered.changed ? '；' : '') + '工具包名已改为 @byatore/dsh-redteam/tools' : '')
         + (delegation.changed
           ? ((rendered.changed || tools.changed) ? '；' : '') + '已修复指挥派活约束 / 重新启用 subagent'
           : ''),

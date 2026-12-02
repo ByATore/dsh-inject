@@ -3,15 +3,15 @@
 
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
-import type { ContextBreakdownProjection } from '@deepseek-ai/dsh-token-meter/client'
-import { CompactionId } from '@deepseek-ai/dsh-compaction'
+import { createMessage, createSystemMessage, createUserMessage } from '@byatore/dsh-llm'
+import type { ContentBlock, ToolSchema } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import SessionStore, { SessionLogOffset, SessionSeq } from '@byatore/dsh-session'
+import type { Session, SessionEvent, SessionSeq as SessionSeqType } from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import TokenMeter from '@byatore/dsh-token-meter'
+import type { ContextBreakdownProjection } from '@byatore/dsh-token-meter/client'
+import { CompactionId } from '@byatore/dsh-compaction'
 import { contextBreakdownProjectionDefinition } from '../src/breakdown-projection.ts'
 import {
   estimateContent,
@@ -20,7 +20,7 @@ import {
   estimateToolsTokens,
 } from '../src/estimate.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

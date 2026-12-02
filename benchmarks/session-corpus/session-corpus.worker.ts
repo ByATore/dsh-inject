@@ -5,26 +5,26 @@ import { join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@deepseek-ai/dsh-agent-preset-registry'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import type SessionController from '@deepseek-ai/dsh-api-session-controller'
-import { currentSessionMessageProjections } from '@deepseek-ai/dsh-session-format-catalog/message-projections'
-import { Session, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@deepseek-ai/dsh-session-projection-cache'
-import type { CheckpointRecord } from '@deepseek-ai/dsh-session-projection-cache'
-import SqliteSessionQueryEngine from '@deepseek-ai/dsh-session-query-sqlite'
-import * as SessionStatsPlugin from '@deepseek-ai/dsh-session-stats'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import * as SessionTurnOutlinePlugin from '@deepseek-ai/dsh-session-turn-outline'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import type { KvTable } from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import TokenMeter from '@deepseek-ai/dsh-token-meter'
+import AgentLoop from '@byatore/dsh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@byatore/dsh-agent-loop-testkit'
+import { agentPresetProjectionDefinition } from '@byatore/dsh-agent-preset-registry'
+import RemoteAccessService from '@byatore/dsh-api-remote-access'
+import type SessionController from '@byatore/dsh-api-session-controller'
+import { currentSessionMessageProjections } from '@byatore/dsh-session-format-catalog/message-projections'
+import { Session, SessionLogOffset } from '@byatore/dsh-session'
+import type { SessionId } from '@byatore/dsh-session'
+import * as JsonlSessionPersistence from '@byatore/dsh-session-persistence-jsonl'
+import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@byatore/dsh-session-projection-cache'
+import type { CheckpointRecord } from '@byatore/dsh-session-projection-cache'
+import SqliteSessionQueryEngine from '@byatore/dsh-session-query-sqlite'
+import * as SessionStatsPlugin from '@byatore/dsh-session-stats'
+import SessionTitleService from '@byatore/dsh-session-title'
+import * as SessionTurnOutlinePlugin from '@byatore/dsh-session-turn-outline'
+import Storage from '@byatore/dsh-storage'
+import * as StorageDomain from '@byatore/dsh-storage-domain'
+import type { KvTable } from '@byatore/dsh-storage-domain'
+import * as StorageJson from '@byatore/dsh-storage-json'
+import TokenMeter from '@byatore/dsh-token-meter'
 import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
 import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
 import { ANCHOR_COUNT } from './corpus-shape.ts'
@@ -360,10 +360,10 @@ async function measureFork(root: string, ranks: readonly number[]): Promise<Fork
 }
 
 assertBuiltBenchmarkRuntime(import.meta.url, Object.fromEntries([
-  '@deepseek-ai/dsh-api-session-controller',
-  '@deepseek-ai/dsh-session-persistence-jsonl',
-  '@deepseek-ai/dsh-session-query-sqlite',
-  '@deepseek-ai/dsh-session-projection-cache',
+  '@byatore/dsh-api-session-controller',
+  '@byatore/dsh-session-persistence-jsonl',
+  '@byatore/dsh-session-query-sqlite',
+  '@byatore/dsh-session-projection-cache',
 ].map(name => [name, import.meta.resolve(name)])))
 
 const USAGE = 'usage: session-corpus.worker.js <root> <anchors anchors...|seed name count|list count|search|fork ranks...>'

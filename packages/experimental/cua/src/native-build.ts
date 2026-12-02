@@ -3,8 +3,8 @@ import { constants } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { access, mkdir, readFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
-import { withFileLock, writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
-import type { SubprocessOutcome, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import { withFileLock, writeFileAtomic } from '@byatore/dsh-atomic-write'
+import type { SubprocessOutcome, SubprocessRuntime } from '@byatore/dsh-subprocess'
 
 /** Compiler invocation and lock shared by preparations using the same scratch files. */
 interface NativeCompilerBuild {
@@ -37,7 +37,7 @@ export async function sourceNativePackage(packageRoot: string, directory: string
   if (join(root, directory) !== packageRoot) return false
   try {
     const manifest: unknown = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@deepseek-ai/dsh-root'
+    return typeof manifest === 'object' && manifest !== null && 'name' in manifest && manifest.name === '@byatore/dsh-root'
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false
     throw error

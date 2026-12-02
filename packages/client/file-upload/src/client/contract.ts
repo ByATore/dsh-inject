@@ -1,6 +1,6 @@
-import type { ImageMediaType } from '@deepseek-ai/dsh-attachment/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import type { ImageMediaType } from '@byatore/dsh-attachment/types'
+import type { SessionId } from '@byatore/dsh-session/types'
+import type { RemoteResult } from '@byatore/dsh-typert-protocol'
 import type { FileUploadValue, ImageUploadValue } from '../types.ts'
 
 /** Browser request body accepted by the background file-upload service. */

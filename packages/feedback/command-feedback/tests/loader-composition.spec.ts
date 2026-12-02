@@ -6,14 +6,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import * as CommandFeedback from '@deepseek-ai/dsh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@deepseek-ai/dsh-anonymous-user-id'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import AgentRegistry from '@byatore/dsh-agent'
+import type { Agent, AgentStatus } from '@byatore/dsh-agent'
+import CommandRuntime from '@byatore/dsh-commands'
+import SessionStore, { SessionId } from '@byatore/dsh-session'
+import * as CommandFeedback from '@byatore/dsh-command-feedback'
+import { getOrCreateAnonymousUserId } from '@byatore/dsh-anonymous-user-id'
+import { unsupportedModel, unsupportedInbox } from '@byatore/dsh-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -58,12 +58,12 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('DSH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-agent'",
-      "- name: '@deepseek-ai/dsh-session-projection'",
-      "- name: '@deepseek-ai/dsh-session'",
-      "- name: '@deepseek-ai/dsh-commands'",
-      "- name: '@deepseek-ai/dsh-command-feedback'",
+      "- name: '@byatore/dsh-session-projection'",
+      "- name: '@byatore/dsh-agent'",
+      "- name: '@byatore/dsh-session-projection'",
+      "- name: '@byatore/dsh-session'",
+      "- name: '@byatore/dsh-commands'",
+      "- name: '@byatore/dsh-command-feedback'",
       '',
     ].join('\n'))
 
@@ -72,12 +72,12 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-agent', AgentRegistry],
-      ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-      ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-commands', CommandRuntime],
-      ['@deepseek-ai/dsh-command-feedback', CommandFeedback],
+      ['@byatore/dsh-session-projection', SessionProjectionRegistry],
+      ['@byatore/dsh-agent', AgentRegistry],
+      ['@byatore/dsh-session-projection', SessionProjectionRegistry],
+      ['@byatore/dsh-session', SessionStore],
+      ['@byatore/dsh-commands', CommandRuntime],
+      ['@byatore/dsh-command-feedback', CommandFeedback],
     ])
     context.loader.internal = {
       version: 'v2',

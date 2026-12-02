@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-file-actions",
+  "name": "@byatore/dsh-client-ui-file-actions",
   "description": "Original-file saving and image clipboard actions for Web and Desktop",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -32,10 +32,10 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-api-workspace-files",
-        "@deepseek-ai/dsh-api-session-controller"
+        "@byatore/dsh-client-locale",
+        "@byatore/dsh-client-ui-context-menu",
+        "@byatore/dsh-api-workspace-files",
+        "@byatore/dsh-api-session-controller"
       ],
       "platform": "web"
     }
@@ -50,19 +50,19 @@
   },
   "devDependencies": {
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
+    "@byatore/dsh-client-ui-primitives": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-util-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-api-session-controller": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-util-file-drag": "workspace:*",
+    "@byatore/dsh-client-locale": "workspace:*",
+    "@byatore/dsh-client-ui-context-menu": "workspace:*",
+    "@byatore/dsh-api-workspace-files": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-util-workspace-path": "workspace:*",
     "mime": "^4.1.0",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*"
+    "@byatore/dsh-client-ui-renderer": "workspace:*"
   },
   "files": [
     "locale/*.json",

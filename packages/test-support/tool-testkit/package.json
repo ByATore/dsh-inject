@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-tool-testkit",
+  "name": "@byatore/dsh-tool-testkit",
   "description": "Tool definition and execution fixtures for tests and benchmarks",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -31,13 +31,13 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-system-prompt": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-skill-filesystem",
+  "name": "@byatore/dsh-skill-filesystem",
   "description": "Local filesystem skill provider for the DeepSeek Harness",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -32,9 +32,9 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
+    "@byatore/dsh-fs": "workspace:*",
+    "@byatore/dsh-home-paths": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
@@ -43,9 +43,9 @@
     "yaml": "^2.4.2"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
+    "@byatore/dsh-fs": "workspace:*",
+    "@byatore/dsh-home-paths": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

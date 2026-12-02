@@ -1,22 +1,22 @@
 /** Remote contribution and slot registrations of the forge panel. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import { IconBranchOutlineRegular, type QuoteSummary } from '@deepseek-ai/dsh-client-ui-primitives'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-experimental-client-ui-forge/remote'
-import type { ForgeReviewThread } from '@deepseek-ai/dsh-experimental-forge/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteHostFacts } from '@byatore/dsh-api-remotes/client'
+import type {} from '@byatore/dsh-api-session-controller/client'
+import type {} from '@byatore/dsh-client-locale/client'
+import type {} from '@byatore/dsh-client-ui-conversation/client'
+import type {} from '@byatore/dsh-client-ui-layout/client'
+import type {} from '@byatore/dsh-client-ui-plugin-manager/client'
+import { IconBranchOutlineRegular, type QuoteSummary } from '@byatore/dsh-client-ui-primitives'
+import type {} from '@byatore/dsh-client-ui-renderer/client'
+import type {} from '@byatore/dsh-client-ui-settings/client'
+import type {} from '@byatore/dsh-client-ui-sidebar-right/client'
+import type { HostObservable } from '@byatore/dsh-client-ui-slots'
+import type {} from '@byatore/dsh-client-ui-workspace/client'
+import type {} from '@byatore/dsh-experimental-client-ui-forge/remote'
+import type { ForgeReviewThread } from '@byatore/dsh-experimental-forge/types'
+import type { SessionId } from '@byatore/dsh-session/types'
+import type { RemoteResult, TypertRemoteContribution } from '@byatore/dsh-typert-protocol'
 import type { ForgeChangeRequestListState, ForgeChangeRequestStatesFrame, ForgePanelChangeRequest } from '../types.ts'
 import { ReviewQueue } from './review-queue.ts'
 import { ViewedFiles } from './viewed-files.ts'
@@ -47,13 +47,13 @@ import { WorktreeToggle, type WorktreeToggleInjected } from './WorktreeToggle.ts
 export const inject = ['remote', 'slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'sessions', 'configForms']
 
 /** The worktree row of the Forge bundle, whose Plugins page carries the archive cleanup switch. */
-export const WORKTREE_ROW_KEY = '@deepseek-ai/dsh-experimental-forge-bundle#worktree'
+export const WORKTREE_ROW_KEY = '@byatore/dsh-experimental-forge-bundle#worktree'
 
 /** The Loader entry id the worktree service's settings namespace follows. */
 export const WORKTREE_NS = 'worktree'
 
 /** Registry id of the forge tab type, also its slot key. */
-export const TAB_ID = '@deepseek-ai/dsh-experimental-client-ui-forge'
+export const TAB_ID = '@byatore/dsh-experimental-client-ui-forge'
 
 /** Kind of the forge tab. */
 export const TAB_KIND = 'forge-panel'

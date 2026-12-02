@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-settings-account",
+  "name": "@byatore/dsh-client-ui-settings-account",
   "description": "Manage DeepSeek login and open Platform billing pages",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -30,12 +30,12 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-chat",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-theme"
+        "@byatore/dsh-api-remotes",
+        "@byatore/dsh-client-locale",
+        "@byatore/dsh-client-ui-chat",
+        "@byatore/dsh-client-ui-layout",
+        "@byatore/dsh-client-ui-settings",
+        "@byatore/dsh-client-ui-theme"
       ],
       "platform": "web"
     }
@@ -50,28 +50,28 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-settings": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-theme": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-settings": "workspace:*",
+    "@byatore/dsh-api-remote-access": "workspace:*",
+    "@byatore/dsh-api-remotes": "workspace:*",
+    "@byatore/dsh-client-locale": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-client-ui-chat": "workspace:*",
+    "@byatore/dsh-client-ui-layout": "workspace:*",
+    "@byatore/dsh-client-ui-primitives": "workspace:*",
+    "@byatore/dsh-client-ui-renderer": "workspace:*",
+    "@byatore/dsh-client-ui-settings": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-client-ui-theme": "workspace:*",
+    "@byatore/dsh-deepseek-account": "workspace:*",
+    "@byatore/dsh-settings": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "@types/big.js": "^6.2.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-client-ui-settings-models": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-client-ui-settings-models": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
     "big.js": "^7.0.1",
-    "@deepseek-ai/dsh-client-product-analytics": "workspace:*"
+    "@byatore/dsh-client-product-analytics": "workspace:*"
   },
   "files": [
     "locale/*.json",

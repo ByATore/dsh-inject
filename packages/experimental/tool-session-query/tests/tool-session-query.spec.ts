@@ -1,13 +1,13 @@
-import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import { ToolExecutionPipeline } from '@byatore/dsh-tools/pipeline'
+import { executeToolFixture } from '@byatore/dsh-tool-testkit'
+import * as NativeToolExecutor from '@byatore/dsh-tool-executor-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, ToolCallId, HarnessError , createMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@deepseek-ai/dsh-timeout'
-import * as TimeoutPolicy from '@deepseek-ai/dsh-tool-call-timeout-policy'
+import AgentRegistry, { type Agent } from '@byatore/dsh-agent'
+import { createUserMessage, ToolCallId, HarnessError , createMessage } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@byatore/dsh-timeout'
+import * as TimeoutPolicy from '@byatore/dsh-tool-call-timeout-policy'
 import SessionStore, {
   SESSION_FORMAT_VERSION,
   SessionId,
@@ -16,8 +16,8 @@ import SessionStore, {
   type SessionEvent,
   type SessionHeader,
   type SessionId as SessionIdValue,
-} from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+} from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
 import SessionQueryEngine, {
   SessionQueryError,
   SessionSearchCursor,
@@ -30,13 +30,13 @@ import SessionQueryEngine, {
   type SessionSearchPage,
   type SessionSearchRequest,
   type SessionTitleObservationResult,
-} from '@deepseek-ai/dsh-session-query'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
-import type { Config as ToolSessionQueryConfig } from '@deepseek-ai/dsh-tool-session-query'
-import * as ToolSessionQuery from '@deepseek-ai/dsh-tool-session-query'
+} from '@byatore/dsh-session-query'
+import SystemPrompt from '@byatore/dsh-system-prompt'
+import ToolRuntime, { type ToolExecutionResult } from '@byatore/dsh-tools'
+import type { Config as ToolSessionQueryConfig } from '@byatore/dsh-tool-session-query'
+import * as ToolSessionQuery from '@byatore/dsh-tool-session-query'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

@@ -1,10 +1,10 @@
 /** Live Session projection state with reconnect baselines. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { Deque } from '@deepseek-ai/dsh-deque'
+import { Deque } from '@byatore/dsh-deque'
 import type {
   Session, SessionId,
-} from '@deepseek-ai/dsh-session'
+} from '@byatore/dsh-session'
 import type {
   SessionControlBaseline,
   SessionControlFrame,

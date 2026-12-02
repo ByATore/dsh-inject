@@ -7,20 +7,20 @@
  * removes it (HMR safety). The carrier and framework are exercised unmodified.
  */
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@byatore/dsh-tool-executor-native'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { TodoItem } from '@deepseek-ai/dsh-tool-todo'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import UserQuestionService from '@deepseek-ai/dsh-user-questions'
-import * as ToolTodo from '@deepseek-ai/dsh-tool-todo'
+import AgentRegistry from '@byatore/dsh-agent'
+import type { Agent } from '@byatore/dsh-agent'
+import { createUserMessage } from '@byatore/dsh-llm'
+import SessionStore from '@byatore/dsh-session'
+import type { Session } from '@byatore/dsh-session'
+import type { TodoItem } from '@byatore/dsh-tool-todo'
+import SystemPrompt from '@byatore/dsh-system-prompt'
+import ToolRuntime from '@byatore/dsh-tools'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import UserQuestionService from '@byatore/dsh-user-questions'
+import * as ToolTodo from '@byatore/dsh-tool-todo'
 
 interface Bench {
   ctx: Context

@@ -1,9 +1,9 @@
 /** Directional input belongs to the enclosing run_code, including while its worker calls other tools. */
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import type { CuaBackend } from '@deepseek-ai/dsh-cua'
-import { NativeError, type NativeClient } from '@deepseek-ai/dsh-cua/native-client'
-import { RUN_CODE_NAME, type ToolExecutionToken } from '@deepseek-ai/dsh-tools'
+import type { CuaBackend } from '@byatore/dsh-cua'
+import { NativeError, type NativeClient } from '@byatore/dsh-cua/native-client'
+import { RUN_CODE_NAME, type ToolExecutionToken } from '@byatore/dsh-tools'
 
 /**
  * Keep native key ownership alive until its program returns, throws, or is interrupted.

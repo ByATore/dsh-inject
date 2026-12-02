@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-fs-ssh",
+  "name": "@byatore/dsh-fs-ssh",
   "description": "Filesystem provider over the shared POSIX SSH helper",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -33,10 +33,10 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ssh": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@byatore/dsh-ssh": "workspace:*",
+    "@byatore/dsh-fs": "workspace:*",
+    "@byatore/dsh-sandbox": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
@@ -44,9 +44,9 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ssh": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@byatore/dsh-ssh": "workspace:*",
+    "@byatore/dsh-fs": "workspace:*",
+    "@byatore/dsh-sandbox": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*"
   }
 }

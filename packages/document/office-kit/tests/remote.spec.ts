@@ -3,11 +3,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { WorkspaceFiles } from '@deepseek-ai/dsh-api-workspace-files'
-import type { FileSystem, FsInfo, FsTarget } from '@deepseek-ai/dsh-fs'
+import { SessionId } from '@byatore/dsh-session/types'
+import type { WorkspaceFiles } from '@byatore/dsh-api-workspace-files'
+import type { FileSystem, FsInfo, FsTarget } from '@byatore/dsh-fs'
 import { OfficeKitError, OfficeKitKey, type OfficeKitResult } from '../src/index.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@byatore/dsh-typert-protocol'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import OfficeKit from '../src/index.ts'
 import { expectDefaultOutputsUntouched } from './default-outputs.ts'
@@ -17,9 +17,9 @@ const home = await vi.hoisted(async () => {
   const { tmpdir } = await import('node:os')
   return mkdtemp(`${tmpdir()}/dsh-office-kit-home-`)
 })
-vi.mock('@deepseek-ai/dsh-home-paths', async (original) => {
+vi.mock('@byatore/dsh-home-paths', async (original) => {
   const path = await import('node:path')
-  return { ...await original<typeof import('@deepseek-ai/dsh-home-paths')>(), dshHomePath: (...segments: string[]) => path.join(home, ...segments) }
+  return { ...await original<typeof import('@byatore/dsh-home-paths')>(), dshHomePath: (...segments: string[]) => path.join(home, ...segments) }
 })
 expectDefaultOutputsUntouched(home)
 

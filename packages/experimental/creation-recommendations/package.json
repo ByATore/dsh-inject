@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-creation-recommendations",
+  "name": "@byatore/dsh-creation-recommendations",
   "description": "Create persistent removable interface plugins from explicit conversation needs",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -31,33 +31,33 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*"
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*"
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-tools": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-projection": "workspace:*",
+    "@byatore/dsh-plugin-manager": "workspace:*",
+    "@byatore/dsh-api-remote-access": "workspace:*",
+    "@byatore/dsh-subagent": "workspace:*",
+    "@byatore/dsh-app-boot": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*",
+    "@byatore/dsh-tool-testkit": "workspace:*"
   },
   "dependencies": {
     "yaml": "^2.9.0",
     "resolve.exports": "^2.0.3",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-ui-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*"
+    "@byatore/dsh-client-ui-creation-recommendations": "workspace:*",
+    "@byatore/dsh-action-cards": "workspace:*",
+    "@byatore/dsh-client-ui-action-cards": "workspace:*"
   },
   "files": [
     "icon.svg",

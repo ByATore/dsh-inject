@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-connection",
+  "name": "@byatore/dsh-client-connection",
   "description": "Authenticated RPC transport and generation lifecycle",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -37,7 +37,7 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-credentials": "workspace:*",
+    "@byatore/dsh-credentials": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
@@ -53,16 +53,16 @@
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-scope": "workspace:*"
+    "@byatore/dsh-scope": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@byatore/dsh-attachment": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-scope": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*"
   }
 }

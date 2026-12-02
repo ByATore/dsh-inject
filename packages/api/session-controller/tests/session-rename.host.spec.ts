@@ -9,13 +9,13 @@
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentHandle, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import AgentRegistry from '@byatore/dsh-agent'
+import type { Agent, AgentHandle, CreateAgentOptions } from '@byatore/dsh-agent'
+import { createUserMessage } from '@byatore/dsh-llm'
+import SessionTitleService from '@byatore/dsh-session-title'
+import type { Session, SessionId } from '@byatore/dsh-session'
 import { createSessionTestRemote } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId

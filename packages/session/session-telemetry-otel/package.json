@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-session-telemetry-otel",
+  "name": "@byatore/dsh-session-telemetry-otel",
   "description": "Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -36,32 +36,32 @@
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-telemetry": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
+    "@byatore/dsh-command-feedback": "workspace:*",
+    "@byatore/dsh-message-feedback": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-telemetry": "workspace:*",
+    "@byatore/dsh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-otel": "workspace:*"
+    "@byatore/dsh-otel": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-logger-console": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-bash-local": "workspace:*",
-    "@deepseek-ai/dsh-command-feedback": "workspace:*",
-    "@deepseek-ai/dsh-message-feedback": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-loader-smoke": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-checkpoint-policy": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-telemetry": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-anonymous-user-id": "workspace:*",
+    "@byatore/dsh-app-boot": "workspace:*",
+    "@byatore/dsh-bash-local": "workspace:*",
+    "@byatore/dsh-command-feedback": "workspace:*",
+    "@byatore/dsh-message-feedback": "workspace:*",
+    "@byatore/dsh-llm": "workspace:*",
+    "@byatore/dsh-loader-smoke": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-checkpoint-policy": "workspace:*",
+    "@byatore/dsh-session-persistence-jsonl": "workspace:*",
+    "@byatore/dsh-session-telemetry": "workspace:*",
+    "@byatore/dsh-subprocess-local": "workspace:*",
+    "@byatore/dsh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-otel": "workspace:*"
+    "@byatore/dsh-http-proxy": "workspace:*",
+    "@byatore/dsh-otel": "workspace:*"
   }
 }

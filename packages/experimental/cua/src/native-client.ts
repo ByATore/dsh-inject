@@ -1,9 +1,9 @@
 /** Agent-scoped JSONL requests over a connection to the shared native helper. */
 import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
-import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import type { SubprocessRuntime } from '@byatore/dsh-subprocess'
+import type { ToolExecution } from '@byatore/dsh-tools'
+import type { JsonValue } from '@byatore/dsh-util-values'
 import { z } from 'zod'
 import type { Readable, Writable } from 'node:stream'
 

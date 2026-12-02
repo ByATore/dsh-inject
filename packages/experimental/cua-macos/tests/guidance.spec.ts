@@ -1,7 +1,7 @@
 /** Model-facing guidance enumerates the full available object API without unavailable operations. */
 import { expect, it } from 'vitest'
-import type { CuaApi, CuaApp, CuaSurface, CuaWindow } from '@deepseek-ai/dsh-cua/api'
-import { COMMON_GUIDANCE } from '@deepseek-ai/dsh-cua/guidance'
+import type { CuaApi, CuaApp, CuaSurface, CuaWindow } from '@byatore/dsh-cua/api'
+import { COMMON_GUIDANCE } from '@byatore/dsh-cua/guidance'
 import { GUIDANCE, PLATFORM_GUIDANCE } from '../src/guidance.ts'
 
 const apiNames: Array<keyof CuaApi> = ['getCapabilities', 'listApps', 'findApps', 'getState', 'getApp']

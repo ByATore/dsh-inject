@@ -6,8 +6,8 @@ import {
   type GenerateOptions,
   type LlmResolvedModelInfo,
   type StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-tools'
+} from '@byatore/dsh-llm'
+import type {} from '@byatore/dsh-tools'
 
 const HIGH = ReasoningEffortId('high')
 const OFF = ReasoningEffortId('off')

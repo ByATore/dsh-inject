@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-api-gateway",
+  "name": "@byatore/dsh-api-gateway",
   "description": "Typert Remote Host dispatcher and Client API endpoint",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -39,8 +39,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-typert-registry",
-        "@deepseek-ai/dsh-client-connection"
+        "@byatore/dsh-typert-registry",
+        "@byatore/dsh-client-connection"
       ],
       "platform": "web",
       "immediately": true
@@ -63,24 +63,24 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
+    "@byatore/dsh-deque": "workspace:*",
+    "@byatore/dsh-timeout": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "ws": "^8.21.3",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@byatore/dsh-typert-protocol": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
+    "@byatore/dsh-api-remote-access": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-cmdline": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-remote-mock": "workspace:*",
+    "@byatore/dsh-typert-registry": "workspace:*",
+    "@byatore/dsh-util-crypto": "workspace:*",
     "@types/ws": "^8.18.1",
     "@deepseek-ai/cordis": "workspace:~",
     "zod": "4.6.6"

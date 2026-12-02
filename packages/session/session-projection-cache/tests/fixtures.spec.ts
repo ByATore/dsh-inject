@@ -20,29 +20,29 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import { z } from 'zod'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import Storage from '@deepseek-ai/dsh-storage'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionId } from '@byatore/dsh-session'
+import type { SessionHeader } from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import type { ProjectionDefinition } from '@byatore/dsh-session-projection'
+import Storage from '@byatore/dsh-storage'
 import {
   apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName,
-} from '@deepseek-ai/dsh-storage-json'
+} from '@byatore/dsh-storage-json'
 import {
   apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName,
-} from '@deepseek-ai/dsh-storage-domain'
+} from '@byatore/dsh-storage-domain'
 import SessionProjectionCache from '../src/index.ts'
 import { checkpointRow, projectionCacheDomainSpec } from '../src/spec.ts'
 
 // Declarations must match the shipped title unit's exactly (the repo-wide
 // compile face sees both).
-declare module '@deepseek-ai/dsh-session-projection/types' {
+declare module '@byatore/dsh-session-projection/types' {
   interface SessionProjectionMap {
     title: string | null
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@byatore/dsh-session/types' {
   interface SessionEventMap {
     'fixtures-test/set-title': { title: string }
   }

@@ -2,11 +2,11 @@
 
 import type { Readable } from 'node:stream'
 import type { Context } from '@deepseek-ai/cordis'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+import type { SandboxExecutionPolicy } from '@byatore/dsh-sandbox'
 import type {
   SubprocessCollect, SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputReader,
-} from '@deepseek-ai/dsh-subprocess'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+} from '@byatore/dsh-subprocess'
+import { deadline } from '@byatore/dsh-timeout'
 
 /** Resolved process resource limits owned by the worktree service. */
 export interface ProcessConfig {

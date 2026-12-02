@@ -1,20 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import GoalService, { GoalId } from '@deepseek-ai/dsh-goal'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { SubagentRuntime } from '@deepseek-ai/dsh-subagent'
+import type { Agent, PreStepDecision } from '@byatore/dsh-agent'
+import { agentEvents } from '@byatore/dsh-agent'
+import AgentLoop from '@byatore/dsh-agent-loop'
+import { mountAgentLoopTestDependencies } from '@byatore/dsh-agent-loop-testkit'
+import GoalService, { GoalId } from '@byatore/dsh-goal'
+import type { GoalView } from '@byatore/dsh-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@byatore/dsh-llm'
+import type { GenerateOptions, StreamChunk } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
+import { SessionId } from '@byatore/dsh-session'
+import type { UserMessage } from '@byatore/dsh-session'
+import type { SubagentRuntime } from '@byatore/dsh-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

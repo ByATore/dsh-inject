@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-cordis-client-runner",
+  "name": "@byatore/dsh-cordis-client-runner",
   "description": "Browser half of dynamic dual-half plugin packages: event subscription, closure evaluation, guard facade, and loader entries",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -29,10 +29,10 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-modules",
-        "@deepseek-ai/dsh-client-ui-theme"
+        "@byatore/dsh-client-ui-renderer",
+        "@byatore/dsh-api-remotes",
+        "@byatore/dsh-client-modules",
+        "@byatore/dsh-client-ui-theme"
       ],
       "platform": "web"
     }
@@ -48,13 +48,13 @@
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-theme": "workspace:*",
+    "@byatore/dsh-api-remotes": "workspace:*",
+    "@byatore/dsh-client-modules": "workspace:*",
+    "@byatore/dsh-client-ui-renderer": "workspace:*",
+    "@byatore/dsh-client-ui-theme": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-util-values": "workspace:*"
+    "@byatore/dsh-util-values": "workspace:*"
   },
   "files": [
     "locale/*.json",

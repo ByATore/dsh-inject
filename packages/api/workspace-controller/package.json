@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-api-workspace-controller",
+  "name": "@byatore/dsh-api-workspace-controller",
   "description": "Workspace Remote commands and reconnect-safe state transport",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -45,11 +45,11 @@
   "dsh": {
     "client": {
       "external": [
-        "@deepseek-ai/dsh-api-gateway/client"
+        "@byatore/dsh-api-gateway/client"
       ],
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-client-connection"
+        "@byatore/dsh-api-gateway",
+        "@byatore/dsh-client-connection"
       ],
       "platform": "web"
     }
@@ -75,33 +75,33 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-native-command": "workspace:*",
+    "@byatore/dsh-deque": "workspace:*",
+    "@byatore/dsh-native-command": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-directory-picker": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@byatore/dsh-api-gateway": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-host-directory-picker": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-storage-domain": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-workspace": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-host-directory-picker": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-storage-domain": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*"
+    "@byatore/dsh-api-gateway": "workspace:*",
+    "@byatore/dsh-api-remote-access": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-test-runtime": "workspace:*",
+    "@byatore/dsh-host-directory-picker": "workspace:*",
+    "@byatore/dsh-remote-mock": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-storage-domain": "workspace:*",
+    "@byatore/dsh-typert-protocol": "workspace:*",
+    "@byatore/dsh-workspace": "workspace:*"
   }
 }

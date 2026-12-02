@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-hmr",
+  "name": "@byatore/dsh-client-hmr",
   "description": "Web client graph synchronization and rebuilt-bundle reload transport",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -29,7 +29,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-modules"
+        "@byatore/dsh-client-modules"
       ],
       "platform": "web",
       "immediately": true
@@ -44,8 +44,8 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-client-modules": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "eventsource-parser": "^3.1.0"
   },

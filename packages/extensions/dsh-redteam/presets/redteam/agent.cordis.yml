@@ -9,8 +9,8 @@
 # stack, persistence, and the model route.
 #
 # 红队特有的 host 平面能力由 bundle patch 提供：
-#   · @deepseek-ai/dsh-redteam（store）—— SQLite 资产库，发布进程级服务 ctx.redteam
-#   · @deepseek-ai/dsh-redteam（ui）   —— 常驻 HTTP 桥（POST /redteam/api）
+#   · @byatore/dsh-redteam（store）—— SQLite 资产库，发布进程级服务 ctx.redteam
+#   · @byatore/dsh-redteam（ui）   —— 常驻 HTTP 桥（POST /redteam/api）
 # 本文件只贡献 agent 平面的东西：人设、工具行。
 #
 # A service row here MUST sit inside a group carrying an `isolate` realm.
@@ -27,7 +27,7 @@
 # The preset's own persona, shadowing the deployment default for this agent.
 # `{{model}}` and `{{cwd}}` resolve from the agent's own route and workspace.
 - id: persona
-  name: '@deepseek-ai/dsh-persona'
+  name: '@byatore/dsh-persona'
   config:
     # 新版 dsh-persona 用 prefix/suffix 取代了旧的 text 字段（text 会因缺 prefix 挂载失败）
     prefix: |
@@ -125,10 +125,10 @@
     instructionHint: true
 
 - id: redteam-tools
-  name: '@deepseek-ai/dsh-redteam/tools'
+  name: '@byatore/dsh-redteam/tools'
 
 - id: agent-instructions
-  name: '@deepseek-ai/dsh-agent-instructions'
+  name: '@byatore/dsh-agent-instructions'
   config:
     maxBytes: 65536
 
@@ -142,11 +142,11 @@
 # registry from here; their executors (`bash-sandbox`/`pwsh-sandbox`) are
 # host-plane too.
 - id: tool-bash
-  name: '@deepseek-ai/dsh-tool-bash'
+  name: '@byatore/dsh-tool-bash'
   disabled: !!js process.platform === 'win32'
 
 - id: tool-pwsh
-  name: '@deepseek-ai/dsh-tool-pwsh'
+  name: '@byatore/dsh-tool-pwsh'
   disabled: !!js process.platform !== 'win32'
 
 # ── filesystem ──────────────────────────────────────────────────────────────
@@ -154,10 +154,10 @@
 # Both register into the host `tools` registry and provide nothing, so
 # they need no realm. The `fs` service and its policy stay in the host.
 - id: tool-fs
-  name: '@deepseek-ai/dsh-tool-fs'
+  name: '@byatore/dsh-tool-fs'
 
 - id: tool-fs-search
-  name: '@deepseek-ai/dsh-tool-fs-search'
+  name: '@byatore/dsh-tool-fs-search'
   config:
     sampleOverCapGlobResults: false
 
@@ -171,7 +171,7 @@
 # owning agent anyway, so one host instance serves every session. What a preset
 # chooses is whether its agent can collect and stop background work at all.
 - id: tool-jobs
-  name: '@deepseek-ai/dsh-tool-jobs'
+  name: '@byatore/dsh-tool-jobs'
 
 # ── skills ──────────────────────────────────────────────────────────────────
 
@@ -186,7 +186,7 @@
 # `skill` 工具与 /skill 命令直接可用。红队不再维护私有技能目录——历史技能已
 # 迁入 $DSH_HOME/skills，技能库页面只做浏览。
 - id: skill-filesystem
-  name: '@deepseek-ai/dsh-skill-filesystem'
+  name: '@byatore/dsh-skill-filesystem'
   # 随包技能在 $DSH_HOME/redteam/skills，由插件启动时从包内同步。
   # 技能根顺序即优先级（同名取先出现的那份）：$DSH_HOME/skills 必须排在前面，
   # 否则用户在自己那份里配好的 VPS 地址 / 密钥会被随包模板（里面是 `<你的VPS_IP>` 这类占位符）盖住。
@@ -200,7 +200,7 @@
       - !!js dshHomePath('redteam/skills')
 
 - id: tool-skill
-  name: '@deepseek-ai/dsh-tool-skill'
+  name: '@byatore/dsh-tool-skill'
 
 # ── goals ───────────────────────────────────────────────────────────────────
 
@@ -208,10 +208,10 @@
 # can resolve them. The human command and model-facing tool register into this
 # preset's scoped layers.
 - id: command-goal
-  name: '@deepseek-ai/dsh-command-goal'
+  name: '@byatore/dsh-command-goal'
 
 - id: tool-goal
-  name: '@deepseek-ai/dsh-tool-goal'
+  name: '@byatore/dsh-tool-goal'
 
 # ── plan mode ───────────────────────────────────────────────────────────────
 
@@ -224,7 +224,7 @@
     planMode: true
   config:
     - id: plan-mode
-      name: '@deepseek-ai/dsh-plan-mode'
+      name: '@byatore/dsh-plan-mode'
       config:
         section: |
               You are in plan mode. Stay in plan mode until exit_plan_mode succeeds or the user switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
@@ -258,13 +258,13 @@
     toolResultPruner: true
   config:
     - id: compaction-basic
-      name: '@deepseek-ai/dsh-compaction-basic'
+      name: '@byatore/dsh-compaction-basic'
 
     - id: command-compact
-      name: '@deepseek-ai/dsh-command-compact'
+      name: '@byatore/dsh-command-compact'
 
     - id: tool-result-pruner
-      name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+      name: '@byatore/dsh-compaction-tool-result-pruner'
       config:
         thresholdChars: 8192
         headChars: 4096
@@ -290,11 +290,11 @@
     # dsh 0.2.1+ 已把 list_agents / wait_agent 合并进主入口，不再有 /list-agents 子路径导出。
     # 红队显式 disabled: false，确保指挥始终能用原生 subagent 路径派活。
     - id: tool-subagent-control
-      name: '@deepseek-ai/dsh-tool-subagent-control'
+      name: '@byatore/dsh-tool-subagent-control'
       disabled: false
 
     - id: tool-subagent
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@byatore/dsh-tool-subagent'
       disabled: false
       config:
         provider: spawn
@@ -308,7 +308,7 @@
     # Fork omits model selection so provider/model stay equal to the parent and
     # the inherited history remains eligible for KV Cache reuse.
     - id: tool-subagent-fork
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@byatore/dsh-tool-subagent'
       disabled: false
       config:
         provider: fork
@@ -319,7 +319,7 @@
     # preset and remove `disabled` from the matching tool row. Host availability
     # alone grants no tool.
     - id: tool-subagent-codex
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@byatore/dsh-tool-subagent'
       disabled: true
       config:
         provider: codex
@@ -327,7 +327,7 @@
         maxDepth: provider-managed
 
     - id: tool-subagent-claude-code
-      name: '@deepseek-ai/dsh-tool-subagent'
+      name: '@byatore/dsh-tool-subagent'
       disabled: true
       config:
         provider: claude-code
@@ -335,15 +335,15 @@
         maxDepth: provider-managed
 
     - id: workflow-ptc
-      name: '@deepseek-ai/dsh-workflow-ptc'
+      name: '@byatore/dsh-workflow-ptc'
       config:
         provider: spawn
 
     - id: tool-workflow
-      name: '@deepseek-ai/dsh-tool-workflow'
+      name: '@byatore/dsh-tool-workflow'
 
     - id: tool-ralph
-      name: '@deepseek-ai/dsh-tool-ralph'
+      name: '@byatore/dsh-tool-ralph'
       config:
         subagentProvider: spawn
         maxRounds: 64
@@ -351,17 +351,17 @@
 # ── remaining model-facing rows ─────────────────────────────────────────────
 
 - id: tool-ask-user
-  name: '@deepseek-ai/dsh-tool-ask-user'
+  name: '@byatore/dsh-tool-ask-user'
 
 - id: tool-todo
-  name: '@deepseek-ai/dsh-tool-todo'
+  name: '@byatore/dsh-tool-todo'
   config:
     allowParallelInProgress: true
 
 # The `web` service and its search provider stay in the host composition; only
 # the model-facing tool is per-session.
 - id: tool-web
-  name: '@deepseek-ai/dsh-tool-web'
+  name: '@byatore/dsh-tool-web'
   config:
     fetch: true
     searchTimeoutMs: 60000

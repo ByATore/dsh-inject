@@ -1,13 +1,13 @@
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'agent-message': { readonly kind: 'agent-message' }
   }
 }
 
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { SessionEventLike } from '@deepseek-ai/dsh-api-session-controller/client'
-import { TeamId, TeamMessageId } from '@deepseek-ai/dsh-agent-team/types'
-import { AttachmentId } from '@deepseek-ai/dsh-attachment'
+import type { SessionEventLike } from '@byatore/dsh-api-session-controller/client'
+import { TeamId, TeamMessageId } from '@byatore/dsh-agent-team/types'
+import { AttachmentId } from '@byatore/dsh-attachment'
 import {
   LlmAttemptId,
   MessageId,
@@ -20,11 +20,11 @@ import {
   type TokenUsage,
   type ToolResultMessage,
   type UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import { RetryId } from '@deepseek-ai/dsh-llm-retry'
-import type {} from '@deepseek-ai/dsh-llm-retry/types'
-import { SessionId, SessionSeq, type SessionEventMap, type SessionEventType } from '@deepseek-ai/dsh-session/types'
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/types'
+} from '@byatore/dsh-llm'
+import { RetryId } from '@byatore/dsh-llm-retry'
+import type {} from '@byatore/dsh-llm-retry/types'
+import { SessionId, SessionSeq, type SessionEventMap, type SessionEventType } from '@byatore/dsh-session/types'
+import type {} from '@byatore/dsh-tool-executor-ptc/types'
 import {
   CALL_LIMIT, fallbackState, foldEvent, isCodeMode, newState, promptOf, stepMetrics, toolSpanUnion, triggerSenderOf,
 } from '../src/client/stats-fold.ts'

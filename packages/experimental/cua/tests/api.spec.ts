@@ -1,8 +1,8 @@
 /** App and window behavior over a fixture operation dispatcher, without desktop access. */
 import { Buffer } from 'node:buffer'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
+import { brandString } from '@byatore/dsh-brand'
+import type { JsonValue } from '@byatore/dsh-util-values'
 import { createCuaApi } from '../src/api.ts'
 import type { CuaApp, CuaCapabilities, CuaCoordinateOptions, CuaElementId, CuaOperation, CuaScreenshot, CuaWindow } from '../src/types.ts'
 

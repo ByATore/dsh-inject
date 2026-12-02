@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-layout",
+  "name": "@byatore/dsh-client-ui-layout",
   "description": "Shell plugin: three-column AppFrame with drag handles, ctx.layout viewing-state service (navigation + panels)",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -29,11 +29,11 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-client-ui-theme",
-        "@deepseek-ai/dsh-client-shortcuts"
+        "@byatore/dsh-client-locale",
+        "@byatore/dsh-client-ui-renderer",
+        "@byatore/dsh-client-ui-session",
+        "@byatore/dsh-client-ui-theme",
+        "@byatore/dsh-client-shortcuts"
       ],
       "platform": "web"
     }
@@ -47,16 +47,16 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-theme": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*",
+    "@byatore/dsh-client-locale": "workspace:*",
+    "@byatore/dsh-client-store": "workspace:*",
+    "@byatore/dsh-client-ui-renderer": "workspace:*",
+    "@byatore/dsh-client-ui-session": "workspace:*",
+    "@byatore/dsh-client-ui-slots": "workspace:*",
+    "@byatore/dsh-client-ui-theme": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-client-shortcuts": "workspace:*"
+    "@byatore/dsh-client-shortcuts": "workspace:*"
   },
   "files": [
     "locale/*.json",

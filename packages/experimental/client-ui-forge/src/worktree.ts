@@ -2,14 +2,14 @@
 
 import { isAbsolute, relative, sep } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { CREATED_RECORD, createdWorktreeSchema, generatedWorktreeName } from '@deepseek-ai/dsh-experimental-worktree'
-import type { CreatedWorktree, CreateWorktreePhase } from '@deepseek-ai/dsh-experimental-worktree'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type { Agent, PreStepDecision } from '@byatore/dsh-agent'
+import { CREATED_RECORD, createdWorktreeSchema, generatedWorktreeName } from '@byatore/dsh-experimental-worktree'
+import type { CreatedWorktree, CreateWorktreePhase } from '@byatore/dsh-experimental-worktree'
+import { appendPluginRecord, pluginRecordOf } from '@byatore/dsh-session'
+import type { Session, SessionEvent } from '@byatore/dsh-session'
+import type { ProjectionDefinition, ProjectionHandle } from '@byatore/dsh-session-projection'
+import { assertNever } from '@byatore/dsh-util-values'
+import type {} from '@byatore/dsh-working-directory'
 import { z } from 'zod'
 import type {
   ForgeMissingWorktree, ForgeSessionWorktree, ForgeWorktreeCreation, ForgeWorktreeFailure, ForgeWorktreeRestoration, ForgeWorktreeState,

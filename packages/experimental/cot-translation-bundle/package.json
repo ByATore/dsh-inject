@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+  "name": "@byatore/dsh-experimental-cot-translation-bundle",
   "description": "Experimental machine translation of expanded reasoning",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -37,8 +37,8 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-translator": "workspace:*",
-    "@deepseek-ai/dsh-experimental-client-ui-cot-translation": "workspace:*"
+    "@byatore/dsh-experimental-translator": "workspace:*",
+    "@byatore/dsh-experimental-client-ui-cot-translation": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

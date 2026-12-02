@@ -4,13 +4,13 @@
  * archive-admission families, so it holds for every Session the Workspace archives.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-projection-cache'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { Session, SessionHeader, SessionId } from '@byatore/dsh-session'
+import type {} from '@byatore/dsh-sandbox-policy'
+import type { ProjectionHandle } from '@byatore/dsh-session-projection'
+import type {} from '@byatore/dsh-session-projection-cache'
+import type {} from '@byatore/dsh-session-query'
+import type {} from '@byatore/dsh-working-directory'
+import type {} from '@byatore/dsh-workspace'
 import type { WorktreeProjectionState } from './projection.ts'
 import type { CreatedWorktree, WorktreeCleanup, WorktreeCreation } from './types.ts'
 

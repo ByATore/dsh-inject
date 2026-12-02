@@ -5,21 +5,21 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, FiberState } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { DeepSeekAccount } from '@deepseek-ai/dsh-deepseek-account'
-import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import WebRuntime from '@deepseek-ai/dsh-web'
-import * as webApiPlugin from '@deepseek-ai/dsh-web-deepseek-api'
+import AgentRegistry from '@byatore/dsh-agent'
+import type { Agent } from '@byatore/dsh-agent'
+import type { DeepSeekAccount } from '@byatore/dsh-deepseek-account'
+import { DSH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@byatore/dsh-launch-environment'
+import SessionStore, { SessionId } from '@byatore/dsh-session'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
+import WebRuntime from '@byatore/dsh-web'
+import * as webApiPlugin from '@byatore/dsh-web-deepseek-api'
 import { provideRoutes, type RouteRow } from './routes.ts'
 
 /** A value the API-key route resolver throws instead of resolving; undefined lets it resolve normally. */
 const resolverThrow = vi.hoisted(() => ({ value: undefined as string | undefined }))
 
-vi.mock('@deepseek-ai/dsh-llm-deepseek-api-key', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@deepseek-ai/dsh-llm-deepseek-api-key')>()
+vi.mock('@byatore/dsh-llm-deepseek-api-key', async (importOriginal) => {
+  const original = await importOriginal<typeof import('@byatore/dsh-llm-deepseek-api-key')>()
   return {
     ...original,
     resolveAdapterOptions: (...args: Parameters<typeof original.resolveAdapterOptions>) => {

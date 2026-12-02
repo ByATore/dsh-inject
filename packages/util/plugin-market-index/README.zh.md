@@ -38,7 +38,7 @@ kind: "package-library"
 ## API
 
 ```ts
-import { MarketIndexError, marketInstallTarget, parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index'
+import { MarketIndexError, marketInstallTarget, parseMarketIndex } from '@byatore/dsh-plugin-market-index'
 ```
 
 | 导出 | 作用 |

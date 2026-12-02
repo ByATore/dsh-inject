@@ -14,12 +14,12 @@
  * cadence only marks how many turns passed since the last anchor and emits a
  * short reinforcement marker, never a fake user message.
  *
- * @module @deepseek-ai/dsh-web-app/purge-runtime
+ * @module @byatore/dsh-web-app/purge-runtime
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-agent'
+import type {} from '@byatore/dsh-system-prompt'
+import type {} from '@byatore/dsh-agent'
 
 /** Section order of the deployment tail; after tool guidance, before deliverables. */
 const TAIL_ORDER = 5_200

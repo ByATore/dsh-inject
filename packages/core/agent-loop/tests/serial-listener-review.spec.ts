@@ -4,17 +4,17 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import LocalFileReference from '@deepseek-ai/dsh-file-reference-local'
-import Selection from '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import AgentLoop from '@byatore/dsh-agent-loop'
+import * as JsonlSessionPersistence from '@byatore/dsh-session-persistence-jsonl'
+import { mountAgentLoopTestDependencies } from '@byatore/dsh-agent-loop-testkit'
+import { SessionId } from '@byatore/dsh-session'
+import LocalFileReference from '@byatore/dsh-file-reference-local'
+import Selection from '@byatore/dsh-tool-subagent/model-selection-settings'
+import type { Agent } from '@byatore/dsh-agent'
+import { createUserMessage } from '@byatore/dsh-llm'
+import type { ContextFormed } from '@byatore/dsh-llm'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@byatore/dsh-llm' {
   interface MessageSourceMap {
     'due-work': { kind: 'due-work'; plugin: string } & ContextFormed
   }

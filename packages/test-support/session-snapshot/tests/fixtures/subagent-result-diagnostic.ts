@@ -5,8 +5,8 @@ import {
   NO_START_CAPABILITIES,
   type SubagentStartRequest,
   type SubagentProvider,
-} from '@deepseek-ai/dsh-subagent'
-import { SessionId } from '@deepseek-ai/dsh-session'
+} from '@byatore/dsh-subagent'
+import { SessionId } from '@byatore/dsh-session'
 
 export const name = 'subagent-result-diagnostic'
 export const inject = ['subagents']

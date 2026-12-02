@@ -8,9 +8,9 @@ import { connectDesktopWelcome } from '../../desktop/src/welcome-backend.ts'
 import { authenticateWebHost } from '../../desktop/src/web-document.ts'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterEach, beforeEach, describe, expect, it, onTestFailed } from 'vitest'
-import { credentialKey, credentialRef } from '@deepseek-ai/dsh-credentials'
-import type {} from '@deepseek-ai/dsh-settings'
-import { isDraggableAt } from '@deepseek-ai/dsh-client-web/src/window-drag/regions.ts'
+import { credentialKey, credentialRef } from '@byatore/dsh-credentials'
+import type {} from '@byatore/dsh-settings'
+import { isDraggableAt } from '@byatore/dsh-client-web/src/window-drag/regions.ts'
 import {
   acknowledgeReloadConnectionLoss, captureStableAria, compareOrRefreshGolden,
   launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,

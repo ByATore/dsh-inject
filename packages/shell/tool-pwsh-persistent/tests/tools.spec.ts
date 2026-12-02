@@ -1,14 +1,14 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { executeToolFixture } from '@byatore/dsh-tool-testkit'
+import * as NativeToolExecutor from '@byatore/dsh-tool-executor-native'
+import SessionProjectionRegistry from '@byatore/dsh-session-projection'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@byatore/dsh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import TerminalSessionService from '@deepseek-ai/dsh-terminal'
+import { ToolCallId } from '@byatore/dsh-llm'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@byatore/dsh-session'
+import AgentRegistry from '@byatore/dsh-agent'
+import type { Agent } from '@byatore/dsh-agent'
+import TerminalSessionService from '@byatore/dsh-terminal'
 import type {
   TerminalBackend,
   TerminalBackendSession,
@@ -18,10 +18,10 @@ import type {
   TerminalSessionStatus,
   TerminalSignal,
   TerminalWaitReason,
-} from '@deepseek-ai/dsh-terminal'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRegistry from '@deepseek-ai/dsh-tools'
-import * as ToolPwshPersistent from '@deepseek-ai/dsh-tool-pwsh-persistent'
+} from '@byatore/dsh-terminal'
+import SystemPrompt from '@byatore/dsh-system-prompt'
+import ToolRegistry from '@byatore/dsh-tools'
+import * as ToolPwshPersistent from '@byatore/dsh-tool-pwsh-persistent'
 
 const contexts: Context[] = []
 let callNumber = 0

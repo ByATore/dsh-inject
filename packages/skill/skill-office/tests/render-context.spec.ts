@@ -1,6 +1,6 @@
 /** Render detection uses recorded tool names, not JSON spelling or quoted skill instructions. */
-import { createUserMessage, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { createUserMessage, ToolCallId } from '@byatore/dsh-llm'
+import { Session, SessionId } from '@byatore/dsh-session'
 import { expect, it } from 'vitest'
 import { expectNoRenderContext, officeCalls } from './fixtures/real-office.ts'
 

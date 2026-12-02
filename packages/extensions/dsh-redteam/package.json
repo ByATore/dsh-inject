@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-redteam",
+  "name": "@byatore/dsh-redteam",
   "description": "Built-in red-team workspace: preset bootstrap, SQLite asset store, tools and HTTP bridge",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "license": "MIT",
   "type": "module",
   "main": "src/redteam/index.js",

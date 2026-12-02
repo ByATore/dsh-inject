@@ -1,11 +1,11 @@
 /**
  * Canonical Office tool results and their model-facing content.
- * @module @deepseek-ai/dsh-tool-office/content
+ * @module @byatore/dsh-tool-office/content
  */
 
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import { AttachmentId, type ImageAttachmentRef, type ImageMediaType } from '@deepseek-ai/dsh-attachment'
-import type { OfficeConversionFormat, OfficeRecalculationFormat } from '@deepseek-ai/dsh-office-kit'
+import type { ContentBlock } from '@byatore/dsh-llm'
+import { AttachmentId, type ImageAttachmentRef, type ImageMediaType } from '@byatore/dsh-attachment'
+import type { OfficeConversionFormat, OfficeRecalculationFormat } from '@byatore/dsh-office-kit'
 
 /**
  * One rendered image and the document location it shows. The attachment fields are those of the stored reference;

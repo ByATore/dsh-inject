@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-desktop-host",
+  "name": "@byatore/dsh-desktop-host",
   "description": "Private Node-mode host process for the Electron desktop application",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -13,24 +13,24 @@
   "dependencies": {
     "koffi": "3.1.1",
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-jobs": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*"
+    "@byatore/dsh": "workspace:*",
+    "@byatore/dsh-agent": "workspace:*",
+    "@byatore/dsh-app-boot": "workspace:*",
+    "@byatore/dsh-client-connection": "workspace:*",
+    "@byatore/dsh-host-webserver": "workspace:*",
+    "@byatore/dsh-jobs": "workspace:*",
+    "@byatore/dsh-schedule": "workspace:*",
+    "@byatore/dsh-deepseek-account": "workspace:*",
+    "@byatore/dsh-workspace": "workspace:*",
+    "@byatore/dsh-plugin-manager": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@byatore/dsh-fs": "workspace:*",
+    "@byatore/dsh-fs-local": "workspace:*",
+    "@byatore/dsh-session": "workspace:*",
+    "@byatore/dsh-session-persistence": "workspace:*",
+    "@byatore/dsh-sandbox-policy": "workspace:*",
+    "@byatore/dsh-util-workspace-path": "workspace:*",
+    "@byatore/dsh-brand": "workspace:*"
   }
 }

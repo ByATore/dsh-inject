@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-skill-badge",
+  "name": "@byatore/dsh-skill-badge",
   "description": "Bundled dsh badge skill provider for DeepSeek Harness",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -34,11 +34,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-skill": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-skill": "workspace:*",
+    "@byatore/dsh-skill": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

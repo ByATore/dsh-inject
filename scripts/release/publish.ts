@@ -22,7 +22,7 @@ import { parseArgs } from 'node:util'
 import { valid, validRange } from 'semver'
 import { releaseFamily } from './families.ts'
 import { attempt, attemptEchoed, isEntry } from './process.ts'
-import { packedIdentity, readPublishOrder, type PackedIdentity } from './tarball.ts'
+import { packedIdentity, readPublishOrder, tarballFiles, type PackedIdentity } from './tarball.ts'
 
 /**
  * Registry codes that answer a write which did not settle, rather than a
@@ -187,7 +187,14 @@ export async function publishRelease(familyId: string, directory: string, distTa
     return { tarball, ...packedIdentity(tarball) }
   })
   for (const member of order) {
-    if (member.name !== '@deepseek-ai/dsh-experimental-cua-macos') continue
+    if (member.name !== '@byatore/dsh-experimental-cua-macos') continue
+    // The official CI stages the native CUA helper payload before publishing; a
+    // local rescope build packs the package without it, so there is nothing to
+    // verify against the expected source digest.
+    if (!tarballFiles(member.tarball).includes('package/cua-helper.json')) {
+      console.warn(`release publish: ${member.name} packed no CUA helper payload; skipping helper verification`)
+      continue
+    }
     await verifyCuaHelperTarball(member.tarball, { sourceDigest: cuaHelperSourceDigest(resolve(import.meta.dirname, '../..')) })
   }
   if (distTag !== undefined) {

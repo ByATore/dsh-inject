@@ -30,7 +30,7 @@ import {
 import { maxAgentsOf, DEFAULT_MAX_AGENTS, MAX_AGENTS_LIMIT } from './settings.js'
 
 /**
- * link: 源码包不在 profile node_modules 树内，静态 import `@deepseek-ai/dsh-tools`
+ * link: 源码包不在 profile node_modules 树内，静态 import `@byatore/dsh-tools`
  * 会解析失败 → 预设行 fiber 为 undefined（never started）→ 整份「红队模式」被下拉过滤。
  * 这里从运行中的 dsh / profile 路径 createRequire。
  */
@@ -44,7 +44,7 @@ function considerBin(list, bin) {
   if (!bin) return
   let text = String(bin).replace(/\\/g, '/')
   try { text = realpathSync(bin).replace(/\\/g, '/') } catch { /* 解析不了就用原路径 */ }
-  const needle = '/node_modules/@deepseek-ai/dsh/'
+  const needle = '/node_modules/@byatore/dsh/'
   const at = text.lastIndexOf(needle)
   if (at >= 0) addCandidate(list, text.slice(0, at + needle.length - 1) + '/package.json')
   const nm = text.lastIndexOf('/node_modules/')
@@ -71,12 +71,12 @@ function loadDefineTool() {
   for (const pkg of candidates) {
     try {
       if (!pkg || !existsSync(pkg)) continue
-      const mod = createRequire(pkg)('@deepseek-ai/dsh-tools')
+      const mod = createRequire(pkg)('@byatore/dsh-tools')
       const fn = mod && (mod.defineTool || (mod.default && mod.default.defineTool))
       if (typeof fn === 'function') return fn
     } catch { /* try next */ }
   }
-  throw new Error('dsh-purge/redteam/tools: cannot resolve @deepseek-ai/dsh-tools from host')
+  throw new Error('dsh-purge/redteam/tools: cannot resolve @byatore/dsh-tools from host')
 }
 
 const defineTool = loadDefineTool()

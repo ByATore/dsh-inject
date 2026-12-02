@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent } from '@testing-library/react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
+import { SlotTestRuntime } from '@byatore/dsh-client-test-runtime'
+import { createSnapshotStore } from '@byatore/dsh-client-store'
+import { LocaleRuntime } from '@byatore/dsh-client-locale/client'
+import { SessionId } from '@byatore/dsh-session/types'
 import type { Context } from '@deepseek-ai/cordis'
 import { useState } from 'react'
 import { apply, inject } from '../src/client/index.ts'
 import type { ContextMenuTarget, MenuAction } from '../src/client/types.ts'
 import { isContextMenuTrigger } from '../src/client/external-trigger.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-context-menu/client' {
+declare module '@byatore/dsh-client-ui-context-menu/client' {
   interface ContextMenuTargetMap {
     header: { readonly sessionId: SessionId }
     entity: { readonly id: string; readonly title: string }

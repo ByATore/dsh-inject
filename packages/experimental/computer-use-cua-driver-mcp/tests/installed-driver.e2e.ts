@@ -1,12 +1,12 @@
 /** Explicit opt-in compatibility check against an installed Cua Driver executable. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import { executeToolFixture } from '@byatore/dsh-tool-testkit'
+import * as NativeToolExecutor from '@byatore/dsh-tool-executor-native'
 import { isAbsolute } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import ComputerUse from '@deepseek-ai/dsh-computer-use'
-import { ToolCallId } from '@deepseek-ai/dsh-llm'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import ComputerUse from '@byatore/dsh-computer-use'
+import { ToolCallId } from '@byatore/dsh-llm'
+import SystemPrompt from '@byatore/dsh-system-prompt'
+import ToolRuntime from '@byatore/dsh-tools'
 import { expect, it } from 'vitest'
 import * as Provider from '../src/index.ts'
 

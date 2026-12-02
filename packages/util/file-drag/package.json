@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-util-file-drag",
+  "name": "@byatore/dsh-util-file-drag",
   "description": "Shared file drag names and native transfer requests",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "publishConfig": {
     "access": "public"
   },
@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@byatore/dsh-brand": "workspace:*"
   },
   "dependencies": {
     "mime": "^4.1.1"

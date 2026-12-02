@@ -1,8 +1,8 @@
 /** Typed Agent fixtures whose Session header decides top-level or subagent origin. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedInbox, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@deepseek-ai/dsh-session'
+import type { Agent } from '@byatore/dsh-agent'
+import { unsupportedInbox, unsupportedModel } from '@byatore/dsh-agent-loop-testkit'
+import { SESSION_FORMAT_VERSION, Session, SessionId } from '@byatore/dsh-session'
 
 /**
  * Build an Agent whose behavior beyond its identity, context and Session is unused.

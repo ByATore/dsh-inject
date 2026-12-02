@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-session-titles-bundle",
+  "name": "@byatore/dsh-experimental-session-titles-bundle",
   "description": "Refresh session titles as new human prompts arrive.",
-  "version": "0.2.2-rc.5",
+  "version": "0.2.2-inject.1",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -42,7 +42,7 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-session-title-all-prompts-llm": "workspace:*"
+    "@byatore/dsh-session-title-all-prompts-llm": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
