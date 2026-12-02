@@ -1,96 +1,47 @@
-# DeepSeek Harness
+# dsh-inject
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+`dsh-inject` 是 DeepSeek Harness（`dsh`）的非官方下游构建版，由仓库作者基于上游做二次开发。82 条增强补丁直接内嵌在源码树里，随应用镜像出厂，而不是依赖基于字符串替换的补丁层。
 
-它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+## 免责声明
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+**本仓库仅供学习、研究与技术交流使用。**
 
-## 开发者预览
+- 本仓库不是 DeepSeek AI 的官方产品，不代表 DeepSeek AI 的立场，也不获得其背书、支持或担保。
+- 上游源码与所有产品名称归各自权利人所有；上游代码依据其 MIT 许可证使用。
+- 使用本仓库产生的后果由使用者自行承担，并需自行遵守所在地法律以及所接触服务的使用条款。作者不对使用本仓库造成的损失、服务中断、账号受限或法律后果承担责任。
+- 若权利人认为本仓库内容侵犯其权益，请提交 issue，相关材料将被移除。
 
-DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
+## 这是什么
 
-运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
+一份可用的 DSH 源码树，保留原生插件加载路径，并在上游基线之上增加两层能力：
 
-<a id="run"></a>
+- `packages/extensions/dsh-redteam`：内置红队工作区，包含预设、技能库、SQLite 资产库与配套工具。
+- `packages/bundle/web-app`：Web 与桌面 profile 共用的覆盖层，以及负责组合面向模型尾部段落的 purge 原生运行时。
 
-## 运行
+## 目录结构
 
-### 通过 `npm` 运行
+- `packages/`：DSH 各功能包，本仓库的改动集中在 `packages/extensions/dsh-redteam` 与 `packages/bundle/web-app`。
+- `apps/`：CLI 与 Electron 桌面壳。
+- `docs/`：文档，其中 `docs/dsh-purge-native-embedding.md` 记录了 82 条补丁的原生内嵌方式。
 
-安装 `Node.js`，然后运行：
+## 构建与运行
 
-```sh
-npx @deepseek-ai/dsh web
-```
-
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
-
-<a id="run-from-source"></a>
-
-### 从源码运行
-
-如需从仓库源码运行：
+需要 Node.js 24.9 或更高版本以及 pnpm。
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
 pnpm install
 pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
+Web UI 默认在 `http://127.0.0.1:3080` 启动。桌面端安装包发布在 Releases 页面。
 
-## 社区与支持
+## 与上游的关系
 
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
+本仓库不跟踪上游远端。改动直接落在源码树里，运行时镜像在本地重建；应用内更新通道保留版本检查，安装入口由本地构建的镜像承担。
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
+## 许可证与署名
 
-## 参与贡献
-
-参见 [CONTRIBUTING.md](CONTRIBUTING.zh.md)。
-
-## 开发
-
-请先阅读[开发指南](docs/development.zh.md)与[架构文档](docs/architecture.zh.md)。
-
-`pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
-
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
-
-## 引用
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
-
-## 许可证
-
-[MIT](LICENSE)
-
-第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+DeepSeek Harness 采用 MIT 许可证，本仓库沿用该许可证，见 [LICENSE](LICENSE)。上游项目为 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。

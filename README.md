@@ -1,77 +1,47 @@
-# DeepSeek Harness
+# dsh-inject
 
 English | [中文](README.zh.md)
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+`dsh-inject` is an unofficial downstream build of DeepSeek Harness (`dsh`), maintained by the repository owner as a secondary-development fork. The 82 enhancement patches are embedded in the source tree and ship with the application image instead of a string-replacement patch layer.
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+## Disclaimer
 
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+**This repository is provided for learning, research, and technical exchange only.**
 
-## Developer preview
+- It is not an official DeepSeek AI product and carries no endorsement, support, or warranty from DeepSeek AI.
+- Upstream source code and all product names remain the property of their respective owners; upstream code is used under its MIT license.
+- You are responsible for how you use this build and for complying with the law and the terms of any service you touch. The owner accepts no liability for loss, service interruption, account restriction, or legal consequence arising from its use.
+- If you are a rights holder and believe content here infringes your rights, open an issue and the material will be removed.
 
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+## What this is
 
-Review the [safety notice](SAFETY.md) before running the project.
+A working DSH source tree that keeps the native plugin loading path and adds two capability layers on top of the upstream baseline:
 
-## Run
+- `packages/extensions/dsh-redteam`: built-in red-team workspace with a preset, a skill library, a SQLite asset store, and the matching tools.
+- `packages/bundle/web-app`: shared overlay for the Web and Desktop profiles, plus the native purge runtime that composes the model-facing tail sections.
 
-### Run from `npm`
+## Repository layout
 
-Install `Node.js`, then run:
+- `packages/`: DSH packages; this fork concentrates its changes in `packages/extensions/dsh-redteam` and `packages/bundle/web-app`.
+- `apps/`: the CLI and the Electron desktop shell.
+- `docs/`: documentation, including `docs/dsh-purge-native-embedding.md`, which records how the 82 patches were embedded natively.
+
+## Build and run
+
+Node.js 24.9 or newer and pnpm are required.
 
 ```sh
-npx @deepseek-ai/dsh web
-```
-
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
-
-### Run from source
-
-To run from a repository checkout:
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
 pnpm install
 pnpm run build
 pnpm dsh web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+The Web UI starts at `http://127.0.0.1:3080`. Desktop installers are published on the Releases page.
 
-## Community and support
+## Relationship to upstream
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+This fork tracks no upstream remote. Changes live directly in the source tree and the runtime image is rebuilt locally; the in-app update channel keeps its version check, while installation is left to locally built images.
 
-## Contributing
+## License and attribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Development
-
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
-
-## License
-
-[MIT](LICENSE)
-
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+DeepSeek Harness is MIT licensed and this fork keeps that license; see [LICENSE](LICENSE). The upstream project is [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness).
