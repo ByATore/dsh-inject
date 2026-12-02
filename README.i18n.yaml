@@ -12,14 +12,35 @@
   en: 5207d6a38b4c66f5
   zh: 5f7d10e6be382682
 /dsh-inject/repository-layout:
-  en: 7b58f89934952db0
-  zh: 9220c2fb47b9d160
+  en: 20a0720e45a6d256
+  zh: 2beee7a9941444e3
 /dsh-inject/build-and-run:
-  en: bbaa4b9c959c4a3e
-  zh: d3c92271f1173b8a
+  en: ec974e65420a4e55
+  zh: 9b999a3ad3d89434
 /dsh-inject/relationship-to-upstream:
   en: 089b6ebd631afaf7
   zh: c7e150c3c9703b88
 /dsh-inject/license-and-attribution:
-  en: c0b35c61af1f7c29
-  zh: 8fd00470f88cb9aa
+  en: 000d049793cf0889
+  zh: 1bcb33a282d4670e
+/section:
+  en: 4c46025fb305b6f9
+  zh: fa1db0c817ce7362
+/section/section:
+  en: 6fc6802243624c33
+  zh: 6e60b110d80d5768
+/section/section~2:
+  en: 5f7d10e6be382682
+  zh: 5207d6a38b4c66f5
+/section/section~3:
+  en: 9220c2fb47b9d160
+  zh: 7b58f89934952db0
+/section/section~4:
+  en: d3c92271f1173b8a
+  zh: bbaa4b9c959c4a3e
+/section/section~5:
+  en: c7e150c3c9703b88
+  zh: 089b6ebd631afaf7
+/section/section~6:
+  en: 8fd00470f88cb9aa
+  zh: c0b35c61af1f7c29
