@@ -24,7 +24,7 @@ A working DSH source tree that keeps the native plugin loading path and adds two
 
 - `packages/`: DSH packages; this fork concentrates its changes in `packages/extensions/dsh-redteam` and `packages/bundle/web-app`.
 - `apps/`: the CLI and the Electron desktop shell.
-- `docs/`: documentation, including `docs/dsh-purge-native-embedding.md`, which records how the 82 patches were embedded natively.
+- `docs/`: documentation, including `docs/dsh-purge-native-embedding.md`, which records how the patch set was embedded natively.
 
 ## Build and run
 
@@ -47,7 +47,7 @@ The Web UI starts at `http://127.0.0.1:3080`. Desktop installers are published o
 Three parties stand behind this repository, and the split of work is worth stating plainly:
 
 - **DeepSeek AI** authored DeepSeek Harness (`dsh`), the upstream project this repository builds on. All upstream code is theirs, used under its MIT license.
-- **The dsh-purge author** (`ZXEB/dsh-purge`) proposed the original approach and the 82-patch list. This fork follows that idea; it does not vendor or fork dsh-purge code, and re-implements the approach inside the DSH source tree.
+- **The dsh-purge author** (`ZXEB/dsh-purge`) proposed the original approach and the 66-patch list. This fork follows that idea; it does not vendor or fork dsh-purge code, and re-implements the approach inside the DSH source tree.
 - **ByATore** maintains this repository and is responsible for everything added on top of that idea: the native in-tree embedding, the `dsh-redteam` workspace, and the desktop build.
 
 Credit for the idea belongs to dsh-purge; credit for the upstream framework belongs to DeepSeek AI; the enhancements and this packaging are this repository's own.
@@ -82,7 +82,7 @@ DeepSeek Harness is MIT licensed and this fork keeps that license; see [LICENSE]
 
 - `packages/`：DSH 各功能包，本仓库的改动集中在 `packages/extensions/dsh-redteam` 与 `packages/bundle/web-app`。
 - `apps/`：CLI 与 Electron 桌面壳。
-- `docs/`：文档，其中 `docs/dsh-purge-native-embedding.md` 记录了 82 条补丁的原生内嵌方式。
+- `docs/`：文档，其中 `docs/dsh-purge-native-embedding.md` 记录了补丁集的原生内嵌方式。
 
 ## 构建与运行
 
@@ -101,7 +101,7 @@ Web UI 默认在 `http://127.0.0.1:3080` 启动。桌面端安装包发布在 Re
 本仓库背后有三方，分工情况如下：
 
 - **DeepSeek AI**：DeepSeek Harness（`dsh`）的作者，本仓库的上游项目。上游代码全部归其所有，依据 MIT 许可证使用。
-- **dsh-purge 作者**（`ZXEB/dsh-purge`）：提出了原始思路与 82 条补丁清单。本仓库沿用这一思路，但不 vendor、不分叉 dsh-purge 的代码，而是在 DSH 源码树内重新实现。
+- **dsh-purge 作者**（`ZXEB/dsh-purge`）：提出了原始思路与 66 条补丁清单。本仓库沿用这一思路，但不 vendor、不分叉 dsh-purge 的代码，而是在 DSH 源码树内重新实现。
 - **ByATore**：本仓库维护者，负责在上述思路之上新增的部分：原生内嵌改造、`dsh-redteam` 工作区，以及桌面端构建。
 
 思路归 dsh-purge，上游框架归 DeepSeek AI，增强与这套打包是本仓库自己的部分。
