@@ -2,7 +2,7 @@
 
 English | [中文](#中文说明)
 
-`dsh-inject` is an unofficial downstream build of DeepSeek Harness (`dsh`), maintained by ByATore. The approach comes from the **dsh-purge** plugin: its original idea and its 82-patch list are the starting point, and this repository only adds on top of them, embedding those capabilities natively in the DSH source tree so they ship with the application image instead of a string-replacement patch layer.
+`dsh-inject` is an unofficial downstream build of DeepSeek Harness (`dsh`), maintained by ByATore. The approach comes from the **dsh-purge** plugin: its original idea and its 66-patch list are the starting point, and this repository only adds on top of them, embedding those capabilities natively in the DSH source tree so they ship with the application image instead of a string-replacement patch layer.
 
 ## Disclaimer
 
@@ -60,7 +60,7 @@ DeepSeek Harness is MIT licensed and this fork keeps that license; see [LICENSE]
 
 # 中文说明
 
-`dsh-inject` 是 DeepSeek Harness（`dsh`）的非官方下游构建版，由 ByATore 维护。实现思路来自 **dsh-purge** 插件：原作者提出的思路与 82 条补丁清单是起点，本仓库只在其基础上做增强，把这些能力原生内嵌进 DSH 源码树，随应用镜像出厂，而不是依赖基于字符串替换的补丁层。
+`dsh-inject` 是 DeepSeek Harness（`dsh`）的非官方下游构建版，由 ByATore 维护。实现思路来自 **dsh-purge** 插件：原作者提出的思路与 66 条补丁清单是起点，本仓库只在其基础上做增强，把这些能力原生内嵌进 DSH 源码树，随应用镜像出厂，而不是依赖基于字符串替换的补丁层。
 
 ## 免责声明
 
@@ -98,7 +98,7 @@ Web UI 默认在 `http://127.0.0.1:3080` 启动。桌面端安装包发布在 Re
 
 ## 致谢与来源
 
-本仓库背后有三方，分工需要说清楚：
+本仓库背后有三方，分工情况如下：
 
 - **DeepSeek AI**：DeepSeek Harness（`dsh`）的作者，本仓库的上游项目。上游代码全部归其所有，依据 MIT 许可证使用。
 - **dsh-purge 作者**（`ZXEB/dsh-purge`）：提出了原始思路与 82 条补丁清单。本仓库沿用这一思路，但不 vendor、不分叉 dsh-purge 的代码，而是在 DSH 源码树内重新实现。
