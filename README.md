@@ -24,7 +24,7 @@ A working DSH source tree that keeps the native plugin loading path and adds two
 
 - `packages/`: DSH packages; this fork concentrates its changes in `packages/extensions/dsh-redteam` and `packages/bundle/web-app`.
 - `apps/`: the CLI and the Electron desktop shell.
-- `docs/`: documentation, including `docs/dsh-purge-native-embedding.md`, which records how the patch set was embedded natively.
+- `docs/`: upstream project documentation. Implementation working notes for this fork stay local and are not published here.
 
 ## Build and run
 
@@ -82,7 +82,7 @@ DeepSeek Harness is MIT licensed and this fork keeps that license; see [LICENSE]
 
 - `packages/`：DSH 各功能包，本仓库的改动集中在 `packages/extensions/dsh-redteam` 与 `packages/bundle/web-app`。
 - `apps/`：CLI 与 Electron 桌面壳。
-- `docs/`：文档，其中 `docs/dsh-purge-native-embedding.md` 记录了补丁集的原生内嵌方式。
+- `docs/`：上游项目文档；本仓库的实施工作稿只留在本地，不随仓库发布。
 
 ## 构建与运行
 
