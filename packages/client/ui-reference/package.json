@@ -1,7 +1,7 @@
 {
   "name": "@byatore/dsh-client-ui-reference",
   "description": "Unified Web @file and @session reference source",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "publishConfig": {
     "access": "public"
   },

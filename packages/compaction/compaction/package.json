@@ -1,7 +1,7 @@
 {
   "name": "@byatore/dsh-compaction",
   "description": "Abstract compaction service seam (ctx.compaction) for the DeepSeek Harness",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "publishConfig": {
     "access": "public"
   },

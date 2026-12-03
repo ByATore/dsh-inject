@@ -1,7 +1,7 @@
 {
   "name": "@byatore/dsh-client-ui-trajectory",
   "description": "Trajectory event ledger and timing overview with live tool-result inspection",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "publishConfig": {
     "access": "public"
   },

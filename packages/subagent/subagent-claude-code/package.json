@@ -1,7 +1,7 @@
 {
   "name": "@byatore/dsh-subagent-claude-code",
   "description": "One-shot Claude Code subagent provider over the official Agent SDK",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@byatore/dsh-tool-testkit",
   "description": "Tool definition and execution fixtures for tests and benchmarks",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "publishConfig": {
     "access": "public"
   },

@@ -1,6 +1,6 @@
 {
   "name": "@byatore/dsh-root",
-  "version": "0.2.2-inject.1",
+  "version": "0.2.3",
   "license": "MIT",
   "private": true,
   "type": "module",
