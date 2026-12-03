@@ -61,7 +61,7 @@
     "@byatore/dsh-api-workspace-files": "workspace:*",
     "@byatore/dsh-session": "workspace:*",
     "@byatore/dsh-util-workspace-path": "workspace:*",
-    "mime": "^4.1.0",
+    "mime": "^4.1.2",
     "@byatore/dsh-client-ui-renderer": "workspace:*"
   },
   "files": [
