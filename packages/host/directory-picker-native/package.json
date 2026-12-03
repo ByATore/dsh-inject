@@ -39,7 +39,7 @@
   "dependencies": {
     "@byatore/dsh-host-directory-picker": "workspace:*",
     "@byatore/dsh-native-command": "workspace:*",
-    "koffi": "3.1.1"
+    "koffi": "3.3.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
