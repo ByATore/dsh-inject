@@ -436,6 +436,38 @@ class VendorFamily extends ReleaseFamily {
   readonly tagPrefix = 'vendor-'
 
   /**
+   * Vendor packages keep their upstream @deepseek-ai/ names; only reject
+   * versions this repository cannot publish.
+   * @param root - repository root.
+   * @returns Publishable members sorted by directory, with names validated and deduplicated.
+   */
+  override members(root: string): ReleaseMember[] {
+    const manifestPaths = globSync([...this.patterns], { cwd: root }).sort()
+    if (manifestPaths.length === 0) throw new Error(`release family ${this.id} matched no manifests`)
+
+    const members: ReleaseMember[] = []
+    const seen = new Set<string>()
+    for (const manifestPath of manifestPaths) {
+      const normalized = manifestPath.replaceAll('\\', '/')
+      const manifest = readManifest(resolve(root, manifestPath))
+      if (manifest.private === true) continue
+      const name = requireString(manifest, 'name', normalized)
+      const version = requireString(manifest, 'version', normalized)
+      if (name === WORKSPACE_ROOT_PACKAGE) throw new Error(`${normalized} selected the workspace root`)
+      if (!name.startsWith('@deepseek-ai/')) throw new Error(`${normalized} must name an @deepseek-ai package`)
+      if (seen.has(name)) throw new Error(`${name} appears twice in release family ${this.id}`)
+      seen.add(name)
+      members.push({
+        directory: normalized.slice(0, normalized.length - '/package.json'.length),
+        name,
+        version,
+        manifest,
+      })
+    }
+    return members
+  }
+
+  /**
    * Accept independent versions; only reject a version this repository cannot publish.
    * @param members - this family's members.
    */
