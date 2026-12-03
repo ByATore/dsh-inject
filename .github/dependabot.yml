@@ -1,5 +1,20 @@
 version: 2
 
+# Dependabot 分级治理配置（ByATore/dsh-inject）
+#
+# 三杠杆策略落地（单条目 per ecosystem+directory，避免 duplicate entry 导致配置失效）：
+#   Lever 1 - 分组：groups 按依赖角色拆分通道
+#     - security-patches   : 安全修复（可触达代码），独立快速通道，不经 cooldown，尽快合并
+#     - dev-tools          : 开发工具依赖，低优先级，容忍度较高
+#     - runtime-patch      : 运行时依赖补丁，每周合并，需过 CI
+#     - runtime-minor      : 运行时依赖次要版本，每月合并，需过 CI
+#   Lever 2 - 降频：cooldown 控制打开新 PR 的间隔
+#     - 补丁 7 天（周级）、次要 30 天（月级）、主版本忽略（人工独立 PR）
+#   Lever 3 - 安全保持快速：security-updates 组绕过 cooldown，直接提交
+#
+# 注意：Dependabot 要求每个 (package-ecosystem, directory) 只能有一个条目。
+# 主版本更新不纳入自动分组，由人工创建独立 PR 并完整评审。
+
 updates:
   - package-ecosystem: "npm"
     directory: "/"
@@ -7,35 +22,104 @@ updates:
       # Vendored Cordis sources follow vendor/README.md instead of registry updates.
       - "vendor/**"
     schedule:
-      interval: "cron"
-      cronjob: "0 4 * * *"
+      interval: "daily"
       timezone: "Asia/Shanghai"
-    cooldown:
-      default-days: 30
+    open-pull-requests-limit: 10
     labels:
       - "kind/dependency"
-      - "area/infra"
+    groups:
+      # Lever 3：安全修复，不受 cooldown 限制，直接产出 PR
+      security-patches:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # Lever 1：开发工具依赖（低优先级），放在版本更新通道里单独成组
+      dev-tools:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "typescript"
+          - "@types/*"
+          - "vitest"
+          - "@vitest/*"
+          - "eslint"
+          - "eslint-plugin-*"
+          - "oxlint"
+          - "oxlint-tsgolint"
+          - "prettier"
+          - "jscpd"
+          - "tsdown"
+          - "tsx"
+          - "publint"
+          - "lefthook"
+          - "vite"
+          - "vite-*"
+          - "jsdom"
+          - "@testing-library/*"
+          - "fast-check"
+      # Lever 1+2：运行时补丁，cooldown 7 天（周级）
+      runtime-patch:
+        applies-to: version-updates
+        update-types:
+          - "patch"
+        patterns:
+          - "*"
+      # Lever 1+2：运行时次要版本，cooldown 30 天（月级）
+      runtime-minor:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+        patterns:
+          - "*"
+    # Lever 2：降频——补丁 7 天、次要 30 天、主版本不自动打开（人工 PR）
+    cooldown:
+      default-days: 30
+      semver-patch-days: 7
+      semver-minor-days: 30
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "uv"
     directory: "/python/sdk"
     schedule:
-      interval: "cron"
-      cronjob: "0 4 * * *"
+      interval: "daily"
       timezone: "Asia/Shanghai"
-    cooldown:
-      default-days: 30
+    groups:
+      uv-deps:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     labels:
       - "kind/dependency"
-      - "area/infra"
+      - "area/python-sdk"
+    cooldown:
+      default-days: 30
+      semver-patch-days: 7
+      semver-minor-days: 30
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "cron"
-      cronjob: "0 4 * * *"
+      interval: "daily"
       timezone: "Asia/Shanghai"
-    cooldown:
-      default-days: 30
     labels:
       - "kind/dependency"
-      - "area/infra"
+      - "area/ci"
+    cooldown:
+      default-days: 30
+      semver-patch-days: 7
+      semver-minor-days: 30
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # 主版本更新：不自动处理（忽略所有 major），由人工创建独立 PR 评审合并
