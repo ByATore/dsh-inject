@@ -38,7 +38,7 @@ jobs:
     name: Pack and publish to GitHub Releases
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           # release 脚本读取 tag 历史，需要完整记录。
           fetch-depth: 0
