@@ -102,9 +102,10 @@ jobs:
         run: |-
           echo "//npm.pkg.github.com/:_authToken=${{ github.token }}" >> ~/.npmrc
           echo "@byatore:registry=https://npm.pkg.github.com" >> ~/.npmrc
-          echo "@deepseek-ai:registry=https://npm.pkg.github.com" >> ~/.npmrc
-          # libreoffice-kit is published on the public npm registry, not GitHub Packages.
-          echo "@deepseek-ai/libreoffice-kit:registry=https://registry.npmjs.org" >> ~/.npmrc
+          # Only @byatore is published to GitHub Packages. @deepseek-ai is NOT routed
+          # there: the scope mixes vendored packages (supplied as local tarballs or
+          # private) with publicly-published externals such as
+          # @deepseek-ai/libreoffice-kit that live on the public npm registry.
 
       - name: Build official artifacts
         run: pnpm run build:official
