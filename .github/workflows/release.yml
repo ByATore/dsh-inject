@@ -132,15 +132,7 @@ jobs:
         if: inputs.dry-run != true
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
-        run: |-
-          shopt -s nullglob
-          tarballs=(dist/npm/*.tgz)
-          if [ "${#tarballs[@]}" -eq 0 ]; then
-            echo "::error::dist/npm 下没有可发布的 tarball" >&2
-            exit 1
-          fi
-          npm publish dist/npm/*.tgz --registry=https://npm.pkg.github.com
-          echo "已发布 ${#tarballs[@]} 个包到 GitHub Packages"
+        run: pnpm run release:publish --family dsh --from dist/npm
 
       # 创建/更新 GitHub Release（仅 tag + notes，不上传 assets）
       - name: Publish to GitHub Release
