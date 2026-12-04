@@ -103,6 +103,8 @@ jobs:
           echo "//npm.pkg.github.com/:_authToken=${{ github.token }}" >> ~/.npmrc
           echo "@byatore:registry=https://npm.pkg.github.com" >> ~/.npmrc
           echo "@deepseek-ai:registry=https://npm.pkg.github.com" >> ~/.npmrc
+          # libreoffice-kit is published on the public npm registry, not GitHub Packages.
+          echo "@deepseek-ai/libreoffice-kit:registry=https://registry.npmjs.org" >> ~/.npmrc
 
       - name: Build official artifacts
         run: pnpm run build:official
