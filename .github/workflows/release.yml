@@ -1,11 +1,8 @@
 # DSH Release (dev/master 适配版)
 #
-# 该仓库是破坏性二开分支：npm 账号无法用 CLI 批量发新包，因此分发走
-# GitHub Releases，而不是 npm registry。
-#
 # 流程：本地 `pnpm run release:dsh <patch|minor|major|x.y.z>` 会 bump 版本并
 # commit（CI 从不写仓库）；dev → master 合并后，master push 触发本 workflow：
-# 读取 package.json 版本 → 校验 → 构建 → 打包 tarball → 创建/更新 GitHub Release。
+# 读取 package.json 版本 → 校验 → 构建 → 打包 tarball → 发布到 GitHub Packages (npm registry) → 创建/更新 GitHub Release（仅 tag + notes）。
 name: Release (dsh-adapted)
 
 on:
@@ -24,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 env:
   PRIMARY_NODE_VERSION: '24'
@@ -100,6 +98,12 @@ jobs:
       - name: Verify release version
         run: pnpm run release:verify --family dsh
 
+      - name: Configure npm registry for GitHub Packages
+        run: |-
+          echo "//npm.pkg.github.com/:_authToken=${{ github.token }}" >> ~/.npmrc
+          echo "@byatore:registry=https://npm.pkg.github.com" >> ~/.npmrc
+          echo "@deepseek-ai:registry=https://npm.pkg.github.com" >> ~/.npmrc
+
       - name: Build official artifacts
         run: pnpm run build:official
 
@@ -120,17 +124,11 @@ jobs:
       - name: Verify packed install
         run: pnpm run release:verify-packed-install --family dsh --from dist/npm --from dist/npm-vendor --from dist/npm-landlock
 
-      - name: Upload tarball artifact
-        uses: actions/upload-artifact@v7.0.1
-        with:
-          name: dsh-npm-tarballs
-          path: dist/npm/*
-          if-no-files-found: error
-          retention-days: 7
-
-      # 散装 tarball 合并为一个 zip 归档，避免 Release 页面被 376 个文件淹没。
-      - name: Bundle tarballs into single archive
-        id: bundle
+      # 发布 npm 包到 GitHub Packages
+      - name: Publish to GitHub Packages
+        if: inputs.dry-run != true
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
         run: |-
           shopt -s nullglob
           tarballs=(dist/npm/*.tgz)
@@ -138,40 +136,63 @@ jobs:
             echo "::error::dist/npm 下没有可发布的 tarball" >&2
             exit 1
           fi
-          bundle_name="dsh-${{ steps.version.outputs.value }}-npm-tarballs.zip"
-          (cd dist/npm && 7z a -tzip "../../$bundle_name" *.tgz)
-          echo "bundle=$bundle_name" >> "$GITHUB_OUTPUT"
-          echo "已打包 $bundle_name，包含 ${#tarballs[@]} 个 tarball"
+          npm publish dist/npm/*.tgz --registry=https://npm.pkg.github.com
+          echo "已发布 ${#tarballs[@]} 个包到 GitHub Packages"
 
-      # 分发走 GitHub Releases：只上传整合归档，保持 Release 页面干净。
+      # 创建/更新 GitHub Release（仅 tag + notes，不上传 assets）
       - name: Publish to GitHub Release
         if: inputs.dry-run != true
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.value }}
-          BUNDLE: ${{ steps.bundle.outputs.bundle }}
         run: |-
-          if [ -z "$BUNDLE" ]; then
-            echo "::error::没有可发布的整合归档" >&2
-            exit 1
-          fi
-
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$BUNDLE" --clobber
+            gh release edit "$TAG" \
+              --title "DSH $VERSION" \
+              --notes "## DSH $VERSION
+
+          **安装方式**
+
+          - **npm** (GitHub Packages):
+            \`\`\`bash
+            npm install @byatore/dsh@$VERSION --registry=https://npm.pkg.github.com
+            \`\`\`
+          - **pnpm**:
+            \`\`\`bash
+            pnpm add @byatore/dsh@$VERSION --registry=https://npm.pkg.github.com
+            \`\`\`
+
+          **预构建安装包** (需单独构建)
+
+          - Windows: \`.exe\` / \`-portable.zip\` (通过 Desktop 打包流程产出)
+          - macOS: \`.dmg\` / \`.zip\` (通过 Desktop 打包流程产出)
+
+          > 预构建安装包需通过 \`windows-package.yml\` / \`macos-package.yml\` 手动触发构建后上传。"
             echo "已更新 GitHub Release $TAG"
           else
-            gh release create "$TAG" "$BUNDLE" \
+            gh release create "$TAG" \
               --title "DSH $VERSION" \
               --generate-notes \
-              --notes "## 下载说明
+              --notes "## DSH $VERSION
 
-          - **Windows 安装包** (\`.exe\`)：下载后双击运行，按向导完成安装
-          - **便携版** (\`-portable.zip\`)：解压后直接运行，免安装
-          - **npm tarball 合集** (\`-npm-tarballs.zip\`)：包含全部 376 个包的 npm 归档，供离线安装或 pnpm 本地 registry 使用
-          - **源码** (\`Source code.zip\` / \`Source code.tar.gz\`)：GitHub 自动生成的完整源码快照
+          **安装方式**
 
-          > Windows 安装包和便携版需要通过 Desktop 打包流程单独构建后上传。"
+          - **npm** (GitHub Packages):
+            \`\`\`bash
+            npm install @byatore/dsh@$VERSION --registry=https://npm.pkg.github.com
+            \`\`\`
+          - **pnpm**:
+            \`\`\`bash
+            pnpm add @byatore/dsh@$VERSION --registry=https://npm.pkg.github.com
+            \`\`\`
+
+          **预构建安装包** (需单独构建)
+
+          - Windows: \`.exe\` / \`-portable.zip\` (通过 Desktop 打包流程产出)
+          - macOS: \`.dmg\` / \`.zip\` (通过 Desktop 打包流程产出)
+
+          > 预构建安装包需通过 \`windows-package.yml\` / \`macos-package.yml\` 手动触发构建后上传。"
             echo "已创建 GitHub Release $TAG"
           fi
 
@@ -179,14 +200,13 @@ jobs:
         if: always()
         env:
           TAG: ${{ steps.version.outputs.tag }}
-          BUNDLE: ${{ steps.bundle.outputs.bundle }}
         run: |-
           {
             echo "## DSH Release"
             echo ""
             echo "- tag: \`$TAG\`"
             echo "- dry-run: ${{ inputs.dry-run }}"
-            echo "- npm tarball 合集: \`$BUNDLE\`"
+            echo "- npm 包: 已发布到 GitHub Packages (https://github.com/ByATore/dsh-inject/packages)"
             echo "- 源码归档: GitHub 自动生成 (Source code.zip / .tar.gz)"
-            echo "- Windows 安装包/便携版: 需通过 Desktop 打包流程单独上传"
+            echo "- Windows/macOS 安装包: 需通过 Desktop 打包流程单独上传"
           } >> "$GITHUB_STEP_SUMMARY"
