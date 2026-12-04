@@ -139,7 +139,7 @@ jobs:
             echo "::error::dist/npm 下没有可发布的 tarball" >&2
             exit 1
           fi
-          npm publish dist/npm/*.tgz
+          npm publish dist/npm/*.tgz --registry=https://npm.pkg.github.com
           echo "已发布 ${#tarballs[@]} 个包到 GitHub Packages"
 
       # 创建/更新 GitHub Release（仅 tag + notes，不上传 assets）
