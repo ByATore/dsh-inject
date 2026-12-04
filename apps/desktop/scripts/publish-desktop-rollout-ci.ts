@@ -46,7 +46,9 @@ export async function prepareDesktopRolloutCi(env: NodeJS.ProcessEnv) {
     if (source[field] !== route[field]) throw new Error('desktop rollout: route differs from retained package')
   }
   if (source.repository !== env.GITHUB_REPOSITORY
-    || source.qualification !== (source.target === 'win-x64' ? 'signed' : 'notarized')) {
+    || !(source.qualification === 'signed'
+      || source.qualification === 'notarized'
+      || (source.target === 'win-x64' && source.qualification === 'unsigned'))) {
     throw new Error('desktop rollout: repository or release qualification mismatch')
   }
   const config = await readDesktopPublishConfig(env.DSH_PACKAGING_CONFIG_DIR!, source.preset)

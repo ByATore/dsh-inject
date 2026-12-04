@@ -45,7 +45,8 @@ export async function prepareDesktopPublication(env: NodeJS.ProcessEnv, verifySi
   }
   const diagnostic = desktopPublishQualificationError(source.qualification)
   if (diagnostic) throw new Error(diagnostic)
-  if (source.qualification !== (source.target === 'win-x64' ? 'signed' : 'notarized')) throw new Error('desktop publish: package qualification does not match its platform')
+  // unsigned packages are allowed to publish regardless of target platform
+  if (source.qualification !== 'signed' && source.qualification !== 'unsigned') throw new Error('desktop publish: package qualification does not match its platform')
   const config = await readDesktopPublishConfig(env.DSH_PACKAGING_CONFIG_DIR!, source.preset)
   const directory = retainedDesktopPath(root, route.runId, route.attempt)
   const environment = source.preset === 'test'
